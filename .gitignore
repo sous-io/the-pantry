@@ -1,0 +1,16 @@
+# >>> sous managed: recipe-repository (do not edit between these markers)
+# Operating system and editor leftovers
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies, if a recipe ever needs any
+node_modules/
+# <<< sous managed: recipe-repository
+
+# >>> sous managed (do not edit between these markers)
+/.claude/rules/SOUS-MEMORIES.md
+/.claude/skills/
+/.claude/agents/
+/AGENTS.override.md
+# <<< sous managed

@@ -1,0 +1,44 @@
+# Note: Comments are systematically removed from this file.
+formatVersion: 1
+name: the-pantry
+description: The official sous recipe repository. It publishes the workflow, communication and tool-usage recipes that sous develops and dogfoods.
+contribute: https://github.com/sous-io/the-pantry/blob/main/CONTRIBUTING.md
+namespaces:
+  workflow:
+    description: "Task tracking, branch conventions and issue-board practice: the recipes that shape how a unit of work starts, is recorded, and finishes."
+  communication:
+    description: Generic interaction patterns between a person and an agent, and between an orchestrating agent and its sub-agents.
+  tool-usage:
+    description: Recipes that teach an agent to drive an external tool, together with the scripts and references that tool needs.
+  cli:
+    description: Skills for designing command-line interfaces that behave predictably, name things consistently and tell their users plainly what happened.
+  reasoning:
+    description: "How an agent thinks through a problem: weighing evidence, self-checking, decomposition, and knowing when it is stuck."
+  engineering:
+    description: How to design software people enjoy using.
+  quality:
+    description: "Confidence in what was built, and how fast it is checked: tests, linting, typechecks, builds and CI, and the standards they uphold."
+  omakase:
+    description: Preset sets of recipes, chosen for you and subscribed together.
+  experimental:
+    description: Unfinished recipes from experiments, published so others can learn from them. Nothing here is expected to work without heavy modification, and any recipe may change completely or disappear between versions.
+recipes:
+  - recipes/communication/control-flow
+  - recipes/communication/plain-speech
+  - recipes/communication/agent-conduct
+  - recipes/workflow/sub-agent-delegation
+  - recipes/workflow/task-files
+  - recipes/workflow/autonomous-work
+  - recipes/workflow/github-projects
+  - recipes/workflow/sources-of-truth
+  - recipes/workflow/agent-memory
+  - recipes/tool-usage/automated-browser-tasks
+  - recipes/tool-usage/chatgpt-images
+  - recipes/tool-usage/claude-code
+  - recipes/tool-usage/cloudflare-tunnels
+  - recipes/cli/command-design
+  - recipes/reasoning/evidence-and-verification
+  - recipes/engineering/design-tenets
+  - recipes/quality/build-and-check-speed
+  - recipes/omakase/house
+  - recipes/experimental/batch-inference
