@@ -93,6 +93,7 @@ variables:
     default: PROJ-
     priority: high
     required: false
+    allowEmpty: true
     scope: shared
 
   - name: featureBranchPrefix
@@ -108,4 +109,5 @@ variables:
     example: luke/
     default: ""
     required: false
+    allowEmpty: true
     scope: local

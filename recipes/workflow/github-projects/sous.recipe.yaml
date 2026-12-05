@@ -247,4 +247,5 @@ variables:
     example: PROJ-
     default: gh-
     required: false
+    allowEmpty: true
     scope: shared
