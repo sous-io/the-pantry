@@ -66,10 +66,11 @@ Pick the command to suggest. The user types it; the agent cannot start it.
 
 @~workflow/autonomous-work/_partials/blocker-checks.md
 
-State the end state the plan reaches (for example "merged to the development branch"), chosen as
-`/plan-auto` chooses one when its end-state argument is blank: the development branch or
-environment when the project has one; otherwise production; for a library or package with no
-pre-release step, a release. When none of these is clear, the end state is an open question.
+State the end state the plan reaches, by the rule below for when no end state is given (the user
+gives one only in the text after this command, or by naming it when starting `/plan-auto`). An end
+state that is not clear is an open question.
+
+@~workflow/autonomous-work/_partials/end-states.md
 
 ## 4. Present the Plan
 
