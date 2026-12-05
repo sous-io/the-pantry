@@ -45,7 +45,7 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-05T03:40:51.808Z
+  generatedAt: 2026-12-05T07:54:57.650Z
   generator: 1.4.0
   namespaces:
     cli:
@@ -371,6 +371,153 @@ published:
                   - on-request
                   - autonomous-modes-only
                   - always
+        1.4.1:
+          dependencies:
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - communication/plain-speech@^1.0.0
+          hash: sha256-7d137d98a0b0182806bbc038c6eaed9f044609ecb7623d8a832af53e9b3183e5
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: communication/agent-conduct@1.4.1
+          variables:
+            - default: .sous/memories
+              description: Durable rules, preferences and project knowledge belong in a directory that is committed with the project, so they travel to every machine and every colleague instead of living in one machine's private memory store. This setting names that directory, and the conduct rules point agents at it. The default is the directory sous init creates for the fragments a build composes into the agent's instruction file. Any path works, either relative to the project root or absolute.
+              env: MEMORY_ROOT
+              example: .sous/prompts/memories
+              name: memoryRoot
+              prompt: Where are this project's tracked memory fragments kept?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: on-request
+              description: This setting governs pushing a branch that only the agent's own work uses to a shared remote, such as a feature branch created for the task. With the default, on-request, the agent commits locally and leaves the push for the user to approve, or pushes when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: pushOwnBranches
+              priority: high
+              prompt: When may the agent push a branch that nobody else works on?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs opening a draft pull request or merge request, which marks the change as not ready for review. With the default, on-request, the agent writes the title and description, shows them to the user and opens the draft only after the user approves, or opens it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: openDraftPullRequests
+              priority: high
+              prompt: When may the agent open a draft pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs opening a pull request or merge request that is ready for review, or marking a draft as ready, which usually notifies reviewers. With the default, on-request, the agent writes the title and description, shows them to the user and opens the pull request only after the user approves, or opens it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: openPullRequests
+              priority: high
+              prompt: When may the agent open a pull request that is ready for review?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs merging a pull request or merge request into its target branch. With the default, on-request, the agent never merges without the user's approval for that pull request, or merges when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: mergePullRequests
+              priority: high
+              prompt: When may the agent merge a pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: "This setting governs anything that releases or publishes the project: cutting a release, pushing a release tag, publishing a package or deploying. With the default, on-request, the agent prepares the release and waits for the user's approval, or releases when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says."
+              example: autonomous-modes-only
+              name: releaseOrPublish
+              priority: high
+              prompt: When may the agent release or publish?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs creating an issue, ticket or card in the project's tracker. With the default, on-request, the agent drafts the issue in chat and files it only after the user approves that draft, or files it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: createIssues
+              priority: high
+              prompt: When may the agent create an issue?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs posting or editing a comment on an issue, a ticket, a pull request or a code review. With the default, on-request, the agent drafts the comment in chat and posts it only after the user approves that draft, or posts it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: commentOnIssuesAndPullRequests
+              priority: high
+              prompt: When may the agent comment on an issue or pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs sending a chat message or an email, or posting in a chat channel, to anyone. With the default, on-request, the agent drafts the message in chat and sends it only after the user approves that draft, or sends it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: sendMessages
+              priority: high
+              prompt: When may the agent send a chat or email message?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
     communication/control-flow:
       description: "Generic interaction skills for steering a session: approve a plan and proceed, ask for an opinion without acting, repeat the last instruction, hand any work to background agents while the conversation carries on, run a research task across background sub-agents, and walk through what needs the user's input one item at a time."
       path: recipes/communication/control-flow
@@ -399,6 +546,31 @@ published:
           releasedAt: 2026-12-04T06:06:18.842Z
           subscribes: []
           tag: communication/control-flow@1.2.2
+          variables: []
+        1.3.0:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.1.0
+              kind: depends
+              range: ^1.1.0
+          depends:
+            - workflow/sub-agent-delegation@^1.1.0
+            - communication/plain-speech@^1.0.0
+            - communication/agent-conduct@^1.0.0
+          hash: sha256-84066982112c0ee434c392712eb00a328c93bbc8bd9aeb424a594cd72d395b33
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: communication/control-flow@1.3.0
           variables: []
     communication/plain-speech:
       description: "Speaking plainly: the rules for writing a reader who was not there can understand, as a memory, a topic skill and a short partial other commands include, plus the commands /q (answer a question plainly) and /speak-plainly and /wtf (say the last message again, plainly)."
@@ -443,7 +615,7 @@ published:
           tag: experimental/batch-inference@0.1.1
           variables: []
     omakase/house:
-      description: "The standard set of recipes, chosen for you: the conduct, plain-speech and session-steering rules, evidence and verification, sub-agent delegation, per-branch task files, work while the user is away, sources of truth, improving the agent's own instructions, the design tenets, and temporary public URLs to local ports."
+      description: "The standard set of recipes, chosen for you: the conduct, plain-speech and session-steering rules, evidence and verification, sub-agent delegation, per-branch task files, git worktrees, work while the user is away, sources of truth, improving the agent's own instructions, the design tenets, and temporary public URLs to local ports."
       path: recipes/omakase/house
       versions:
         1.1.1:
@@ -509,6 +681,74 @@ published:
             - tool-usage/cloudflare-tunnels
           tag: omakase/house@1.1.1
           variables: []
+        1.2.0:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication
+              kind: subscribes
+              range: ^1.4.1
+            communication/control-flow:
+              declared: communication
+              kind: subscribes
+              range: ^1.3.0
+            communication/plain-speech:
+              declared: communication
+              kind: subscribes
+              range: ^1.0.4
+            engineering/design-tenets:
+              declared: engineering/design-tenets
+              kind: subscribes
+              range: ^1.0.1
+            reasoning/evidence-and-verification:
+              declared: reasoning
+              kind: subscribes
+              range: ^1.0.2
+            tool-usage/cloudflare-tunnels:
+              declared: tool-usage/cloudflare-tunnels
+              kind: subscribes
+              range: ^1.0.2
+            workflow/agent-memory:
+              declared: workflow/agent-memory
+              kind: subscribes
+              range: ^1.1.3
+            workflow/autonomous-work:
+              declared: workflow/autonomous-work
+              kind: subscribes
+              range: ^1.3.0
+            workflow/sources-of-truth:
+              declared: workflow/sources-of-truth
+              kind: subscribes
+              range: ^1.1.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation
+              kind: subscribes
+              range: ^1.1.6
+            workflow/task-files:
+              declared: workflow/task-files@^2.0.0
+              kind: subscribes
+              range: ^2.0.0
+            workflow/worktrees:
+              declared: workflow/worktrees
+              kind: subscribes
+              range: ^1.0.0
+          depends: []
+          hash: sha256-2d9fb5f907af47cc03fc138d579de1f12155b493b0f036eda86574630160719f
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes:
+            - communication
+            - reasoning
+            - workflow/agent-memory
+            - workflow/autonomous-work
+            - workflow/sources-of-truth
+            - workflow/sub-agent-delegation
+            - workflow/task-files@^2.0.0
+            - workflow/worktrees
+            - engineering/design-tenets
+            - tool-usage/cloudflare-tunnels
+          tag: omakase/house@1.2.0
+          variables: []
     quality/build-and-check-speed:
       description: "Faster developer iteration: how to measure and cut the time spent waiting on lint, typechecks, tests, builds, the dev loop and CI, with general guidance for any tool, specific files for common tools, how to build a per-file check command (with a complete example), and the /speed-up-iteration command, which measures a project, proposes fixes and carries out the approved ones."
       path: recipes/quality/build-and-check-speed
@@ -522,6 +762,16 @@ published:
           releasedAt: 2026-12-04T06:06:18.842Z
           subscribes: []
           tag: quality/build-and-check-speed@1.0.2
+          variables: []
+        1.0.3:
+          dependencies: {}
+          depends: []
+          hash: sha256-7d7077939101bd3f7ef3cddacd8a1ce1a7c6d89893785aa8bea7b92f1a6740f0
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: quality/build-and-check-speed@1.0.3
           variables: []
     reasoning/evidence-and-verification:
       description: State assumptions and verify the ones that matter; verify before asserting, label anything unconfirmed, treat sub-agent output as a lead, run read-only checks directly, and look for root causes.
@@ -579,6 +829,44 @@ published:
               type: string
               validate:
                 minLength: 1
+        1.0.7:
+          dependencies:
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - workflow/sub-agent-delegation@^1.0.0
+          hash: sha256-c47404af2a648356a1567f50e45eb4a66c8ddfc363ebe4f44a20baac73372b43
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: tool-usage/automated-browser-tasks@1.0.7
+          variables:
+            - description: An absolute path. The runner reads task scripts from here, and the task manifest memory lists every script it finds there. The path is specific to one machine, so it is stored in the gitignored local env file. There is no default; any directory you can write to is acceptable, and a project that keeps its scripts inside the repository still names them absolutely here.
+              env: BROWSER_AUTOMATION_SCRIPTS_DIR
+              example: /home/ada/projects/widget-api/browser-tasks
+              name: browserAutomationScriptsDir
+              prompt: Which directory holds this project's browser task scripts?
+              required: true
+              scope: local
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: Default
+              description: The profile directory name as Chrome writes it, such as 'Default' or 'Profile 1'. The default is the profile Chrome creates for a new installation, which is the right answer for most people; change it only if you keep the session these tasks need in a secondary profile.
+              env: CHROME_PROFILE
+              example: Profile 1
+              name: chromeProfile
+              prompt: Which Chrome profile should browser tasks use?
+              required: false
+              scope: local
+              secret: false
+              type: string
+              validate:
+                minLength: 1
     tool-usage/chatgpt-images:
       description: "Image generation with the OpenAI Images API (the models behind ChatGPT's image generation): the /create-image and /create-image-spread commands, a local selection page for accepting, storing, rejecting, commenting on and editing the results, and an archive of every image with a record of why it was made and where it was used."
       path: recipes/tool-usage/chatgpt-images
@@ -592,6 +880,27 @@ published:
           releasedAt: 2026-12-04T06:06:18.842Z
           subscribes: []
           tag: tool-usage/chatgpt-images@0.2.2
+          variables:
+            - description: "An OpenAI API key with access to the Images API, created at platform.openai.com. Every generated image is billed to the account that owns this key. It is a secret, so it is stored only in the gitignored .sous/.env.local file, where the image scripts read it when the environment does not already carry OPENAI_API_KEY. There is no default: without a key, no image can be generated."
+              env: OPENAI_API_KEY
+              example: sk-proj-AbCdEf0123456789
+              name: openaiApiKey
+              prompt: What OpenAI API key should image generation use?
+              required: true
+              scope: local
+              secret: true
+              type: string
+              validate:
+                minLength: 20
+        0.2.3:
+          dependencies: {}
+          depends: []
+          hash: sha256-70e51dcbf9a1baa02bd1586c5044c6bacb35a40479203c59ae07dc8ad1111cf1
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: tool-usage/chatgpt-images@0.2.3
           variables:
             - description: "An OpenAI API key with access to the Images API, created at platform.openai.com. Every generated image is billed to the account that owns this key. It is a secret, so it is stored only in the gitignored .sous/.env.local file, where the image scripts read it when the environment does not already carry OPENAI_API_KEY. There is no default: without a key, no image can be generated."
               env: OPENAI_API_KEY
@@ -685,8 +994,57 @@ published:
               type: path
               validate:
                 minLength: 1
+        1.1.3:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            communication/control-flow:
+              declared: communication/control-flow@^1.1.0
+              kind: depends
+              range: ^1.1.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.1.0
+              kind: depends
+              range: ^1.1.0
+          depends:
+            - communication/agent-conduct@^1.0.0
+            - communication/control-flow@^1.1.0
+            - workflow/sub-agent-delegation@^1.1.0
+          hash: sha256-ccf08b56e8ae9c771eb7835224f0b84da51aa46afcdb8d864ad151b9c50c9626
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/agent-memory@1.1.3
+          variables:
+            - default: .sous/memories
+              description: Memory fragments are the Markdown sources a build composes into the agent's always-loaded instruction file. This setting names the tracked directory that holds them; agents read and write memories there, never in a compiled instruction file. The default is the directory sous init creates for those fragments. Any path works, either relative to the project root or absolute. The communication/agent-conduct recipe asks the same question, so one answer serves both.
+              env: MEMORY_ROOT
+              example: .sous/prompts/memories
+              name: memoryRoot
+              prompt: Where are this project's tracked memory fragments kept?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: .sous/memories/conventions
+              description: When the user asks for a coding convention, style or preference that no instruction records yet, the agent records it as a memory fragment, and this setting names the tracked source directory it writes to; never point it at a compiled output. The default is a conventions directory inside the default memory directory. Any path works, either relative to the project root or absolute, and it is usually inside the memory directory so a build picks the conventions up.
+              env: CONVENTIONS_SOURCE_DIR
+              example: .sous/prompts/memories/conventions
+              name: conventionsSourceDir
+              prompt: Where should newly recorded coding conventions be written?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
     workflow/autonomous-work:
-      description: "Let the agent keep working while the user is away: a thorough planning pass that settles the scope and asks everything only the user can answer, a quick check for questions, permissions and known blockers before the user leaves, ways of getting past blockers without the user, a list of blocker checks that grows with every unexpected blocker, and one report on return with the blockers last."
+      description: "Let the agent carry out agreed work alone, all the way to an end state the user chooses: a thorough planning pass that settles the scope, runs the blocker checks and walks through what only the user can answer; a loud stop before the user leaves when something will block the work; rules that keep Claude Code from stopping at a prompt; and one report on return with the blockers last."
       path: recipes/workflow/autonomous-work
       versions:
         1.2.3:
@@ -714,6 +1072,31 @@ published:
           subscribes: []
           tag: workflow/autonomous-work@1.2.3
           variables: []
+        1.3.0:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.1.0
+              kind: depends
+              range: ^1.1.0
+            communication/control-flow:
+              declared: communication/control-flow@^1.3.0
+              kind: depends
+              range: ^1.3.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.1.0
+              kind: depends
+              range: ^1.1.0
+          depends:
+            - communication/control-flow@^1.3.0
+            - communication/agent-conduct@^1.1.0
+            - workflow/sub-agent-delegation@^1.1.0
+          hash: sha256-e6b28383c2b9c6877209c09ba96574d9d90bdf06715821adc2758baf93f9e997
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/autonomous-work@1.3.0
+          variables: []
     workflow/github-projects:
       description: "The GitHub Issues and Projects v2 workflow: how issues are written, picked up, moved across a board's Status column, and closed, with action skills for creating an issue, picking one to work on, and filing tech debt, and for creating, amending and reviewing goals that several issues work toward."
       path: recipes/workflow/github-projects
@@ -737,6 +1120,168 @@ published:
           releasedAt: 2026-12-04T06:06:18.842Z
           subscribes: []
           tag: workflow/github-projects@1.1.5
+          variables:
+            - description: Every issue this recipe's skills read, create or close belongs to one repository, and this setting names it as the owner and repository joined by a slash, exactly as the `gh` command line accepts it. There is no default, because no other project's repository would be a safe guess. The owner may be an organization or a personal account, and the repository does not have to be the one this project's code lives in.
+              env: GITHUB_REPO
+              example: acme/widget-api
+              name: githubRepo
+              prompt: Which GitHub repository do this project's issues live in?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$
+            - description: Projects v2 boards hang off an organization or a personal account rather than off a repository, and this owner is what the `gh project` commands are given. There is no default. For an organization board this is the organization login; for a personal board it is your own GitHub login, which may differ from the owner half of the repository setting.
+              env: GITHUB_PROJECT_OWNER
+              example: acme
+              name: githubProjectOwner
+              prompt: Which organization or user owns the Projects v2 board?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[A-Za-z0-9-]+$
+            - description: Each board carries a small number that identifies it to the `gh project` commands, and it is the last segment of the board's URL, so board https://github.com/orgs/acme/projects/1 is number 1. There is no default. Any positive whole number is acceptable; it is the board's number, not its position in any list you see.
+              env: GITHUB_PROJECT_NUMBER
+              example: 1
+              name: githubProjectNumber
+              prompt: What is the Projects v2 board's number?
+              required: true
+              scope: shared
+              secret: false
+              type: number
+              validate:
+                min: 1
+            - description: Moving an issue between board columns goes through the GraphQL API, which addresses the board by an opaque node ID rather than by its number. Read it once with `gh project view <number> --owner <owner> --format json` and paste it here. There is no default, and the value is not something you can compose by hand; every board's ID begins with `PVT_`.
+              env: GITHUB_PROJECT_ID
+              example: PVT_kwDOABcDeF4AbCdE
+              name: githubProjectId
+              prompt: What is the Projects v2 board's GraphQL node ID?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^PVT_[A-Za-z0-9_-]+$
+            - description: The workflow in this recipe moves work by setting one single-select field, Status, and the GraphQL API addresses that field by its own node ID. Read it with `gh project field-list <number> --owner <owner>`. There is no default. If your board renames the column field, this is still the field that holds the workflow states; every such ID begins with `PVTSSF_`.
+              env: GITHUB_STATUS_FIELD_ID
+              example: PVTSSF_lADOABcDeF4AbCdEzgWxYz12
+              name: githubStatusFieldId
+              prompt: What is the node ID of the board's Status field?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^PVTSSF_[A-Za-z0-9_-]+$
+            - description: Each value of the Status field has its own option ID, and this one names the column where unstarted work waits. Read it with `gh project field-list <number> --owner <owner>`, which lists every option alongside its ID. There is no default. An option ID is eight hexadecimal characters, and it is tied to the column's identity rather than to its label, so it survives a rename.
+              env: GITHUB_STATUS_BACKLOG_ID
+              example: f75ad846
+              name: githubStatusBacklogId
+              prompt: What is the option ID of the Status value "Backlog"?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[0-9a-f]{8}$
+            - description: The option ID of the column holding work that is specified and ready to be picked up; agents move an issue here once it is well enough described to start. Read it with `gh project field-list <number> --owner <owner>`. There is no default, and the value is eight hexadecimal characters. Point it at whichever of your columns plays this part if yours carries another name.
+              env: GITHUB_STATUS_READY_ID
+              example: 61e4505c
+              name: githubStatusReadyId
+              prompt: What is the option ID of the Status value "Ready"?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[0-9a-f]{8}$
+            - description: The option ID of the column an issue moves to when work on it actually begins. Read it with `gh project field-list <number> --owner <owner>`. There is no default, and the value is eight hexadecimal characters. Point it at whichever of your columns means active work if yours carries another name.
+              env: GITHUB_STATUS_IN_PROGRESS_ID
+              example: 47fc9ee4
+              name: githubStatusInProgressId
+              prompt: What is the option ID of the Status value "In Progress"?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[0-9a-f]{8}$
+            - description: The option ID of the column an issue moves to once its change is open for review and the work is out of the author's hands. Read it with `gh project field-list <number> --owner <owner>`. There is no default, and the value is eight hexadecimal characters. Boards without a review column can point this at the column that best matches, and the workflow still reads correctly.
+              env: GITHUB_STATUS_IN_REVIEW_ID
+              example: df73e18b
+              name: githubStatusInReviewId
+              prompt: What is the option ID of the Status value "In Review"?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[0-9a-f]{8}$
+            - description: The option ID of the column that finished work lands in, which is where an issue goes as it is closed. Read it with `gh project field-list <number> --owner <owner>`. There is no default, and the value is eight hexadecimal characters. Point it at whichever column your board treats as the end of the line.
+              env: GITHUB_STATUS_DONE_ID
+              example: "98236657"
+              name: githubStatusDoneId
+              prompt: What is the option ID of the Status value "Done"?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                pattern: ^[0-9a-f]{8}$
+            - description: Agents use this to assign issues to you and to filter the board down to your own work, so it is your login rather than anything about the project. There is no default, since no answer would be right for a second person on the team; for the same reason the answer is kept in the gitignored local env file, and each teammate answers it for themselves.
+              env: GITHUB_USER_LOGIN
+              example: octocat
+              name: githubUserLogin
+              prompt: What is your GitHub login?
+              required: true
+              scope: local
+              secret: false
+              type: string
+              validate:
+                pattern: ^[A-Za-z0-9-]+$
+            - description: Your display name, written into the issues and board updates agents compose on your behalf, so that prose reads as though a person wrote it. There is no default. Any form you are happy to see in public issue text is acceptable; like the login above, it is personal, so it is kept in the gitignored local env file.
+              env: USER_FULL_NAME
+              example: Ada Lovelace
+              name: userFullName
+              prompt: What is your full name, as it should appear in issue text?
+              required: true
+              scope: local
+              secret: false
+              type: string
+              validate:
+                minLength: 1
+            - default: gh-
+              description: Agents join this prefix to a bare issue number to build a ticket ID, so issue 47 becomes gh-47 when the prefix is 'gh-'. Include any trailing separator, because nothing is inserted between the prefix and the number. The default suits GitHub issues, which is what this recipe tracks; any prefix is acceptable, and an empty answer means the bare number is used on its own. The task-files recipe asks the same question, so a single answer serves both.
+              env: SOUS_VAR_TICKET_PREFIX
+              example: PROJ-
+              name: ticketPrefix
+              prompt: What prefix goes in front of a ticket number when you compose a branch name?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+        1.1.6:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - workflow/sub-agent-delegation@^1.0.0
+            - communication/agent-conduct@^1.0.0
+          hash: sha256-1a9b862ea18f6a839059a990b4a0dd8f4255f5b8fc36f53f27b6df13a6c00789
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/github-projects@1.1.6
           variables:
             - description: Every issue this recipe's skills read, create or close belongs to one repository, and this setting names it as the owner and repository joined by a slash, exactly as the `gh` command line accepts it. There is no default, because no other project's repository would be a safe guess. The owner may be an organization or a personal account, and the repository does not have to be the one this project's code lives in.
               env: GITHUB_REPO
@@ -1021,8 +1566,18 @@ published:
           subscribes: []
           tag: workflow/sub-agent-delegation@1.1.5
           variables: []
+        1.1.6:
+          dependencies: {}
+          depends: []
+          hash: sha256-2e8289192b5b7c97a72cfd078c75a548572c2d55cb9886f3eb2d622215e237d3
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/sub-agent-delegation@1.1.6
+          variables: []
     workflow/task-files:
-      description: "Per-branch task files: one working-notes file per git branch, with skills for starting a task, resuming one, updating it before a session ends, carrying remaining work into a follow-up branch, and a /wrap-up command that brings a session to a clean stopping point and sets up the next sessions."
+      description: "Per-branch task files: one working-notes file per git branch, with skills for starting a task, resuming one, updating it before a session ends, carrying remaining work into a follow-up branch, a /wrapup command that converges a session so it can be closed without losing anything important, and a /sitrep command that reports where all the work stands."
       path: recipes/workflow/task-files
       versions:
         1.1.1:
@@ -1165,3 +1720,99 @@ published:
               scope: local
               secret: false
               type: string
+        2.0.0:
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/autonomous-work:
+              declared: workflow/autonomous-work@^1.3.0
+              kind: depends
+              range: ^1.3.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - workflow/sub-agent-delegation@^1.0.0
+            - communication/agent-conduct@^1.0.0
+            - workflow/autonomous-work@^1.3.0
+          hash: sha256-ae099db468e48425a2742acabff7ab7243b56785adafe99765f5bf3283ef52f9
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/task-files@2.0.0
+          variables:
+            - default: .sous/tasks
+              description: This recipe mandates the creation of task files that are stored locally and, in general, should not be committed. This setting dictates the path in which agents will store and search for your task files. The default value stores task files in the project's .sous directory, but you can specify any local path, either relative to the project root or absolute.
+              env: TASK_FILE_ROOT
+              example: .claude/tasks
+              name: taskFileRoot
+              prompt: Where should task files be stored?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: PROJ-1234
+              description: The skills in this recipe quote a ticket ID in their trigger phrases and in the branch and file names they show as examples, and an ID in the shape your own tracker uses is what makes those examples recognisable. The default is a generic Jira-style placeholder that belongs to no real tracker, so replace it with whatever your team actually types, whether that is a Jira key, a GitHub issue reference, or something else entirely.
+              env: TICKET_ID_EXAMPLE
+              example: gh-47
+              name: ticketIdExample
+              priority: high
+              prompt: What does one of your ticket IDs look like?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                minLength: 1
+            - default: PROJ-
+              description: Agents join this prefix to a bare ticket number to build a full ticket ID, so ticket 1234 becomes PROJ-1234 when the prefix is 'PROJ-'. Include any trailing separator, because nothing is inserted between the prefix and the number. The default suits a Jira-style tracker; any prefix is acceptable, and an empty answer means the bare number is used on its own. The github-projects recipe asks the same question, so a single answer serves both.
+              env: SOUS_VAR_TICKET_PREFIX
+              example: gh-
+              name: ticketPrefix
+              priority: high
+              prompt: What prefix goes in front of a ticket number when you compose a branch name?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - default: ""
+              description: Agents prepend this to every branch name they create, which is how your branches stay grouped under your initials or your username. The default is empty, so a branch name begins with the ticket ID and nothing else. Any prefix is acceptable; include the trailing separator you want to see in the finished branch name.
+              env: FEATURE_BRANCH_PREFIX
+              example: luke/
+              name: featureBranchPrefix
+              prompt: What prefix should new feature branches start with?
+              required: false
+              scope: local
+              secret: false
+              type: string
+    workflow/worktrees:
+      description: "Git worktrees for agents: when to use one, where an agent creates one, how the project's git hooks set a new one up automatically, how worktrees are cleaned up, and why bare git stash is off limits; with a /configure-worktrees command that sets a project up with sous init."
+      path: recipes/workflow/worktrees
+      versions:
+        1.0.0:
+          dependencies: {}
+          depends: []
+          hash: sha256-45b7c05b62d4104b8df4373fd00461b1330acefc38e9d7223ce4e59df1607d03
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-05T07:54:57.650Z
+          subscribes: []
+          tag: workflow/worktrees@1.0.0
+          variables:
+            - default: ~/worktrees
+              description: "An agent that creates a worktree puts it in this directory, at <owner>/<repo>/<name> below it, where owner and repo come from the project's origin remote (or the main checkout's folder name when there is none). The default keeps worktrees outside every checkout, which matters: a worktree inside the checkout makes Claude Code also load the main checkout's CLAUDE.md. Any directory outside the project works, absolute or starting with ~. Worktrees a tool creates itself (such as a coding agent's own isolation) stay wherever that tool puts them."
+              example: ~/code/worktrees
+              name: worktreeRoot
+              prompt: Where should agents create new git worktrees?
+              required: true
+              scope: local
+              secret: false
+              type: path
+              validate:
+                minLength: 1
