@@ -18,14 +18,14 @@ formatVersion: 1
 
 namespace: omakase
 name: house
-version: 1.1.1
+version: 1.2.0
 
 description: >-
   The standard set of recipes, chosen for you: the conduct, plain-speech and
   session-steering rules, evidence and verification, sub-agent delegation,
-  per-branch task files, work while the user is away, sources of truth,
-  improving the agent's own instructions, the design tenets, and temporary
-  public URLs to local ports.
+  per-branch task files, git worktrees, work while the user is away, sources
+  of truth, improving the agent's own instructions, the design tenets, and
+  temporary public URLs to local ports.
 
 subscribes:
   - communication
@@ -34,6 +34,7 @@ subscribes:
   - workflow/autonomous-work
   - workflow/sources-of-truth
   - workflow/sub-agent-delegation
-  - workflow/task-files
+  - workflow/task-files@^2.0.0
+  - workflow/worktrees
   - engineering/design-tenets
   - tool-usage/cloudflare-tunnels
