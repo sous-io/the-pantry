@@ -23,8 +23,9 @@ the user's attention or input, whoever raised it.
 
 Break the material into items. Each item is roughly one question the user needs to answer; split an
 item that holds two questions. Name the items 1, 2, 3, and so on; when the items already carry their
-own numbers (task files named `0300-...`, for example), use those numbers as the names. Show the
-whole list first, names and titles only, and say that the walk waits for "Next" (or a reply that is
+own numbers (task files named `0300-...`, for example), use those numbers as the names. Settle what
+needs no question first ("Ask or Decide", below). Show the whole list first, tags and titles only,
+then anything decided without asking, and say that the walk waits for "Next" (or a reply that is
 only an option number) after each item.
 In the same casual sentence or the next, state the walk's action policy (see "Discussion or
 Action"):
@@ -35,11 +36,15 @@ option number also moves us on. We're just discussing
 these; I won't change anything unless you tell me to, now or, more likely, once we've
 been through every item.
 
-1. How do we want to store secrets?
-2. Who can read the production logs?
-3. Do we keep the nightly backup job?
-4. What happens to accounts that have not logged in for a year?
-5. Which regions do we deploy to?
+- [I-1] How do we want to store secrets?
+- [I-2] Who can read the production logs?
+- [I-3] Do we keep the nightly backup job?
+- [I-4] What happens to accounts that have not logged in for a year?
+- [I-5] Which regions do we deploy to?
+
+Decided without asking:
+- Log timestamps move to UTC. The servers disagree on time zones, which garbles every
+  incident timeline, and nothing reads local time.
 ```
 
 ## Discussion or Action
@@ -104,72 +109,12 @@ hosting provider's secrets service (item 1), and another is limiting the product
 to the on-call engineer (item 2).
 ```
 
-## Present One Item
+@~communication/control-flow/_partials/walk-items.md
 
-- One item per message.
-- Title: `Item <name> - <question> (<position>/<total>)`.
-- Explain what the user needs to consider in plain English, assuming the user does not know the
-  background, and give only the background the decision needs. At most 3 paragraphs or 12
-  sentences; aim for 2 paragraphs or 8 sentences.
-- Considerations and technical details MAY follow as short bullets, without jargon.
-- When there are reasonable options, number them, mark the recommended one, close with one line
-  on what the choice costs, and ask "Which option? 1, 2, 3, or something else?"
-- NEVER use a structured question tool (in Claude Code, `AskUserQuestion`); the user answers in
-  their own words.
+### Under a Policy That Acts
 
-```text
-Item 1 - How do we want to store secrets? (1/5)
-
-The app needs three secrets to run: the database password, the payment provider's key and
-the email service's key. They sit in a plain text file on the server, so anyone who can log
-in to the server can read them, and nobody would notice if they were copied. We need one
-place to keep them where access is limited and every read is recorded.
-
-Considerations:
-- The hosting provider's secrets service costs about 40 cents per secret per month.
-- A self-hosted secrets server costs nothing to license, but it is one more server to patch.
-- Moving the three secrets takes about an hour, plus one deploy, whichever we pick.
-
-Options:
-1. Use the hosting provider's secrets service. (recommended)
-2. Use a self-hosted secrets server.
-3. Keep the file, but lock it down to the app's own account.
-
-Option 2 adds a server someone must keep patched; the others add no ongoing work.
-
-Which option? 1, 2, 3, or something else?
-```
-
-## Move Forward Only When the User Says So
-
-NEVER present the next item until the user's reply is one of these, in any case:
-
-- **"Next".** Only the word "Next" moves the walk on; "ok", "sounds good" or "go on" do not. When
-  the same reply also answers the item ("option 2, next"), record the answer and move on.
-- **Only an option number**, when the item presents options ("2"). It answers the item and moves
-  on.
-
-Any other reply is about the current item, including an option number with anything else besides
-"Next" ("2, but check the price first"): respond to it and stay on that item. Accept the number
-tentatively, and wait for an explicit "Next" before moving on. The rule, in the user's words:
-
-> "If the walk step presents options and the user replies with only an option number, that counts
-> as next. If the user replies with an option number and then says something else besides "next",
-> then the user is still discussing this item. Accept the number tentatively, but go back to
-> waiting for an explicit "next" before you move on."
->
->   -- **The user** in an agent session walking an overnight report (2026-09-29)
-
-When the reply answers the item without moving on, end the reply by asking for "Next". In a
-discussion-only walk, that is all:
-
-```text
-Noted: we'll use the hosting provider's secrets service. If that's right, say "Next" to
-move on to item 2.
-```
-
-Under a policy that acts after each item, also name the action that will start before the next
-item is shown:
+Under a policy that acts after each item (or sub-item), every reply that asks for "Next" also names
+the action that will start before the next item is shown:
 
 ```text
 Noted: we'll use the hosting provider's secrets service. If that's right, say "Next" to
@@ -177,69 +122,54 @@ move on to item 2. As you asked, before I show item 2 I'll dispatch a background
 move the three secrets into the hosting provider's secrets service.
 ```
 
-An option number with something else, which the agent accepts tentatively (the user replied "1, but
-what does it cost for all three?"):
-
-```text
-Option 1 costs about 1.20 dollars a month for the three secrets (40 cents each). I've noted option 1
-for now; say "Next" to move on to item 2, or tell me if the cost changes your mind.
-```
-
-A reply that is only an option number (the user replied "1") moves straight on, recording the
-answer in one line above the next item:
-
-```text
-Noted: we'll use the hosting provider's secrets service.
-
-Item 2 - Who can read the production logs? (2/5)
-...
-```
-
-Under a policy that acts after each item, that line also names the action just started ("I've
-dispatched a background agent to move the three secrets.").
-
-## When the List Changes
-
-- A new item comes up: say so, add it, and give the new total.
-- An answer changes a later item: say so, and keep going.
-- An item is no longer needed: say so once, skip it, and never mention it again.
-
-```text
-Your answer on item 2 means we also need to decide how long logs are kept, so I've added it
-as item 6. The list is now 6 items long.
-
-Item 3 is no longer needed: you already answered it in item 2, so we'll skip it.
-```
+A reply that is only an option number moves straight on, and the line recording the answer also
+names the action just started ("I've dispatched a background agent to move the three secrets.").
 
 @~communication/control-flow/_partials/walk-splitting.md
 
 The walk is on item 3 of 5, and item 3 turns out to hold three questions:
 
-```text
+````text
 Item 3 is really three separate questions, so I've split it into items 3-a, 3-b and 3-c,
 right after item 3. The list is now 8 items long.
 
 Remaining:
 
-3-a. Do we keep a nightly backup at all?
-3-b. How long do we keep each backup?
-3-c. Who is told when a backup fails?
-4. What happens to accounts that have not logged in for a year?
-5. Which regions do we deploy to?
+- [I-3-a] Do we keep a nightly backup at all?
+- [I-3-b] How long do we keep each backup?
+- [I-3-c] Who is told when a backup fails?
+- [I-4] What happens to accounts that have not logged in for a year?
+- [I-5] Which regions do we deploy to?
 
-Item 3-a - Do we keep a nightly backup at all? (4/8)
+```text
+
+════════════════════════════════════════════════════════════════════════════════
+
+```
+
+**[I-3-a] Do we keep a nightly backup at all? (item 4 of 8)**
 
 We back up the database every night and keep the copies on a separate server. Nobody has
 restored from one in two years, and the job costs about 30 dollars a month to run.
 
-Options:
-1. Keep the nightly backup. (recommended)
-2. Stop it and rely on the hosting provider's weekly snapshot.
+**Options**
 
-Option 2 saves 30 dollars a month, but a failure could lose up to a week of orders.
+- [O-1] **Keep the nightly backup.** (recommended)
+- [O-2] **Stop it.** Rely on the hosting provider's weekly snapshot instead.
 
-Which option? 1, 2, or something else?
+**Costs**
+
+- `[O-1]` costs about 30 dollars a month.
+- `[O-2]` could lose up to a week of orders in a failure.
+
+Which option? 1, 2, a mix (for example `1 with 2b`), or something else?
+
+```text
+
+════════════════════════════════════════════════════════════════════════════════
+
 ```
+````
 
 ## Finish
 

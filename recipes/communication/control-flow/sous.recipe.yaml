@@ -2,14 +2,16 @@
 #
 # Generic interaction commands: approve, delegate, opine, repeat, research,
 # walk and walk-deeper. Partials in _partials/ (the arguments rule, the walk's
-# splitting rules) are included by the commands and never installed on their
-# own. No project-specific variables; the only template substitution any of
-# them makes is the auto-var sousTemplatePath.
+# item rules and splitting rules) are included by the commands, and by other
+# recipes' commands that walk the user through questions (such as /plan-auto),
+# and are never installed on their own. No project-specific variables; the
+# only template substitution any of them makes is the auto-var
+# sousTemplatePath.
 formatVersion: 1
 
 namespace: communication
 name: control-flow
-version: 1.2.2
+version: 1.3.0
 
 description: >-
   Generic interaction skills for steering a session: approve a plan and proceed,

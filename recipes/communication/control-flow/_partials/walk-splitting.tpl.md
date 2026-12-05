@@ -11,8 +11,8 @@ or the user asks with `/walk-deeper`.
 - Name them as sub-items of it: `3-a`, `3-b` under item 3, or `0300-Q1`, `0300-Q2` under item
   `0300`. Any sensible suffix works, and a sub-item MAY be split again, to any depth (`3-a-1`).
   Depth only changes the name.
-- Count every item, parent and sub-item alike, as one flat list: (position/total). The counter only
-  needs to be roughly right; it shows how far the walk has come and how much remains.
+- Count every item, parent and sub-item alike, as one flat list: (item position of total). The
+  counter only needs to be roughly right; it shows how far the walk has come and how much remains.
 - The sub-items answer the parent: the parent gets no answer of its own, and the recap at the end of
   the walk lists the sub-items' answers under it.
 - The sub-items follow the walk's action policy. A split never changes the policy and is never

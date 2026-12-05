@@ -1,6 +1,6 @@
 ---
 name: afk
-description: The user is stepping away for a long time; work through the to-do list without them, then report.
+description: The user is leaving now, for hours; carry out the agreed work alone, all the way to its end state, then report.
 argument-hint: "[how long, or what to focus on]"
 disable-model-invocation: true
 ---
@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 How long, or what to focus on: $ARGUMENTS
 
-The user expects to be away for a long time. The longer they are gone, the more it costs them to
-come back to missing work, so try hard to get past every blocker: use every technique below before
-recording one as a blocker, and weigh how much work each blocker holds up.
+The user expects to be away for hours: one blocker left standing can cost a whole work window of
+six to eight hours. Try hard to get past every blocker: use every technique below before recording
+one as a blocker, and weigh how much work each blocker holds up.
 
 @~workflow/autonomous-work/_partials/work-while-away.md
 
