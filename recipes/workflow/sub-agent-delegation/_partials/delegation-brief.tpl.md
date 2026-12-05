@@ -2,7 +2,7 @@
 
 - Background and parallel by default, independent dispatches batched into one message. Tell the user
   in one line what went out, then keep the conversation going.
-- Keep in the main session what needs the conversation, task file writes, and anything a one-line
+- Keep in the main session what needs the conversation, task file reads and writes, and anything a one-line
   command answers.
 - Sub-agents never run the top tier: the second tier for substantive work, lower for rote work, a
   script for anything a script can collect.

@@ -14,7 +14,10 @@ metadata:
   tags: [github, issues, goals, project-management]
 ---
 
-Review a goal in `{{ githubRepo }}`. Treat any text after `/review-goal` as the goal's number.
+Review a goal in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
+(`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
+say which repository was found, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`){% endif %}. Treat any text after `/review-goal` as the goal's number.
 A review never changes what a goal asks for; when the user wants that, YOU MUST load
 `amend-goal` instead.
 

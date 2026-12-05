@@ -26,8 +26,15 @@ take back. This project sets, for each kind, when the agent may take it without 
   the agent still judges by context and severity whether the work calls for it; for example, a
   security issue leans heavily toward being filed, as confidential or private when the tracker
   supports it.
-- **Up-front approval always counts.** Anything the user approves up front, in `/plan-auto` or in
-  the quick check `/afk` and `/brb` run before the user leaves, is allowed whatever its setting.
+- **Up-front approval always counts.** Anything the user approves up front, including the end state
+  given to `/plan-auto` (for `full`, the merge and the release), is allowed whatever its setting.
+- **Coordinate merges with other sessions.** Before merging into a branch that releases or deploys,
+  look for other agent sessions working on the same repository (in Claude Code, `ListAgents`), and
+  tell them "merging PR #N". Never merge while a release started by an earlier merge is still
+  running. After another session's merge lands, rebase onto it and run the full checks again before
+  merging: two branches can each pass CI and still break each other, for example when one moves
+  files the other edits. When two branches overlap, agree which merges first; the other carries its
+  change across.
 - **Anything not in the table is `on-request`**, for example a push to a branch others work on, a
   force push, or an edit to a shared document.
 - **Asking for approval shows exactly what would happen:** the full text of anything written, drafted

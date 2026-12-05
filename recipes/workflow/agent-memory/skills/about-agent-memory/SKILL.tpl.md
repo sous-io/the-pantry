@@ -69,6 +69,27 @@ for specific tasks, is a step-by-step procedure, or would bloat every session if
 Skills load on demand; `about-agent-skills` covers how to write one. Neither memories nor skills name
 specific tickets or one-off objectives.
 
+## Spending Tokens Well
+
+These rules apply to every instruction an agent writes (memories, skills, commands, partials,
+reference files):
+
+- **Load less up front.** Keep always-loaded text small, and expose the rest as a trail the agent
+  follows (a memory points at a skill, a skill at its reference files). Weigh each step: an agent
+  may not follow the trail, and every step costs a read.
+- **Commands beat skills.** A command runs because the user declared the action; a skill loads only
+  when the agent recognizes the need.
+- **Split deep-dives into reference files** inside the skill's folder, in several levels where that
+  helps (a `general.md`, then one file per tool).
+- **Partials** raise the chance an agent sees a rule (in every command that includes it) without
+  every session loading it.
+- **Be brief in text humans do not read.** This is the best saving. Never cut a fact or a necessary
+  word to get it.
+- **Script repeated actions.** Steps agents repeat by hand become a script, ideally `.mjs` (Node,
+  any platform), which every later session runs instead of re-deriving.
+- **Tokens differ in value.** A top-tier model's token costs more than a lower tier's, and the main
+  session's tokens are worth more than a sub-agent's (they also hold up the user).
+
 ## Writing guidelines
 
 - Do: use bullets, combine related concepts, use precise words, point at code or another memory file

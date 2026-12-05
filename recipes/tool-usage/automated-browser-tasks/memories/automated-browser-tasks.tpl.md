@@ -31,6 +31,11 @@ itself and reports the result plus any link or actionable message.
 
 ## Available Tasks
 
+{% if browserAutomationScriptsDir == blank -%}
+_No task scripts are listed: `browserAutomationScriptsDir`, the directory that holds them, is not
+set. Ask the user where the task scripts are, and ask the user to run
+`sous vars ask browserAutomationScriptsDir`._
+{%- else -%}
 {% getFiles browserTasks root=browserAutomationScriptsDir include="*.mjs" import="meta" -%}
 {% if browserTasks.size > 0 -%}
 {%- for t in browserTasks %}
@@ -49,3 +54,4 @@ itself and reports the result plus any link or actionable message.
 {% else -%}
 _No automation tasks exist yet. Load `create-automated-browser-task` to add one._
 {% endif %}
+{%- endif %}

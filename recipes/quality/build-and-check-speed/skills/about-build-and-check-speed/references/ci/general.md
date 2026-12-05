@@ -73,6 +73,14 @@ A tool cache is different from the **dependency cache** (the package manager's s
 everything) and a **build cache** (a whole task's output restored by a tool such as Turborepo, see
 [../builds/turborepo.md](../builds/turborepo.md)).
 
+## Skip What a Change Does Not Need
+
+CI an agent designs or changes skips, programmatically, every check the change cannot affect: a
+change to documentation alone runs no build or test job; a change to one package runs that
+package's jobs and its dependents'. Decide it from the changed paths (a "changes" job, or the
+provider's path filters), never from a person remembering to skip. The section below says what that
+costs and how to keep a required check reporting.
+
 ## What Path Filters and Caches Cost
 
 Path filters and caches can hide a break: a filter that misses a shared input skips a job that should have run, and a

@@ -16,17 +16,57 @@ metadata:
 The project uses **GitHub Issues** for tickets and a **GitHub Projects (v2) board** for status
 tracking. Issues live in the repository; the board tracks their status via a single-select
 `Status` field.
-
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif -%}
+{% if githubProjectNumber != blank -%}
+  {%- assign projectNumber = githubProjectNumber -%}
+{%- else -%}
+  {%- assign projectNumber = "<PROJECT_NUMBER>" -%}
+{%- endif -%}
+{% if githubProjectOwner != blank -%}
+  {%- assign projectOwner = githubProjectOwner -%}
+{%- else -%}
+  {%- assign projectOwner = "<PROJECT_OWNER>" -%}
+{%- endif -%}
+{% if githubProjectId != blank -%}
+  {%- assign projectId = githubProjectId -%}
+{%- else -%}
+  {%- assign projectId = "<PROJECT_ID>" -%}
+{%- endif -%}
+{% if githubStatusFieldId != blank -%}
+  {%- assign statusFieldId = githubStatusFieldId -%}
+{%- else -%}
+  {%- assign statusFieldId = "<STATUS_FIELD_ID>" -%}
+{%- endif -%}
+{% if githubUserLogin != blank -%}
+  {%- assign me = githubUserLogin -%}
+{%- else -%}
+  {%- assign me = "@me" -%}
+{%- endif %}
 ## Key Values
 
-- **User**: {{ userFullName }}
-- **User GitHub login**: `{{ githubUserLogin }}`
-- **Repository**: `{{ githubRepo }}`
-- **Project owner**: `{{ githubProjectOwner }}`
-- **Project number**: `{{ githubProjectNumber }}`
-- **Project node ID**: `{{ githubProjectId }}`
-- **Status field ID**: `{{ githubStatusFieldId }}`
-
+- **User**: {% if userFullName != blank %}{{ userFullName }}{% else %}not set{% endif %}
+- **User GitHub login**: {% if githubUserLogin != blank %}`{{ githubUserLogin }}`{% else %}not set; the
+  commands below use `@me`, the account `gh` is signed in as{% endif %}
+- **Repository**: {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}not set; the commands below
+  use the current checkout's repository, so confirm with the user that the issues live there{% endif %}
+- **Project owner**: {% if githubProjectOwner != blank %}`{{ githubProjectOwner }}`{% else %}not set{% endif %}
+- **Project number**: {% if githubProjectNumber != blank %}`{{ githubProjectNumber }}`{% else %}not set{% endif %}
+- **Project node ID**: {% if githubProjectId != blank %}`{{ githubProjectId }}`{% else %}not set{% endif %}
+- **Status field ID**: {% if githubStatusFieldId != blank %}`{{ githubStatusFieldId }}`{% else %}not set{% endif %}
+{% if githubRepo == blank or githubUserLogin == blank or githubProjectOwner == blank or githubProjectNumber == blank or githubProjectId == blank or githubStatusFieldId == blank %}
+A value marked "not set" has not been answered. Find it yourself: the repository with
+`gh repo view --json nameWithOwner -q .nameWithOwner`, the login with `gh api user -q .login`,
+the boards and their numbers with `gh project list --owner <owner>`, the node ID with
+`gh project view <number> --owner <owner> --format json`, and the Status field and option IDs
+with `gh project field-list <number> --owner <owner> --format json`. Say what was found, put it in
+place of the upper-case placeholders in the commands below, and offer to save it for the user
+with `sous vars ask workflow/github-projects --answer <name>=<value>` (one `--answer` per value)
+and `sous build`.
+{% endif %}
 ## Ticket IDs and Branch Names
 
 Outside of GitHub itself, issue numbers are always written with the `{{ ticketPrefix }}` prefix:
@@ -84,7 +124,7 @@ reviewing or closing a goal; picking up an issue that blocks a goal; or creating
 
 When starting work on an issue:
 
-1. If **unassigned**, assign it to the user (`{{ githubUserLogin }}`)
+1. If **unassigned**, assign it to the user (`{{ me }}`)
 2. If **assigned to someone else**, leave it alone and check with the user
 3. Ensure the issue is **on the board** (see Board Operations below); issues are NOT added
    automatically
@@ -125,19 +165,19 @@ All operations go through the `gh` CLI, which must be authenticated with the `pr
 
 **List issues:**
 ```bash
-gh issue list --repo {{ githubRepo }} --state open --limit 10
+gh issue list --repo {{ repo }} --state open --limit 10
 ```
-Add `--assignee {{ githubUserLogin }}`, `--label tech-debt`, or `--search "text"` to filter.
+Add `--assignee {{ me }}`, `--label tech-debt`, or `--search "text"` to filter.
 Add `--json number,title,assignees,labels,url` for parsable output.
 
 **View an issue:**
 ```bash
-gh issue view 47 --repo {{ githubRepo }} --comments
+gh issue view 47 --repo {{ repo }} --comments
 ```
 
 **Create an issue (pipe Markdown via heredoc):**
 ```bash
-cat <<'MD' | gh issue create --repo {{ githubRepo }} \
+cat <<'MD' | gh issue create --repo {{ repo }} \
   --title "Tech Debt: Refresh X" \
   --label tech-debt \
   --body-file -
@@ -156,36 +196,36 @@ The command prints the new issue's URL; the trailing number is the issue number.
 
 **Edit an issue:**
 ```bash
-gh issue edit 47 --repo {{ githubRepo }} --title "Updated title"
+gh issue edit 47 --repo {{ repo }} --title "Updated title"
 # or replace the body via stdin:
-cat <<'MD' | gh issue edit 47 --repo {{ githubRepo }} --body-file -
+cat <<'MD' | gh issue edit 47 --repo {{ repo }} --body-file -
 New body.
 MD
 ```
 
 **Assign:**
 ```bash
-gh issue edit 47 --repo {{ githubRepo }} --add-assignee {{ githubUserLogin }}
+gh issue edit 47 --repo {{ repo }} --add-assignee {{ me }}
 ```
 
 **Close / reopen:**
 ```bash
-gh issue close 47 --repo {{ githubRepo }} --comment "Resolved by #<pr-number>."
-gh issue reopen 47 --repo {{ githubRepo }}
+gh issue close 47 --repo {{ repo }} --comment "Resolved by #<pr-number>."
+gh issue reopen 47 --repo {{ repo }}
 ```
 
 ### Board Operations
 
 **Add an issue to the board** (required after creating; nothing is added automatically):
 ```bash
-gh project item-add {{ githubProjectNumber }} --owner {{ githubProjectOwner }} \
-  --url https://github.com/{{ githubRepo }}/issues/47 --format json
+gh project item-add {{ projectNumber }} --owner {{ projectOwner }} \
+  --url {% if githubRepo != blank %}https://github.com/{{ githubRepo }}/issues/47{% else %}"$(gh issue view 47 --repo {{ repo }} --json url -q .url)"{% endif %} --format json
 ```
 The JSON output's `id` is the board **item ID** needed for status changes.
 
 **Find the item ID for an existing issue:**
 ```bash
-gh project item-list {{ githubProjectNumber }} --owner {{ githubProjectOwner }} \
+gh project item-list {{ projectNumber }} --owner {{ projectOwner }} \
   --limit 200 --format json | jq -r '.items[] | select(.content.number == 47) | .id'
 ```
 
@@ -193,14 +233,14 @@ gh project item-list {{ githubProjectNumber }} --owner {{ githubProjectOwner }} 
 option IDs):
 ```bash
 gh project item-edit --id <ITEM_ID> \
-  --project-id {{ githubProjectId }} \
-  --field-id {{ githubStatusFieldId }} \
+  --project-id {{ projectId }} \
+  --field-id {{ statusFieldId }} \
   --single-select-option-id <STATUS_OPTION_ID>
 ```
 
 **Read the board:**
 ```bash
-gh project item-list {{ githubProjectNumber }} --owner {{ githubProjectOwner }} \
+gh project item-list {{ projectNumber }} --owner {{ projectOwner }} \
   --limit 200 --format json | jq -r '.items[] | "\(.content.number) | \(.status) | \(.title)"'
 ```
 `item-list` defaults to 30 items; always pass `--limit`.

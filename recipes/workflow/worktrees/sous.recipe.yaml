@@ -1,0 +1,45 @@
+# workflow/worktrees
+#
+# How agents use git worktrees: when to make one, where an agent puts one, how a
+# new worktree is set up (by the project's git hooks and the
+# scripts/init-new-worktree.mjs script that `sous init --hooks` writes, never by
+# hand), how worktrees are cleaned up, and why bare `git stash` is off limits.
+# The /configure-worktrees command helps a user bring a project up to that
+# setup. It ships no memory on purpose: a memory loads in every session, and the
+# about-worktrees description is enough for an agent to find it.
+formatVersion: 1
+
+namespace: workflow
+name: worktrees
+version: 1.0.0
+
+description: >-
+  Git worktrees for agents: when to use one, where an agent creates one, how
+  the project's git hooks set a new one up automatically, how worktrees are
+  cleaned up, and why bare git stash is off limits; with a
+  /configure-worktrees command that sets a project up with sous init.
+
+contents:
+  - kind: skills
+    include:
+      - skills/**/*
+
+variables:
+  - name: worktreeRoot
+    type: path
+    prompt: Where should agents create new git worktrees?
+    description: >-
+      An agent that creates a worktree puts it in this directory, at
+      <owner>/<repo>/<name> below it, where owner and repo come from the
+      project's origin remote (or the main checkout's folder name when there is
+      none). The default keeps worktrees outside every checkout, which matters:
+      a worktree inside the checkout makes Claude Code also load the main
+      checkout's CLAUDE.md. Any directory outside the project works, absolute
+      or starting with ~. Worktrees a tool creates itself (such as a coding
+      agent's own isolation) stay wherever that tool puts them.
+    example: ~/code/worktrees
+    default: ~/worktrees
+    required: true
+    scope: local
+    validate:
+      minLength: 1

@@ -1,5 +1,9 @@
 # Bug Issue Structure
-
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif %}
 Use this structure for defects and regressions (label: `bug`).
 
 ## Body Structure
@@ -25,7 +29,7 @@ Use this structure for defects and regressions (label: `bug`).
 ## Example CLI Invocation
 
 ```bash
-cat <<'MD' | gh issue create --repo {{ githubRepo }} \
+cat <<'MD' | gh issue create --repo {{ repo }} \
   --title "Symptom-oriented description of the breakage" \
   --label bug \
   --body-file -
@@ -40,7 +44,11 @@ Expected: ...
 Actual: ... (error output goes here, in a fenced block)
 MD
 ```
-
+{% if githubRepo == blank -%}
+`githubRepo` is not set, so the command looks up the current checkout's repository as it runs.
+Say which repository that is, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`.
+{% endif %}
 Note: when the body contains fenced code blocks (it usually should, for verbatim error output),
 write the body to a temp file and pass `--body-file <path>` instead of the heredoc, so the
 body's fences cannot collide with the surrounding markup.

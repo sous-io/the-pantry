@@ -1,30 +1,31 @@
 # workflow/autonomous-work
 #
-# Commands for letting the agent work while the user is away: /afk (a long
-# absence), /brb (a short one) and /plan-auto (the thorough preparation run
-# before either), plus the partials they share: Working Around Blockers,
-# Questions Worth Asking, Blocker Checks (a list that grows with every
-# unexpected blocker) and Work While Away (the shared body of /afk and /brb).
-# The partials live here because every skill that includes them is in this
-# recipe. Outward actions follow the project's settings in
+# Commands for letting the agent work while the user is away: /plan-auto (the
+# thorough preparation, ending when the agent is ready), then /afk (a long
+# absence) or /brb (a short one), which only the user starts. The partials
+# they share live here because every skill that includes them is in this
+# recipe: End States, Carrying Out the Plan, Never Stop at a Prompt, Working
+# Around Blockers, Questions Worth Asking, Blocker Checks (a list that grows
+# with every unexpected blocker) and Work While Away (the shared body of /afk
+# and /brb). Outward actions follow the project's settings in
 # communication/agent-conduct. No variables.
 formatVersion: 1
 
 namespace: workflow
 name: autonomous-work
-version: 1.2.3
+version: 1.3.0
 
 description: >-
-  Let the agent keep working while the user is away: a thorough planning
-  pass that settles the scope and asks everything only the user can answer,
-  a quick check for questions, permissions and known blockers before the
-  user leaves, ways of getting past blockers without the user, a list of
-  blocker checks that grows with every unexpected blocker, and one report on
-  return with the blockers last.
+  Let the agent carry out agreed work alone, all the way to an end state the
+  user chooses: a thorough planning pass that settles the scope, runs the
+  blocker checks and walks through what only the user can answer; a loud stop
+  before the user leaves when something will block the work; rules that keep
+  Claude Code from stopping at a prompt; and one report on return with the
+  blockers last.
 
 # Build dependencies: the partials these skills include live in these recipes.
 depends:
-  - communication/control-flow@^1.1.0
+  - communication/control-flow@^1.3.0
   - communication/agent-conduct@^1.1.0
   - workflow/sub-agent-delegation@^1.1.0
 
@@ -32,3 +33,14 @@ contents:
   - kind: skills
     include:
       - skills/**/*
+
+# A tool that waits for the user's answer stops autonomous work until the user
+# returns. Deny both in the project's Claude Code settings (never the user's).
+# ExitPlanMode stays allowed: denying it would trap a session in plan mode.
+edits:
+  - file: .claude/settings.json
+    ensureIncludes:
+      path: permissions.deny
+      items:
+        - AskUserQuestion
+        - EnterPlanMode

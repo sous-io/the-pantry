@@ -4,7 +4,8 @@ Wait until every agent working on this has returned, then report once, in this o
 
 1. The outcome, in one or two sentences, and in the same opening lines anything the user must do.
 2. The links the outcome rests on, each on its own line.
-3. Numbered points: what each finding says, not where it is.
+3. Numbered points: what each finding says, not where it is. Done work briefly; remaining work in
+   detail.
 4. The guesses and assumptions made, so the user can reverse any of them.
 5. Any improvements to the agent's instructions that were not made, under "Instruction
    Improvements"; an instruction found wrong was already fixed, and is a point under 3.

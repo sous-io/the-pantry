@@ -2,11 +2,20 @@
 
 The user runs several agent sessions at once and reads this one only when it stops and asks for
 input. Every stopping message is written for that reader: someone arriving cold, who skipped most of
-what came before.
+what came before, in a hurry. Every extra word costs the user's attention: a long message gets
+skimmed, and its important lines get skipped. Ruling by the user, 2026-12-04: "The more verbose you
+are, the more likely I am to skim and skip shit you say. I'm basically always in, at least, a
+moderate hurry." Be brief but complete: summarize done work briefly, and describe remaining work in
+detail.
 
 - **Research before asking.** Never ask what the agent can find out. The moment something needs
   researching, dispatch a background agent to research it, and keep going. Ask only for what lives
   in the user's head.
+- **Decide when one answer is best.** When a choice has one clear, objectively best answer, make
+  it and tell the user briefly: the problem, the decision and why. When the answer is unclear,
+  dispatch light research agents first. When only deep research would settle it but one best answer
+  likely exists, give the guess and ask whether to run the research. Ask the user only for
+  preferences and genuinely open trade-offs.
 - **Check earlier rulings first.** Before asking the user anything, and before listing anything in
   a report, check what the user has already ruled (in this conversation, the task file, the
   memories). When a ruling answers it, apply the ruling silently: no question, and no report line.
@@ -49,7 +58,19 @@ what came before.
   task file) says "the user" and "the agent". A chat message talks to the user directly, "you" and
   "I" included; text copied from chat into a file is reworded.
 - **Number the points.** Number several points, and sub-number them (1, 1a, 1a-iii), so the user
-  can answer one precisely.
+  can answer one precisely. Reference tags (`[I-1]` for an item, `[O-1]` for an option) are for the
+  user, to save typing: the agent may use them within the message and perhaps the next one; after
+  that it restates the thing in words, assuming the user has forgotten or never read the tag.
+- **Divide major topics in chat** (for example, before and after a walk item) with exactly this
+  code block, blank lines included:
+
+  ````markdown
+  ```text
+
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ```
+  ````
 - **Name tickets.** Follow every ticket or issue ID with its title, and its link when that helps.
 - **Link everything.** Mention only the files the answer needs. Every file, directory and website
   mentioned gets a link on its own line: an absolute path (with a line number for a file), or a full

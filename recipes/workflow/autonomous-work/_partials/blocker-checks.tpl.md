@@ -1,7 +1,8 @@
 ## Blocker Checks
 
-Run every check below before autonomous work starts. Turn each one that fails into a question or a
-permission request for the user, asked before the user leaves.
+Run every check below before autonomous work starts. Fix each failed check the agent can fix
+itself. One it cannot fix is a blocker for the user, raised as the command that includes this list
+says.
 
 1. **The code host's command-line tool is signed in.** The tool for the project's code host (for
    example `gh auth status`) reports a signed-in account with the scopes the work needs.
@@ -9,8 +10,10 @@ permission request for the user, asked before the user leaves.
    protection, or its protection allows this push.
 3. **Every remote accepts a push.** A dry-run push (`git push --dry-run`) to each remote the work
    will push to succeeds.
-4. **No command will stop at a permission prompt.** Every command the work needs has already run
-   once without a permission prompt; the user allows any that has not, now.
+4. **No command will stop at a permission prompt.** Every command the work needs has run once
+   without a prompt. Try each one that is safe to try (read-only, or local and easy to undo); for
+   one that is not (a database migration, a long download, anything outward), check whether the
+   permission rules already allow it. The user allows any that would prompt.
 5. **Every triggered run is confirmed to start.** When the work relies on a run that a push or a
    merge starts (a release, a deploy), the plan checks that the run appears within a few minutes
    (for example `gh run list`), and names the command the run would have executed, to be run by
@@ -25,6 +28,10 @@ permission request for the user, asked before the user leaves.
    through OIDC, the role's trusted subject matches the `sub` claim the code host actually sends,
    whose format a repository can customize (for example `gh api
    repos/<owner>/<repo>/actions/oidc/customization/sub`).
+8. **Claude Code cannot stop to ask.** In a Claude Code project, `permissions.deny` in
+   `.claude/settings.json` lists `AskUserQuestion` and `EnterPlanMode` (the
+   `workflow/autonomous-work` recipe adds both on `sous build`), and no `permissions.ask` rule
+   matches a command the work runs (for example `jq '.permissions' .claude/settings.json`).
 
 This list grows. When autonomous work hits a blocker that no check here caught, add one check that
 would have caught it: one numbered line, phrased for any project, naming the command that tests it.

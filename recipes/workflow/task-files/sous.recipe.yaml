@@ -6,30 +6,33 @@
 # than becoming a shared dependency, because nothing outside this recipe
 # includes them.
 #
-# The /wrap-up command lives here too: it ends a session by updating the task
-# file and setting up the next sessions, so it needs this recipe's task files.
+# The /wrapup and /sitrep commands live here too: /wrapup converges a session
+# so it can be closed, recording what remains in the task file; /sitrep reports
+# where the work stands, reading the task file. Both need this recipe's task files.
 formatVersion: 1
 
 namespace: workflow
 name: task-files
-version: 1.2.0
+version: 2.0.0
 
 description: >-
   Per-branch task files: one working-notes file per git branch, with skills for
   starting a task, resuming one, updating it before a session ends, carrying
-  remaining work into a follow-up branch, and a /wrap-up command that brings a
-  session to a clean stopping point and sets up the next sessions.
+  remaining work into a follow-up branch, a /wrapup command that converges a
+  session so it can be closed without losing anything important, and a /sitrep
+  command that reports where all the work stands.
 
 # The sub-agent delegation recipe is a build dependency, not a co-subscription:
 # it becomes addressable from this recipe's own files, and its memory file lands
 # in a project only when that project subscribes to it directly. The skills below
 # therefore name the pattern rather than pointing at a file path.
-# control-flow and agent-conduct supply the partials /wrap-up includes (Arguments
-# or Context, and Respect the User's Time); neither depends on this recipe.
+# agent-conduct supplies the Respect the User's Time partial /wrapup and /sitrep
+# include, and autonomous-work the Blocker Checks partial /wrapup runs before it
+# suggests /afk or /brb; neither depends on this recipe.
 depends:
   - workflow/sub-agent-delegation@^1.0.0
-  - communication/control-flow@^1.1.0
   - communication/agent-conduct@^1.0.0
+  - workflow/autonomous-work@^1.3.0
 
 contents:
   - kind: skills
@@ -90,6 +93,7 @@ variables:
     default: PROJ-
     priority: high
     required: false
+    allowEmpty: true
     scope: shared
 
   - name: featureBranchPrefix
@@ -105,4 +109,5 @@ variables:
     example: luke/
     default: ""
     required: false
+    allowEmpty: true
     scope: local

@@ -5,6 +5,11 @@
   and researches only as far as the answer needs. The same holds while the user is discussing,
   thinking out loud or asking to "look at" something: the deliverable is the agent's assessment.
   Wait for an explicit instruction.
+- **Say why you are researching.** Before researching (reading, searching, dispatching research
+  agents), tell the user in one line what is being looked into and whether the agent will act on
+  the result or is only answering or gathering facts. Otherwise the user takes the research for the
+  start of work nobody asked for. For example: "Reading the export query to answer your question;
+  I won't change it."
 - **Never skip an instruction.** If the agent believes one should be skipped, it says which and
   why, and the user decides. If two instructions conflict, stop and name the conflict; the user
   resolves it.

@@ -1,5 +1,9 @@
 # Feature Issue Structure
-
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif %}
 Use this structure for user-facing features and enhancements (label: `enhancement`).
 
 ## Body Structure
@@ -24,7 +28,7 @@ Use this structure for user-facing features and enhancements (label: `enhancemen
 ## Example CLI Invocation
 
 ```bash
-cat <<'MD' | gh issue create --repo {{ githubRepo }} \
+cat <<'MD' | gh issue create --repo {{ repo }} \
   --title "Support X in the Y command" \
   --label enhancement \
   --body-file -
@@ -41,6 +45,10 @@ What it does, with a concrete example invocation.
 - [ ] Observable outcome two
 MD
 ```
-
+{% if githubRepo == blank -%}
+`githubRepo` is not set, so the command looks up the current checkout's repository as it runs.
+Say which repository that is, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`.
+{% endif %}
 After creation, add the issue to the board with status Backlog (or Ready if already scoped); see
 [Workflow](workflow.md).

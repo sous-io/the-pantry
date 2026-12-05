@@ -8,10 +8,12 @@ A **task file** is a Markdown document that tracks a unit of work across one or 
 
 ## Who Reads and Writes It
 
-Per the sub-agent delegation pattern, writing a task file is orchestrator-only: the main session
-edits the file itself, because it holds the facts and decisions the file records. No sub-agent
-writes a task file. A background sub-agent MAY read one and report its status, or collect facts
-the main session does not hold (commits, changed files, error output) and report them back.
+Per the sub-agent delegation pattern, reading and writing a task file is orchestrator-only: the
+main session reads and edits the file itself, because it holds the facts and decisions the file
+records and needs what the file says. No sub-agent writes a task file. A sub-agent only collects
+facts the main session does not hold (commits, changed files, error output) and reports them back,
+or reads a task file whose content the main session does not need (for example, searching archived
+task files for one fact).
 
 ## Location and Naming
 

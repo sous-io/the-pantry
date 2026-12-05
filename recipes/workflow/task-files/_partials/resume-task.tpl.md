@@ -1,10 +1,4 @@
-The agent performing this work MUST load `about-task-files`.
-
-## Delegation
-
-Per the sub-agent delegation pattern, the
-orchestrator delegates steps 1 and 2 (find and read the task file, extract status) to a background
-sub-agent, which reports back a concise summary. Step 3 is orchestrator-only.
+The main session performs this work itself and MUST load `about-task-files`.
 
 ## Steps
 
@@ -15,7 +9,7 @@ Run `git status` to get the current branch name. Look for the task file at:
 {{ taskFileRoot }}/[branch-name].md
 ```
 
-If not found, run a fresh `git status` to confirm the branch before concluding the file doesn't exist. If it truly doesn't exist, report that back; the orchestrator asks the user whether to create one (load `start-task`).
+If not found, run a fresh `git status` to confirm the branch before concluding the file doesn't exist. If it truly doesn't exist, ask the user whether to create one (load `start-task`).
 
 ### 2. Read and Analyze
 
@@ -28,8 +22,7 @@ Read the entire task file. Identify:
 
 ### 3. Present Status and Next Steps
 
-Orchestrator-only; sub-agents cannot talk to the user. A sub-agent doing steps 1 and 2 returns its
-summary to the orchestrator, which presents:
+Present:
 
 ```
 Based on the task file, here's where we are:

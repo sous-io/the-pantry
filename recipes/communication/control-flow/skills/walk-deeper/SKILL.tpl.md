@@ -29,45 +29,59 @@ Item to split, or how to split it: $ARGUMENTS
 
 ## Reply
 
-Present the first sub-item as the walk presents every item: the title
-`Item <name> - <question> (<position>/<total>)`, a plain explanation, short bullets for the
-considerations, numbered options with the recommended one marked, one line on what the choice
-costs, and "Which option? 1, 2, 3, or something else?". Then move on only as the walk does: on
-"Next", or on a reply that is only an option number. An option number with anything else besides
-"Next" is accepted tentatively, and the walk stays on the sub-item until the user says "Next".
+Present the first sub-item as the walk presents every item, under the rules below, and move on only
+as they say: on "Next", or on a reply that is only an option number.
+
+@~communication/control-flow/_partials/walk-items.md
 
 The walk is on task file `0300`, the 3rd of 5, and the user types `/walk-deeper`:
 
-```text
+````text
 Task file 0300 holds three decisions, so I've split it into 0300-Q1, 0300-Q2 and 0300-Q3,
 right after 0300. The list is now 8 items long.
 
 Remaining:
 
-0300-Q1. How far back should the order history go?
-0300-Q2. Can customers reorder from the history with one click?
-0300-Q3. Do cancelled orders appear in the history?
-0400. Email a receipt after each order
-0500. Add the admin dashboard
+- [I-0300-Q1] How far back should the order history go?
+- [I-0300-Q2] Can customers reorder from the history with one click?
+- [I-0300-Q3] Do cancelled orders appear in the history?
+- [I-0400] Email a receipt after each order
+- [I-0500] Add the admin dashboard
 
-Item 0300-Q1 - How far back should the order history go? (4/8)
+```text
+
+════════════════════════════════════════════════════════════════════════════════
+
+```
+
+**[I-0300-Q1] How far back should the order history go? (item 4 of 8)**
 
 Customers will see a list of their past orders on their account page. We need to decide how
 far back that list goes.
 
-Considerations:
+**Considerations**
+
 - The longer the list goes back, the slower the page loads for long-time customers.
 - Most reorders happen within a year of the first order.
 
-Options:
-1. The last 12 months.
-2. The last 3 years.
-3. Everything, loaded a page at a time. (recommended)
+**Options**
 
-Option 3 takes about a day longer to build than the other two.
+- [O-1] **The last 12 months.**
+- [O-2] **The last 3 years.**
+- [O-3] **Everything, loaded a page at a time.** (recommended)
 
-Which option? 1, 2, 3, or something else?
+**Costs**
+
+- `[O-3]` takes about a day longer to build than the other two.
+
+Which option? 1, 2, 3, a mix (for example `1 with 2b`), or something else?
+
+```text
+
+════════════════════════════════════════════════════════════════════════════════
+
 ```
+````
 
 Whenever the agent later asks the user to say "Next" on a sub-item, and the walk's policy acts on
 that sub-item (or on the parent, once its last sub-item is answered), it MUST also name the action
@@ -85,18 +99,17 @@ history for task file 0300, using your answers to 0300-Q1, 0300-Q2 and 0300-Q3.
 With no walk running there is no current item. Start a walk over the parts of whatever the user most
 likely meant, and say so in the first line. The walk is discussion only: the agent MUST NOT take a
 state-changing action (editing a file, committing, pushing, posting, opening an issue) until the
-user says to. Show the whole list first, then present one item per message in the format above,
-move on only on "Next" or on a reply that is only an option number, and after the last item give a
-numbered recap of what the user decided.
+user says to. Show the whole list first, then present one item per message under the rules above,
+and after the last item give a numbered recap of what the user decided.
 
 ```text
 No walk was running, so I'm starting one over the 4 open questions in the migration plan.
 We're just discussing these; I won't change anything unless you tell me to.
 
-1. Do we migrate the archive tables too?
-2. Which night do we run the migration?
-3. Who watches the migration while it runs?
-4. How do we roll back if it fails?
+- [I-1] Do we migrate the archive tables too?
+- [I-2] Which night do we run the migration?
+- [I-3] Who watches the migration while it runs?
+- [I-4] How do we roll back if it fails?
 ```
 
 ## Source for this Skill

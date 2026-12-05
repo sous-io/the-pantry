@@ -41,7 +41,11 @@ log) is chosen from the working directory.
 
 The API key comes from `OPENAI_API_KEY`, or else from the project's `.sous/.env.local`, where sous
 stores the recipe's `openaiApiKey` answer. The agent MUST NOT print, log or copy the key.
-
+{% if openaiApiKey == blank %}
+`openaiApiKey` is not answered in this project, so image generation is off unless the shell that
+runs the scripts sets `OPENAI_API_KEY`. Before starting the flow, ask the user to run
+`sous vars ask openaiApiKey`. NEVER ask the user to paste the key into the chat.
+{% endif %}
 The commands, in the order a session uses them:
 
 - `imagegen serve [--fresh]` starts the server and stays running, so the agent starts it in the

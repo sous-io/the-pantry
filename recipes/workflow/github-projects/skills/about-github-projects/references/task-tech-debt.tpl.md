@@ -1,5 +1,9 @@
 # Task / Tech Debt Issue Structure
-
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif %}
 Use this structure for engineering tasks, refactors, and tech debt (label: `tech-debt`, or no
 type label for ordinary tasks).
 
@@ -30,7 +34,7 @@ type label for ordinary tasks).
 ## Example CLI Invocation
 
 ```bash
-cat <<'MD' | gh issue create --repo {{ githubRepo }} \
+cat <<'MD' | gh issue create --repo {{ repo }} \
   --title "Tech Debt: Refresh X" \
   --label tech-debt \
   --body-file -
@@ -44,6 +48,10 @@ High-level objective.
 2. Step two
 MD
 ```
-
+{% if githubRepo == blank -%}
+`githubRepo` is not set, so the command looks up the current checkout's repository as it runs.
+Say which repository that is, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`.
+{% endif %}
 After creation, add the issue to the board with status Backlog (or Ready if already scoped); see
 [Workflow](workflow.md).

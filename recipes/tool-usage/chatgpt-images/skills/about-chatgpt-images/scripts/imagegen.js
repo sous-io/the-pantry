@@ -51,7 +51,7 @@ const sessionDir = path.resolve(args.session || process.env.IMAGEGEN_SESSION || 
 const commands = {
   async serve() {
     const apiKey = findApiKey();
-    if (!apiKey) fail('No OpenAI API key: set OPENAI_API_KEY, or answer the recipe variable with sous vars');
+    if (!apiKey) fail('No OpenAI API key: set OPENAI_API_KEY, or run `sous vars ask openaiApiKey` to answer it for this project');
     const running = runningServer();
     if (running) fail(`A server for this session is already running at ${running.url}`);
     // --fresh starts an empty picker; the images already archived are kept.

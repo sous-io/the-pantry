@@ -32,6 +32,7 @@ recipes:
   - recipes/workflow/github-projects
   - recipes/workflow/sources-of-truth
   - recipes/workflow/agent-memory
+  - recipes/workflow/worktrees
   - recipes/tool-usage/automated-browser-tasks
   - recipes/tool-usage/chatgpt-images
   - recipes/tool-usage/claude-code

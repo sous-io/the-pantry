@@ -14,7 +14,10 @@ metadata:
   tags: [github, issues, goals, project-management]
 ---
 
-Create a goal in `{{ githubRepo }}`. Treat any text after `/create-goal` as the goal to start
+Create a goal in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
+(`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
+say which repository was found, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`){% endif %}. Treat any text after `/create-goal` as the goal to start
 from, or as an existing issue to turn into a goal.
 
 Every agent taking part MUST load `about-goals`, which defines what a goal is, how it is
