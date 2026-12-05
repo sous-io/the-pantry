@@ -12,7 +12,7 @@ formatVersion: 1
 
 namespace: workflow
 name: task-files
-version: 1.1.1
+version: 1.2.0
 
 description: >-
   Per-branch task files: one working-notes file per git branch, with skills for
@@ -67,6 +67,7 @@ variables:
       that is a Jira key, a GitHub issue reference, or something else entirely.
     example: gh-47
     default: PROJ-1234
+    priority: high
     required: true
     scope: shared
     validate:
@@ -87,6 +88,7 @@ variables:
       both.
     example: gh-
     default: PROJ-
+    priority: high
     required: false
     scope: shared
 
