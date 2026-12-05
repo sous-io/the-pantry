@@ -15,7 +15,9 @@ metadata:
 ---
 
 A **goal** is a larger outcome that a collection of ordinary issues works toward. It is itself a
-GitHub issue in `{{ githubRepo }}`, and it exists so that everything in the tracker keeps flowing
+GitHub issue in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
+(`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
+confirm it with the user, and ask the user to run `sous vars ask githubRepo`){% endif %}, and it exists so that everything in the tracker keeps flowing
 toward every known goal rather than drifting away from one unnoticed.
 
 The agent executing any GitHub command here MUST also load `about-github-projects`; it covers the
@@ -180,36 +182,44 @@ shows the goals, and `-label:goal` keeps them out of the working views. Views ar
 hand in the GitHub web interface; there is no command for them.
 
 ## Commands
-
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif -%}
+{% if githubRepo == blank %}
+`githubRepo` is not set, so these commands use the current checkout's repository; confirm with the
+user that the project's issues live there, and ask the user to run `sous vars ask githubRepo`.
+{% endif %}
 **Ensure the label exists** (once per repository):
 ```bash
-gh label list --repo {{ githubRepo }} --search goal --json name -q '.[].name' | grep -qx goal \
-  || gh label create goal --repo {{ githubRepo }} --color 5319E7 \
+gh label list --repo {{ repo }} --search goal --json name -q '.[].name' | grep -qx goal \
+  || gh label create goal --repo {{ repo }} --color 5319E7 \
        --description "A larger outcome that other issues work toward"
 ```
 
 **List the open goals:**
 ```bash
-gh issue list --repo {{ githubRepo }} --label goal --state open --limit 100 \
+gh issue list --repo {{ repo }} --label goal --state open --limit 100 \
   --json number,title,url
 ```
 
 **Read a goal's members:**
 ```bash
-gh issue view 60 --repo {{ githubRepo }} --json title,body,blockedBy
+gh issue view 60 --repo {{ repo }} --json title,body,blockedBy
 ```
 
 **List the goals an issue belongs to** (what it blocks, narrowed to open goals):
 ```bash
 comm -12 \
-  <(gh issue view 47 --repo {{ githubRepo }} --json blocking -q '.blocking.nodes[].number' | sort) \
-  <(gh issue list --repo {{ githubRepo }} --label goal --state open --limit 100 \
+  <(gh issue view 47 --repo {{ repo }} --json blocking -q '.blocking.nodes[].number' | sort) \
+  <(gh issue list --repo {{ repo }} --label goal --state open --limit 100 \
       --json number -q '.[].number' | sort)
 ```
 
 **Create a goal with its members** (heredoc pattern from `about-github-projects`):
 ```bash
-cat <<'MD' | gh issue create --repo {{ githubRepo }} \
+cat <<'MD' | gh issue create --repo {{ repo }} \
   --title "[Goal] A short name" --label goal --blocked-by 48,9,49 --body-file -
 The goal, as an outcome.
 
@@ -226,8 +236,8 @@ MD
 
 **Add or remove members, or an order between members:**
 ```bash
-gh issue edit 60 --repo {{ githubRepo }} --add-blocked-by 50 --remove-blocked-by 53
-gh issue edit 9 --repo {{ githubRepo }} --add-blocked-by 48
+gh issue edit 60 --repo {{ repo }} --add-blocked-by 50 --remove-blocked-by 53
+gh issue edit 9 --repo {{ repo }} --add-blocked-by 48
 ```
 
 ## Source for this Skill

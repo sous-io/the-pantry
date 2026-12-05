@@ -12,7 +12,9 @@ metadata:
   tags: [github, issues, project-management]
 ---
 
-Create a tech debt issue in `{{ githubRepo }}`. Treat any text provided after `/techdebt` as
+Create a tech debt issue in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
+(`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
+confirm it with the user, and ask the user to run `sous vars ask githubRepo`){% endif %}. Treat any text provided after `/techdebt` as
 guidance on what the issue is for.
 
 Per the sub-agent delegation pattern: the

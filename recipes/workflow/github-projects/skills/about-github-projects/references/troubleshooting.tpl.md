@@ -20,9 +20,15 @@ afterwards with `gh auth status` (the scope list should include `project`).
 
 ## Wrong Account
 
-`gh auth status` shows every logged-in account; only the **active** one is used. Confirm the
+`gh auth status` shows every logged-in account; only the **active** one is used. {% if githubUserLogin != blank -%}
+Confirm the
 active account is `{{ githubUserLogin }}` before writes. Switch with
 `gh auth switch -u {{ githubUserLogin }}` if needed.
+{%- else -%}
+The user's GitHub login
+is not set, so confirm with the user that the active account is theirs before writes, and ask
+the user to run `sous vars ask githubUserLogin`. Switch with `gh auth switch -u <login>` if needed.
+{%- endif %}
 
 ## `item-edit` Fails or Does Nothing
 

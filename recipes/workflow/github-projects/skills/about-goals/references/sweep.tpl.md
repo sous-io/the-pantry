@@ -6,7 +6,7 @@ the same brief. Fill in the bracketed parts; keep the rest as written.
 ## The Prompt
 
 ```text
-You are running the READ-ONLY full sweep for a goal in {{ githubRepo }}. First load the
+You are running the READ-ONLY full sweep for a goal in {% if githubRepo != blank %}{{ githubRepo }}{% else %}the project's issue repository{% endif %}. First load the
 `about-goals` and `about-github-projects` skills. Do not create, edit, label, comment on or
 close anything.
 

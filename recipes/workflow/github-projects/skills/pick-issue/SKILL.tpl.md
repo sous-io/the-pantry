@@ -27,10 +27,39 @@ Delegate the whole escalation sweep below to one Sonnet sub-agent. It returns th
 the first non-empty level, already formatted (see the display format in `about-github-projects`)
 and ranked. The orchestrator presents them and asks the user to choose.
 
+{% if githubRepo != blank -%}
+  {%- assign repo = githubRepo -%}
+{%- else -%}
+  {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
+{%- endif -%}
+{% if githubProjectNumber != blank -%}
+  {%- assign projectNumber = githubProjectNumber -%}
+{%- else -%}
+  {%- assign projectNumber = "<PROJECT_NUMBER>" -%}
+{%- endif -%}
+{% if githubProjectOwner != blank -%}
+  {%- assign projectOwner = githubProjectOwner -%}
+{%- else -%}
+  {%- assign projectOwner = "<PROJECT_OWNER>" -%}
+{%- endif -%}
+{% if githubUserLogin != blank -%}
+  {%- assign meArg = "" -%}
+  {%- assign meJq = githubUserLogin | json -%}
+{%- else -%}
+  {%- assign meArg = ' --arg me "$(gh api user -q .login)"' -%}
+  {%- assign meJq = "$me" -%}
+{%- endif -%}
+{% if githubRepo == blank or githubUserLogin == blank or githubProjectOwner == blank or githubProjectNumber == blank -%}
+Some of this project's GitHub settings are not set, so the commands below look the repository and
+the user's login up as they run, and any upper-case placeholder must be replaced with the board's
+value (`about-github-projects` shows how to find it). Ask the user to run
+`sous vars ask workflow/github-projects`.
+
+{% endif -%}
 Fetch the board once and filter locally, rather than one call per level:
 
 ```bash
-gh project item-list {{ githubProjectNumber }} --owner {{ githubProjectOwner }} \
+gh project item-list {{ projectNumber }} --owner {{ projectOwner }} \
   --limit 200 --format json \
   | jq '.items |= map(select((.labels // []) | index("goal") | not))' > /tmp/board.json
 ```
@@ -49,8 +78,8 @@ Work through the levels below in order. After each level:
 Issues assigned to the user with status In Progress or In Review (work already underway):
 
 ```bash
-jq -r '.items[] | select((.status == "In Progress" or .status == "In Review")
-  and (.assignees // [] | index("{{ githubUserLogin }}")))
+jq -r{{ meArg }} '.items[] | select((.status == "In Progress" or .status == "In Review")
+  and (.assignees // [] | index({{ meJq }})))
   | "{{ ticketPrefix }}\(.content.number) | \(.status) | \(.title)"' /tmp/board.json
 ```
 
@@ -59,8 +88,8 @@ jq -r '.items[] | select((.status == "In Progress" or .status == "In Review")
 Issues assigned to the user with status Ready:
 
 ```bash
-jq -r '.items[] | select(.status == "Ready"
-  and (.assignees // [] | index("{{ githubUserLogin }}")))
+jq -r{{ meArg }} '.items[] | select(.status == "Ready"
+  and (.assignees // [] | index({{ meJq }})))
   | "{{ ticketPrefix }}\(.content.number) | \(.status) | \(.title)"' /tmp/board.json
 ```
 
@@ -87,7 +116,7 @@ Open issues that were never added to the board:
 
 ```bash
 comm -23 \
-  <(gh issue list --repo {{ githubRepo }} --state open --limit 200 --json number \
+  <(gh issue list --repo {{ repo }} --state open --limit 200 --json number \
       | jq -r '.[].number' | sort -n) \
   <(jq -r '.items[].content.number' /tmp/board.json | sort -n)
 ```

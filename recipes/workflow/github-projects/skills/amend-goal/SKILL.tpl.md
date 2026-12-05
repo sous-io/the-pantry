@@ -14,7 +14,9 @@ metadata:
   tags: [github, issues, goals, project-management]
 ---
 
-Amend a goal in `{{ githubRepo }}`. Treat any text after `/amend-goal` as the goal's number and
+Amend a goal in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
+(`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
+confirm it with the user, and ask the user to run `sous vars ask githubRepo`){% endif %}. Treat any text after `/amend-goal` as the goal's number and
 the change to make; ask for whichever is missing.
 
 Every agent taking part MUST load `about-goals`; the agent executing GitHub commands MUST also
