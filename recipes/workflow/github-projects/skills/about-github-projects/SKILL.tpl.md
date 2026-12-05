@@ -58,12 +58,14 @@ tracking. Issues live in the repository; the board tracks their status via a sin
 - **Project node ID**: {% if githubProjectId != blank %}`{{ githubProjectId }}`{% else %}not set{% endif %}
 - **Status field ID**: {% if githubStatusFieldId != blank %}`{{ githubStatusFieldId }}`{% else %}not set{% endif %}
 {% if githubRepo == blank or githubUserLogin == blank or githubProjectOwner == blank or githubProjectNumber == blank or githubProjectId == blank or githubStatusFieldId == blank %}
-A value marked "not set" has not been answered: ask the user to run
-`sous vars ask workflow/github-projects`. Until then, find the board values with
-`gh project list --owner <owner>` (boards and their numbers), `gh project view <number>
---owner <owner> --format json` (the node ID) and `gh project field-list <number> --owner
-<owner> --format json` (the Status field and option IDs), confirm them with the user, and put
-them in place of the upper-case placeholders in the commands below.
+A value marked "not set" has not been answered. Find it yourself: the repository with
+`gh repo view --json nameWithOwner -q .nameWithOwner`, the login with `gh api user -q .login`,
+the boards and their numbers with `gh project list --owner <owner>`, the node ID with
+`gh project view <number> --owner <owner> --format json`, and the Status field and option IDs
+with `gh project field-list <number> --owner <owner> --format json`. Say what was found, put it in
+place of the upper-case placeholders in the commands below, and offer to save it for the user
+with `sous vars ask workflow/github-projects --answer <name>=<value>` (one `--answer` per value)
+and `sous build`.
 {% endif %}
 ## Ticket IDs and Branch Names
 

@@ -14,7 +14,8 @@ metadata:
 
 Create a tech debt issue in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
 (`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
-confirm it with the user, and ask the user to run `sous vars ask githubRepo`){% endif %}. Treat any text provided after `/techdebt` as
+say which repository was found, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`){% endif %}. Treat any text provided after `/techdebt` as
 guidance on what the issue is for.
 
 Per the sub-agent delegation pattern: the

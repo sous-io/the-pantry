@@ -26,8 +26,10 @@ active account is `{{ githubUserLogin }}` before writes. Switch with
 `gh auth switch -u {{ githubUserLogin }}` if needed.
 {%- else -%}
 The user's GitHub login
-is not set, so confirm with the user that the active account is theirs before writes, and ask
-the user to run `sous vars ask githubUserLogin`. Switch with `gh auth switch -u <login>` if needed.
+is not set: find the active account's login with `gh api user -q .login`, tell the user which
+account it is before any write, and offer to save it for the user with
+`sous vars ask githubUserLogin --answer githubUserLogin=<login>` and `sous build`. Switch with
+`gh auth switch -u <login>` if needed.
 {%- endif %}
 
 ## `item-edit` Fails or Does Nothing

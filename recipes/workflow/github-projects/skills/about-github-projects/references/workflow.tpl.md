@@ -44,8 +44,9 @@ discipline below is convention, enforced by us, not by the platform.
 | Done | {% if githubStatusDoneId != blank %}`{{ githubStatusDoneId }}`{% else %}not set{% endif %} | Merged and verified. Also close the issue. |
 {% if githubStatusBacklogId == blank or githubStatusReadyId == blank or githubStatusInProgressId == blank or githubStatusInReviewId == blank or githubStatusDoneId == blank %}
 An option ID marked "not set" has not been answered: find it with the `field-list` command under
-Verifying IDs, confirm it with the user, and ask the user to run
-`sous vars ask workflow/github-projects`.
+Verifying IDs, say what was found, and offer to save it for the user with
+`sous vars ask workflow/github-projects --answer <name>=<value>` (for example
+`githubStatusReadyId=<id>`) and `sous build`.
 {% endif %}
 ## Status vs Issue State
 

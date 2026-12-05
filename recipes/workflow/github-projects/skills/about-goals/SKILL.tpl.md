@@ -17,7 +17,8 @@ metadata:
 A **goal** is a larger outcome that a collection of ordinary issues works toward. It is itself a
 GitHub issue in {% if githubRepo != blank %}`{{ githubRepo }}`{% else %}the project's issue repository
 (`githubRepo` is not set: find it with `gh repo view --json nameWithOwner -q .nameWithOwner`,
-confirm it with the user, and ask the user to run `sous vars ask githubRepo`){% endif %}, and it exists so that everything in the tracker keeps flowing
+say which repository was found, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`){% endif %}, and it exists so that everything in the tracker keeps flowing
 toward every known goal rather than drifting away from one unnoticed.
 
 The agent executing any GitHub command here MUST also load `about-github-projects`; it covers the
@@ -188,8 +189,9 @@ hand in the GitHub web interface; there is no command for them.
   {%- assign repo = '"$(gh repo view --json nameWithOwner -q .nameWithOwner)"' -%}
 {%- endif -%}
 {% if githubRepo == blank %}
-`githubRepo` is not set, so these commands use the current checkout's repository; confirm with the
-user that the project's issues live there, and ask the user to run `sous vars ask githubRepo`.
+`githubRepo` is not set, so these commands look up the current checkout's repository as it runs.
+Say which repository that is, and offer to save it for the user with
+`sous vars ask githubRepo --answer githubRepo=<owner/name>` and `sous build`.
 {% endif %}
 **Ensure the label exists** (once per repository):
 ```bash

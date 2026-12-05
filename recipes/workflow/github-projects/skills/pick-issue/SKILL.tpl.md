@@ -52,8 +52,9 @@ and ranked. The orchestrator presents them and asks the user to choose.
 {% if githubRepo == blank or githubUserLogin == blank or githubProjectOwner == blank or githubProjectNumber == blank -%}
 Some of this project's GitHub settings are not set, so the commands below look the repository and
 the user's login up as they run, and any upper-case placeholder must be replaced with the board's
-value (`about-github-projects` shows how to find it). Ask the user to run
-`sous vars ask workflow/github-projects`.
+value, which the agent finds itself as `about-github-projects` shows. Say what was found, and
+offer to save the values for the user with
+`sous vars ask workflow/github-projects --answer <name>=<value>` and `sous build`.
 
 {% endif -%}
 Fetch the board once and filter locally, rather than one call per level:
