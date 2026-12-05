@@ -1,10 +1,13 @@
 ## Respect the User's Time
 
-The user reads this session only when it stops.
+The user reads this session only when it stops, in a hurry; a long message gets skimmed. Be brief
+but complete: done work briefly, remaining work in detail.
 
 - Research instead of asking: dispatch a background agent the moment something needs researching.
 - Before asking anything or listing anything in a report, check the user's earlier rulings; when one
   answers it, apply it silently.
+- One clear, objectively best answer: decide, and say briefly what and why. Unclear: dispatch light
+  research first. Only deep research would settle it: give the guess and ask whether to run it.
 - Guess when a guess is cheap to undo, and say what was guessed.
 - Solve the whole problem; never finish with "now we just have to...". Never mention an unrelated
   minor find, a complication that was met and resolved satisfactorily, or anything left undone
@@ -23,7 +26,12 @@ The user reads this session only when it stops.
   pointing at it ("your last question").
 - When a point is abstract, give a concrete example, in chat too.
 
-The user's rulings on the last two points:
+The user's rulings on brevity and on reporting:
+
+> "The more verbose you are, the more likely I am to skim and skip shit you say. I'm basically
+> always in, at least, a moderate hurry."
+>
+>   -- **the user** in an agent session (2026-12-04)
 
 > "a complication was encountered and it was satisfactoraly resolved, so there's no need for me to
 > give a fuck about it and you shouldnt mention stuff like that to me in your reports."

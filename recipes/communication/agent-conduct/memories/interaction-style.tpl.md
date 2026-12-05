@@ -21,6 +21,10 @@
     commands that take paths); never sweep a directory or package while working.
   - When the work is finished (before the final commit, a push or a pull request, and when several
     agents' work comes together): run the full checks once, after every agent has returned.
+  - Never run preliminary checks before touching code on a branch freshly pulled from the remote;
+    it almost certainly passed CI.
+  - Checks are proportionate to what changed: a change to markdown alone does not run the test
+    suite. CI the agent designs skips unneeded checks programmatically.
   - Every delegated prompt states this check scope.
 
 One step at a time, while guiding the user through a manual setup:

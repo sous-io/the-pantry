@@ -9,7 +9,8 @@ instruction that needs a change, take these four steps:
    memory, a skill and a partial), or remove. Consider what sous offers: a partial instead of a copy,
    a recipe variable instead of a hard-coded path, a sharper skill description.
 3. **Weigh the cost.** A memory loads in every session; a rule needed only for specific work belongs
-   in a skill. Prefer the fix that costs the fewest tokens over time.
+   in a skill. Prefer the fix that costs the fewest tokens over time ("Spending Tokens Well" in
+   `about-agent-memory`).
 4. **Propose, then apply.** List the changes numbered under "Instruction Improvements", each with the
    current text quoted and the proposed text in full. Apply only what the user approves, then run
    `sous build`.

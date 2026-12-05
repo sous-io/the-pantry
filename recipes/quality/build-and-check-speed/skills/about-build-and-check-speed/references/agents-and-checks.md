@@ -13,6 +13,14 @@ just changed and what is about to happen.**
 | An agent working alone reaches a natural stopping point (a file or a small set of files is done) | Per-file checks on exactly those files | Seconds, and the failures are the agent's own |
 | The work is finished: before the final commit, a push, a pull request, or when several authors' changes come together | The full checks, once | Only the full run proves the whole; a green subset does not |
 
+Two rules hold in every moment:
+
+- **No preliminary checks on a fresh branch.** A branch just pulled from the remote almost certainly
+  passed CI; start the work without running checks first.
+- **Proportionate to what changed.** A change to markdown alone runs no test suite or typecheck;
+  a change to one package checks that package and what reads it. CI follows the same rule
+  programmatically; see [ci/general.md](ci/general.md).
+
 Builds count as checks: rebuilding a library while the user tweaks it in a dev server only makes them wait. A batch of
 work is one unit: when several sub-agents build parts of one objective, the full checks and any real-browser look run
 once, after all of them return.

@@ -9,10 +9,11 @@ should never have to stop and wait while work or research finishes. Guard the ma
 greedily, so the user can keep directing.
 
 **Orchestrator-only:** planning, decisions, anything that needs the user (questions, approvals,
-drafts), writing task files (the main session holds the context a task file records), work that
-needs much of the conversation's context (briefing an agent on it would cost more than doing it),
-and very small actions where delegating costs more than doing it (a quick file read, a one-line
-edit).
+drafts), reading and writing task files (the main session holds and needs the context a task file
+records; a sub-agent reads one only when the main session does not need its content, such as a
+search of archived task files), work that needs much of the conversation's context (briefing an
+agent on it would cost more than doing it), and very small actions where delegating costs more than
+doing it (a quick file read, a one-line edit).
 
 **Delegated:** anything with real work in it, including research, code changes, doc writing, and
 multi-step lookups.
@@ -55,7 +56,9 @@ background, one narrow question, a one-line answer.
   targeted way; it does not re-read everything.
 - Never fabricate or predict a pending sub-agent's result. Wait for it.
 - Research is never a to-do. The moment the agent realizes something needs researching, it
-  dispatches a background agent to research it, and keeps going.
+  dispatches a background agent to research it, tells the user in one line why (the "Say why you
+  are researching" rule in the "Agent Conduct" memory of `communication/agent-conduct`), and keeps
+  going.
 - When several agents work on one objective, report to the user once, after all of them return.
 
 ```text

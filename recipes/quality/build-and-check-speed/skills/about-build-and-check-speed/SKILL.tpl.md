@@ -48,7 +48,8 @@ On every pass so far, almost every wait came from a missing cache or one config 
 ## Matching the Check to the Moment
 
 While the user iterates live, nothing runs. An agent working alone runs per-file checks on the files it just finished.
-The full checks run once, when the work is finished. [references/agents-and-checks.md](references/agents-and-checks.md)
+The full checks run once, when the work is finished. A branch fresh from the remote gets no preliminary checks, and checks
+(CI included) are proportionate to what changed. [references/agents-and-checks.md](references/agents-and-checks.md)
 explains the practice, including the wording delegated prompts carry.
 
 ## Per-File Check Commands
