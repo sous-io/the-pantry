@@ -20,7 +20,7 @@ formatVersion: 1
 
 namespace: communication
 name: agent-conduct
-version: 1.3.2
+version: 1.4.0
 
 description: >-
   Always-loaded conduct rules for an agent working with a person: a question
@@ -83,6 +83,7 @@ variables:
       /brb run before the user leaves, is allowed whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -103,6 +104,7 @@ variables:
       setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -123,6 +125,7 @@ variables:
       /brb run before the user leaves, is allowed whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -142,6 +145,7 @@ variables:
       whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -162,6 +166,7 @@ variables:
       setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -181,6 +186,7 @@ variables:
       leaves, is allowed whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -200,6 +206,7 @@ variables:
       /brb run before the user leaves, is allowed whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:
@@ -219,6 +226,7 @@ variables:
       /brb run before the user leaves, is allowed whatever this setting says.
     example: autonomous-modes-only
     default: on-request
+    priority: high
     required: true
     scope: shared
     validate:

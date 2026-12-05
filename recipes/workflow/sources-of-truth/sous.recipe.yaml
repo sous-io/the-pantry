@@ -13,7 +13,7 @@ formatVersion: 1
 
 namespace: workflow
 name: sources-of-truth
-version: 1.0.2
+version: 1.1.0
 
 description: >-
   Which artifact answers which question (docs for now, decision records for
@@ -80,6 +80,7 @@ variables:
       tracker.
     example: GitHub issues in acme/widget-api
     default: the project's issue tracker
+    priority: high
     required: true
     scope: shared
     validate:
