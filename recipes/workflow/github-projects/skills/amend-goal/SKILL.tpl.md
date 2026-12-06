@@ -36,7 +36,7 @@ the goal's comments.
 Agree on exactly what changes: criteria added, removed or reworded; members added or removed;
 the goal statement itself. Most amendments are additions, but removals count too.
 
-### 3. Sweep (delegate, Opus)
+### 3. Sweep (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 Run the full sweep from `about-goals`, briefed with its sweep brief
 (`about-goals/references/sweep.md`), against the changed criteria only. Pass the whole goal and
@@ -55,7 +55,7 @@ again unless the change affects them.
 Then, unless the user has said to skip drafts, draft and present together for approval: the goal's new body, any bridge issues, any
 amended issues, and the dependency edges to add or remove.
 
-### 5. Execute (delegate, Opus)
+### 5. Execute (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 Execute in the same two phases as `create-goal` step 6: first the bridge issues, the goal's new
 body and its `blocked-by` edges; then the amendments to other issues, in parallel. It returns

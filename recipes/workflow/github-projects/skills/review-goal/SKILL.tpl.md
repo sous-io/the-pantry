@@ -26,13 +26,13 @@ load `about-github-projects`.
 
 ## Without a Goal Number
 
-A Sonnet sub-agent lists the open goals and, for each, how many members are closed out of the
+A fast-tier agent (such as {{ fastTierModel }}) lists the open goals and, for each, how many members are closed out of the
 total and which coverage items still name a gap. The orchestrator presents that overview and
 asks which goal to review, if any.
 
 ## Steps
 
-### 1. Gather (delegate, Opus)
+### 1. Gather (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 A sub-agent reads the goal, every member (state, and whether it closed as completed or as not
 planned), and every open issue that is not a member, and returns:
@@ -58,7 +58,7 @@ Present the progress, then the fixes:
 
 When every coverage item appears met, propose closing the goal, showing how each item was met.
 
-### 3. Execute (delegate, Opus)
+### 3. Execute (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 With the user's approval, a sub-agent applies the approved tidying and, if the user consented,
 closes the goal with a comment summarizing how each coverage item was met. It returns what it

@@ -22,7 +22,7 @@ formatVersion: 1
 
 namespace: workflow
 name: agent-memory
-version: 1.1.3
+version: 1.2.0
 
 description: >-
   Improving the instructions as one of the agent's primary jobs: an
@@ -39,7 +39,7 @@ description: >-
 depends:
   - communication/agent-conduct@^1.0.0
   - communication/control-flow@^1.1.0
-  - workflow/sub-agent-delegation@^1.1.0
+  - workflow/sub-agent-delegation@^1.2.0
 
 contents:
   - kind: skills

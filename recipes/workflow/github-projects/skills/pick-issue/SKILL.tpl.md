@@ -23,7 +23,7 @@ goal's open members (`about-goals` shows how to read them).
 
 ## Search Strategy
 
-Delegate the whole escalation sweep below to one Sonnet sub-agent. It returns the issues from
+Delegate the whole escalation sweep below to one fast-tier agent (such as {{ fastTierModel }}). It returns the issues from
 the first non-empty level, already formatted (see the display format in `about-github-projects`)
 and ranked. The orchestrator presents them and asks the user to choose.
 

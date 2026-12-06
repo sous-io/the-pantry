@@ -87,7 +87,7 @@ reference files):
   word to get it.
 - **Script repeated actions.** Steps agents repeat by hand become a script, ideally `.mjs` (Node,
   any platform), which every later session runs instead of re-deriving.
-- **Tokens differ in value.** A top-tier model's token costs more than a lower tier's, and the main
+- **Tokens differ in value.** A token on a top-tier model (such as {{ topTierModel }}) costs more than one on a lower tier, and the main
   session's tokens are worth more than a sub-agent's (they also hold up the user).
 
 ## Writing guidelines

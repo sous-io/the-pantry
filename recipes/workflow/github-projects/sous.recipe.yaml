@@ -11,7 +11,7 @@ formatVersion: 1
 
 namespace: workflow
 name: github-projects
-version: 1.1.6
+version: 1.2.0
 
 description: >-
   The GitHub Issues and Projects v2 workflow: how issues are written, picked up,
@@ -26,7 +26,7 @@ description: >-
 # agent-conduct recipe supplies the createIssues setting the create-issue skill
 # branches on.
 depends:
-  - workflow/sub-agent-delegation@^1.0.0
+  - workflow/sub-agent-delegation@^1.2.0
   - communication/agent-conduct@^1.0.0
 
 contents:

@@ -4,17 +4,21 @@
 # the ones that matter (anything one read settles, anything the work depends
 # on, anything with no evidence), verify before asserting, label what is
 # unconfirmed, treat sub-agent output as a lead, run read-only checks directly,
-# and fix root causes. No variables.
+# and fix root causes. No variables of its own; it reads the model tier variables of
+# workflow/sub-agent-delegation.
 formatVersion: 1
 
 namespace: reasoning
 name: evidence-and-verification
-version: 1.0.2
+version: 1.1.0
 
 description: >-
   State assumptions and verify the ones that matter; verify before asserting,
   label anything unconfirmed, treat sub-agent output as a lead, run read-only
   checks directly, and look for root causes.
+
+depends:
+  - workflow/sub-agent-delegation@^1.2.0
 
 contents:
   - kind: memories
