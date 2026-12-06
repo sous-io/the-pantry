@@ -15,7 +15,7 @@ conventions.
 ## Delegation
 
 Per the sub-agent delegation pattern, the fix-and-re-run loop below
-is delegated to one Opus sub-agent, which reports what broke, what it changed, and the verified
+is delegated to one mid-tier agent (such as {{ midTierModel }}), which reports what broke, what it changed, and the verified
 result. Give it the script path and the failing run output.
 
 ## Steps

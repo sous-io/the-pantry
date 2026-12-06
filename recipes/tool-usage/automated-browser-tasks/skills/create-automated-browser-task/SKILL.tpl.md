@@ -16,7 +16,7 @@ the parent topic skill; the agent performing this work MUST load
 ## Delegation
 
 Per the sub-agent delegation pattern, writing and iterating on a script is
-delegated work: one Opus sub-agent writes it, runs it, and iterates against the
+delegated work: one mid-tier agent (such as {{ midTierModel }}) writes it, runs it, and iterates against the
 real page until it works, then reports the script path and result. Give it the
 target URL, the data to extract, and the params wanted.
 

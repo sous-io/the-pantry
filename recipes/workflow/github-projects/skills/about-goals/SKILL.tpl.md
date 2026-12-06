@@ -101,7 +101,7 @@ agent never resolves a conflict on its own.
 
 Every sweep is given the same brief, [The Sweep Brief](references/sweep.md), which fixes what the
 sub-agent is told and the order its report comes back in. Judging a conflict is substantive work,
-so the sweep runs on Opus; on a large backlog, split the open issues into batches across
+so the sweep runs on a mid-tier agent (such as {{ midTierModel }}); on a large backlog, split the open issues into batches across
 parallel sub-agents.
 
 When several goals are drafted in one session, each goal's sweep treats the other drafts as open

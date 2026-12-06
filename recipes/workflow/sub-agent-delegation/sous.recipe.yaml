@@ -10,17 +10,17 @@
 # subscriber's output. A project that wants the memory in its own agent context
 # subscribes to workflow/sub-agent-delegation directly.
 #
-# The memory names model tiers ("top tier", "second tier"), never a model or a
-# provider, except in one dated footnote saying which models fill the tiers
-# today. The "Delegation Brief" partial (_partials/delegation-brief.tpl.md)
+# The memory names four model tiers (top, mid, fast, light) and gives an example
+# model for each from the variables below, whose defaults record today's
+# ranking; other recipes read the variables through 'depends'. The "Delegation Brief" partial (_partials/delegation-brief.tpl.md)
 # condenses the rules for commands that delegate; a recipe that includes it
-# declares workflow/sub-agent-delegation@^1.1.0 under 'depends'. Partials sit
+# declares workflow/sub-agent-delegation@^1.2.0 under 'depends'. Partials sit
 # outside 'contents', so they never reach a subscriber's output on their own.
 formatVersion: 1
 
 namespace: workflow
 name: sub-agent-delegation
-version: 1.1.6
+version: 1.2.0
 
 description: >-
   The orchestrator-and-sub-agent working pattern that the other recipes cite: the
@@ -32,3 +32,56 @@ contents:
   - kind: memories
     include:
       - memories/*.md
+
+variables:
+  - name: topTierModel
+    type: string
+    prompt: Which model is your example of a top-tier model?
+    description: >-
+      Agent instructions name a model tier and give an example model for it, so
+      an agent knows which model to pick when it starts a sub-agent. The top
+      tier is the most capable model; sub-agents never run it. The answer is a
+      model name the agent tool accepts. The default is the top-tier model of
+      today's ranking of Anthropic's models by capability.
+    example: Opus
+    default: Fable
+    scope: shared
+  - name: midTierModel
+    type: string
+    prompt: Which model is your example of a mid-tier model?
+    description: >-
+      Agent instructions name a model tier and give an example model for it, so
+      an agent knows which model to pick when it starts a sub-agent. The mid
+      tier is the next most capable, for substantive work: writing code or docs,
+      research, judgment, anything outward-facing. The answer is a model name
+      the agent tool accepts. The default is the mid-tier model of today's
+      ranking of Anthropic's models by capability.
+    example: Sonnet
+    default: Opus
+    scope: shared
+  - name: fastTierModel
+    type: string
+    prompt: Which model is your example of a fast-tier model?
+    description: >-
+      Agent instructions name a model tier and give an example model for it, so
+      an agent knows which model to pick when it starts a sub-agent. The fast
+      tier is the one below mid, for checks with a clear answer and rote,
+      mechanical work. The answer is a model name the agent tool accepts. The
+      default is the fast-tier model of today's ranking of Anthropic's models by
+      capability.
+    example: Haiku
+    default: Sonnet
+    scope: shared
+  - name: lightTierModel
+    type: string
+    prompt: Which model is your example of a light-tier model?
+    description: >-
+      Agent instructions name a model tier and give an example model for it, so
+      an agent knows which model to pick when it starts a sub-agent. The light
+      tier is the least capable, for the cheapest checks and rote listing or
+      reformatting. The answer is a model name the agent tool accepts. The
+      default is the light-tier model of today's ranking of Anthropic's models
+      by capability.
+    example: Haiku
+    default: Haiku
+    scope: shared

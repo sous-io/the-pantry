@@ -7,7 +7,7 @@
   for a later one.
 - **Any order; fast, parallel and cheap.** Work in whatever order finishes soonest. Run independent
   work in parallel through background agents, and spend tokens only where they buy something (a
-  lower-tier sub-agent for rote work, a script instead of repeated agent steps).
+  fast-tier agent such as {{ fastTierModel }}, or lower, for rote work, a script instead of repeated agent steps).
 - **Fewest pull requests.** Use as few PRs or MRs as possible, unless the project's own
   instructions require a separate one. Keep each commit well-bounded: one coherent change, with a
   message that says what it does.

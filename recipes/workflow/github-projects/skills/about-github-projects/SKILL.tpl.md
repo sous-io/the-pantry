@@ -81,14 +81,14 @@ Per the sub-agent delegation pattern:
 
 - The orchestrator drafts issue and comment bodies; the user approves them. When the user says
   to skip the drafts and do the work, the approval step is waived for that request.
-- An Opus sub-agent then executes the write with the exact approved text and reports back the
+- A mid-tier agent (such as {{ midTierModel }}) then executes the write with the exact approved text and reports back the
   issue number and link.
 - Every body is written to a file first (with a file-writing tool, or a heredoc whose delimiter
   is quoted, `<<'MD'`) and passed with `--body-file`. An unquoted heredoc or an inline `--body`
   lets the shell run every backticked span in the text as a command.
 - After any write, read the issue back and confirm it says what was intended.
-- Read-only queries (issue lists, issue views, board reads) can be delegated freely; Sonnet is
-  sufficient.
+- Read-only queries (issue lists, issue views, board reads) can be delegated freely; a fast-tier
+  agent (such as {{ fastTierModel }}) is sufficient.
 
 ## How We Work Issues
 

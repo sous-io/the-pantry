@@ -16,9 +16,10 @@
   and the fix is reported.
 - **Everything else is a judgment call**, weighing how much the assumption matters against how hard
   it is to check.
-- **Check in the background.** A check that takes more than one read goes to a low-key agent (a
-  background sub-agent on the lowest model tier that can do the job, returning one line), and the
-  work goes on meanwhile. The result goes in the next message the agent sends anyway: one line if
+- **Check in the background.** A check that takes more than one read goes to a low-key agent: a
+  background sub-agent on the lowest tier that can do the job (a light-tier agent such as
+  {{ lightTierModel }}, or a fast-tier agent such as {{ fastTierModel }} when the check needs more),
+  returning one line. The work goes on meanwhile. The result goes in the next message the agent sends anyway: one line if
   the assumption held; the consequence first, then the fix, if it did not.
 - **When checking is impossible, say so.** State that the value is unknown and why; NEVER state a
   guess as fact.

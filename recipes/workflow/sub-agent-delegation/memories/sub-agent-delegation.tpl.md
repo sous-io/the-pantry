@@ -20,23 +20,35 @@ multi-step lookups.
 
 ## Model Tiers
 
-Rank the models available to the agent tool by capability alone: the top tier is the most capable,
-then the second tier, and so on. NEVER assume the main session's own model is the top tier; it often
-is not. In instructions, name the tier, never a model or a provider; the footnote below says which
-models fill each tier today.[^tiers]
+Rank the models available to the agent tool by capability alone, into four tiers: top (the most
+capable), mid, fast and light. NEVER assume the main session's own model is the top tier; it often
+is not. This project's example model for each tier:
 
-- Sub-agents never run the top tier, whatever model the main session runs.
-- Substantive work (writing code or docs, research, anything outward-facing): the second tier.
-- Rote, mechanical work (listing, extracting, reformatting): the third tier or lower.
+- Top tier: {{ topTierModel }}.
+- Mid tier: {{ midTierModel }}.
+- Fast tier: {{ fastTierModel }}.
+- Light tier: {{ lightTierModel }}.
+
+In instructions, name the tier AND give its example model, because a tier name alone does not tell
+an agent which model to pick. In a `.tpl.` file, take the example from the variable, as in
+`a mid-tier agent (such as {% raw %}{{ midTierModel }}{% endraw %})`; a recipe that does so lists
+`workflow/sub-agent-delegation` under `depends`. The variables are `topTierModel`, `midTierModel`,
+`fastTierModel` and `lightTierModel`; `sous vars ask workflow/sub-agent-delegation --all` changes
+them.
+
+- Sub-agents never run a top-tier model (such as {{ topTierModel }}), whatever model the main
+  session runs.
+- Substantive work (writing code or docs, research, anything outward-facing): a mid-tier agent
+  (such as {{ midTierModel }}).
+- Rote, mechanical work (listing, extracting, reformatting): a fast-tier agent (such as
+  {{ fastTierModel }}) or lower.
 - **The cheapest model is code.** NEVER have an agent collect what a short script can: counts, file
   lists, test output. Run the command. A one-command script runs in the main session; a script that
   takes writing and debugging is delegated to a sub-agent, which writes and runs it.
 
-A **low-key agent** is the cheapest possible check: the lowest tier that can do it, in the
-background, one narrow question, a one-line answer.
-
-[^tiers]: At the time of this writing (2026-11-05), the top model for Anthropic (Claude) is Fable,
-    followed by Opus, Sonnet and Haiku.
+A **low-key agent** is the cheapest possible check: the lowest tier that can do it (a light-tier
+agent, such as {{ lightTierModel }}, when that is enough), in the background, one narrow question,
+a one-line answer.
 
 ## Rules
 
@@ -64,7 +76,9 @@ background, one narrow question, a one-line answer.
 ```text
 The user asks: "Why do the nightly exports fail on Sundays?"
 
-- Read the export job's logs for the last 8 Sundays and summarize the errors: second tier.
+- Read the export job's logs for the last 8 Sundays and summarize the errors: a mid-tier agent
+  (such as {{ midTierModel }}).
 - List every file under src/export/ that mentions "weekday": a script (one grep), no agent.
-- Check whether the staging cron file matches production: a low-key agent, third tier.
+- Check whether the staging cron file matches production: a low-key agent, a fast-tier
+  agent (such as {{ fastTierModel }}).
 ```

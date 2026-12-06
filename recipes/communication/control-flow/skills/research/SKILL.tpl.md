@@ -13,8 +13,9 @@ $ARGUMENTS
 If possible, practical, and reasonable, break the task into multiple parts and assign each part to a sub-agent.
 Running background sub-agents in parallel usually makes things go much faster. Don't break tiny tasks up, though.
 
-Batch the independent dispatches into one message so they run at once. Opus by default; Sonnet only
-for rote extraction.
+Batch the independent dispatches into one message so they run at once. A mid-tier agent (such as
+{{ midTierModel }}) by default; a fast-tier agent (such as {{ fastTierModel }}) only for rote
+extraction.
 
 ## Sub-Agent Prompts
 

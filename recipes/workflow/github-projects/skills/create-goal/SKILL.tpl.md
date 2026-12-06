@@ -43,7 +43,7 @@ see the others.
 A sub-agent ensures the `goal` label exists and returns the open goals and the open issues, as
 numbers and titles, so the orchestrator can size the sweep.
 
-### 3. Sweep (delegate, Opus)
+### 3. Sweep (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 Run the full sweep from `about-goals`, briefed with its sweep brief
 (`about-goals/references/sweep.md`) and the drafted goal verbatim. For several drafted goals, run
@@ -74,18 +74,18 @@ Unless the user has said to skip drafts, draft and present together for approval
 - each amended issue's new body, or the exact edit;
 - the dependency edges to add.
 
-### 6. Execute (delegate, Opus)
+### 6. Execute (delegate to a mid-tier agent, such as {{ midTierModel }})
 
 Follow the writing rules under Who Executes What in `about-github-projects` (body files, the
 original posted as a comment before a body is replaced, a read-back after every write). Run it
 in two phases, because the amendments cite numbers the first phase creates:
 
-1. **One Opus sub-agent**, in this order: creates each bridge issue and each issue split out of
+1. **One mid-tier agent** (such as {{ midTierModel }}), in this order: creates each bridge issue and each issue split out of
    the goal, on the board with status Backlog per `create-issue` step 5; creates the goal (or,
    when converting an existing issue, posts its original body as a comment, then retitles,
    labels and rewrites it) with the `goal` label and `--blocked-by` every member, on the board
    with no Status; adds each ordering edge; returns every number it created.
-2. **Opus sub-agents in parallel**, one per group of related issues: each applies its approved
+2. **Mid-tier agents in parallel** (such as {{ midTierModel }}), one per group of related issues: each applies its approved
    amendments as minimal edits (a stale name fixed, a contradicting line removed) plus a
    `## Goal Notes` section at the end, and never touches titles, labels, status or
    dependencies. Each reports exactly what it removed or replaced.

@@ -15,7 +15,7 @@ formatVersion: 1
 
 namespace: tool-usage
 name: automated-browser-tasks
-version: 1.0.7
+version: 1.1.0
 
 description: >-
   Headless browser automation driven from the user's own Chrome session: the ctx
@@ -27,7 +27,7 @@ description: >-
 # in a project only when that project subscribes to it directly. The skills below
 # therefore name the pattern rather than pointing at a file path.
 depends:
-  - workflow/sub-agent-delegation@^1.0.0
+  - workflow/sub-agent-delegation@^1.2.0
 
 x-platforms: [ linux ]
 x-requires-node: ">=22"

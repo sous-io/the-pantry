@@ -13,7 +13,7 @@ Every question costs the user attention. Before an item is shown, sort it:
   sentences). Put these in the opening list under "Decided without asking", or, for one found
   mid-walk, in one line above the next item. The user may still overrule one.
 - **Unclear, but light research would settle it:** dispatch one or more background research agents
-  (the second model tier or lower), keep the walk going, and decide or ask when they return.
+  (a mid-tier agent such as {{ midTierModel }}, or lower), keep the walk going, and decide or ask when they return.
 - **Only deep research would settle it, but one best answer is likely:** give the best guess, say
   what research would confirm it and roughly what it costs, and ask whether to run it.
 - **Anything else** (the user's preference, priorities or knowledge): ask.

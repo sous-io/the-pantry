@@ -55,13 +55,13 @@ Load the appropriate reference from `about-github-projects`:
 
 {% if createIssues == "always" -%}
 The orchestrator files the issue without asking for approval, and shows the draft in its report.
-A second-tier sub-agent then:
+A mid-tier agent (such as {{ midTierModel }}) then:
 {%- elsif createIssues == "autonomous-modes-only" -%}
 While the user is away (`/afk` or `/brb`), the orchestrator files the issue without asking, and
 shows the draft in its report. At any other time it presents the draft and waits for the user's
-approval. A second-tier sub-agent then:
+approval. A mid-tier agent (such as {{ midTierModel }}) then:
 {%- else -%}
-The orchestrator presents the draft and waits for the user's approval. A second-tier sub-agent
+The orchestrator presents the draft and waits for the user's approval. A mid-tier agent (such as {{ midTierModel }})
 then:
 {%- endif %}
 
