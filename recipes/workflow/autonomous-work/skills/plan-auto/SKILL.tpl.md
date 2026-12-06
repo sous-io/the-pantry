@@ -1,6 +1,6 @@
 ---
 name: plan-auto
-description: Get ready to carry out the agreed work alone, all the way to an end state (review, pr, dev or full); settle the scope, research, run the blocker checks, walk through what only the user can answer, then say when it is 100% ready for /afk or /brb.
+description: Get ready to carry out the agreed work alone, all the way to an end state (review, pr, dev or full); settle the scope, research, run the blocker checks, fold the instruction improvements into the work, walk through what only the user can answer, then say when it is 100% ready for /afk or /brb.
 argument-hint: "[end state: review, pr, draft pr, dev or full] [the work]"
 disable-model-invocation: true
 ---
@@ -50,7 +50,7 @@ Every question the research answers is one the user is not asked.
 ## 4. Run Every Blocker Check
 
 Run every check in this list now, while the user is here. A failed check the agent cannot fix
-itself becomes an item in step 6. A blocker found in steps 2 to 5 that no check covers gets a new
+itself becomes an item in step 7. A blocker found in steps 2 to 6 that no check covers gets a new
 check, added as the list says.
 
 @~workflow/autonomous-work/_partials/blocker-checks.md
@@ -68,11 +68,25 @@ Anything those techniques get past is not a question. Beyond the blocker checks,
   `on-request`); a yes is up-front approval for the whole autonomous stretch;
 - steps outside the agent's reach: a physical action, another person's answer, a paid service.
 
-## 6. Walk Through the Questions
+## 6. Fold In the Instruction Improvements
+
+Look over the session so far for improvements to the agent's instructions: instructions that were
+stale, not followed, missing, costly to load or repeated, and conventions the user asked for that
+nothing records yet. Each one joins the work, recommended, so nothing is left to improve once the
+work is done:
+
+- one with a single clear fix goes under "Decided without asking" in step 7;
+- one that needs the user's preference becomes an item in step 7, quoting the current text (or
+  saying none exists), giving the proposed text in full, and linking its source.
+
+The plan in step 8 lists them among the work, and says that improvements the work itself turns up
+are made the same way.
+
+## 7. Walk Through the Questions
 
 Ask walk-style, one item at a time, under the rules below. Open with the end state, the list of
 items and anything decided without asking. Items of low to middling impact are not asked; they
-become guesses in the plan. With nothing to ask, say so in one line and go to step 7.
+become guesses in the plan. With nothing to ask, say so in one line and go to step 8.
 
 @~communication/control-flow/_partials/walk-items.md
 
@@ -90,11 +104,12 @@ Decided without asking:
   nothing reads the names.
 ```
 
-## 7. Record the Plan and Say When Ready
+## 8. Record the Plan and Say When Ready
 
 Record the answers in the task file, when the project keeps one, so a long session cannot lose
-them. Then present the plan: the end state, the work in order, what runs in parallel, how many pull
-requests, the guesses the agent will make, the risks that remain, and what is out of scope.
+them. Then present the plan: the end state, the work in order (the instruction improvements
+included), what runs in parallel, how many pull requests, the guesses the agent will make, the risks
+that remain, and what is out of scope.
 
 End with one line: either that the agent is 100% ready to carry out the plan from start to finish
 without the user, and that the user can type `/afk` or `/brb`; or exactly what still stands in the
@@ -110,7 +125,9 @@ The work, in order (items 2 and 3 run in parallel)
 1. Retry queue and its worker.
 2. Back-off, up to 60 seconds between tries.
 3. Parking for jobs that fail 10 times.
-4. Push, open the pull request, and watch CI until it passes.
+4. Make the project's testing skill name the command that runs one test file; it was looked up
+   three times this session.
+5. Push, open the pull request, and watch CI until it passes.
 
 Guesses I'll make
 1. The longest wait between tries is 60 seconds; the spec says only "back off".
