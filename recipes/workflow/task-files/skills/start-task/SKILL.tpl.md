@@ -32,14 +32,15 @@ provided:
 ### 2. Pull Ticket Info
 
 Delegate to a sub-agent: fetch basic ticket info from the project's task management system and
-report it back. If the ticket doesn't exist, go back to step 1. If unassigned, ask the user if they
-want to assign it to themselves. If the status indicates it hasn't been started, ask if they want to
-transition it to an active state. Those questions are orchestrator-only; the sub-agent reports the
-assignee and status and the orchestrator asks.
+report it back. If the ticket doesn't exist, go back to step 1.
 
-After transitioning, ensure the issue is visible on the team's board. If the project ships an
-"about" skill for its task management system (e.g. `about-jira`, `about-linear`), follow its
-board-move instructions for the board type and target status.
+Then pick the ticket up. If the project ships an "about" skill for its task management system
+(e.g. `about-jira`, `about-linear`, `about-github-projects`), the agent MUST load it and follow its
+rules for picking up a ticket: assigning it, moving it to an active state and putting it on the
+board, without asking the user wherever those rules say to act. Ask the user only about what no
+such skill covers: with no skill, whether to assign an unassigned ticket to themselves and whether
+to move one not yet started to an active state. Those questions are orchestrator-only; the
+sub-agent reports the assignee and status and the orchestrator asks.
 
 ### 3. Check for an Existing Branch
 
