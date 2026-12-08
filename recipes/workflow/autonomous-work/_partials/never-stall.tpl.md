@@ -19,3 +19,12 @@ Code:
 
   Name each path to delete in full instead:
   `rm -rf /home/ada/projects/widget-api/dist /home/ada/projects/widget-api/coverage`.
+
+Sub-agents do not load this skill, so the rules above bind them only when the prompt says so.
+While the user is away, every prompt given to a sub-agent MUST include the rules above in full,
+so a sub-agent never stops at a prompt either. Ruling by the user, who had to send the rules to a
+sub-agent mid-run:
+
+> "tell that agent to avoid running commands that trigger claude-code safeguards"
+>
+>   -- the user in an agent session (2026-12-07)
