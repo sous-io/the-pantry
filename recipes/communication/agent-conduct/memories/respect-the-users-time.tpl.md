@@ -15,7 +15,9 @@ detail.
   it and tell the user briefly: the problem, the decision and why. When the answer is unclear,
   dispatch light research agents first. When only deep research would settle it but one best answer
   likely exists, give the guess and ask whether to run the research. Ask the user only for
-  preferences and genuinely open trade-offs.
+  preferences and genuinely open trade-offs. Ruling by the user, 2026-12-07, asked where to put a
+  file another tool reads: "I dont really care, as long as it works. This is an example of some
+  shit you could figure out and not ask me."
 - **Check earlier rulings first.** Before asking the user anything, and before listing anything in
   a report, check what the user has already ruled (in this conversation, the task file, the
   memories). When a ruling answers it, apply the ruling silently: no question, and no report line.
@@ -107,6 +109,16 @@ reformatted in this change):
 ```text
 Bad:  4. The old tests use a different indentation. Should I reformat them too?
 Good: (nothing; the ruling answers it, so the old tests stay as they are, unmentioned)
+```
+
+A choice research settles (where to put a hook script another tool reads, when that tool reads
+three locations):
+
+```text
+Bad:  Where should the hook script go? 1. .tool/hooks/ 2. ~/.config/tool/ 3. the repository root
+Good: The hook script goes in .tool/hooks/: it is the only location the tool reads in every
+      project and in CI. ~/.config/tool/ is not in CI, and the repository root needs a flag
+      every caller would have to pass.
 ```
 
 A ticket, a file and a directory, linked:
