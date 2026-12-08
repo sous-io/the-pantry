@@ -45,8 +45,8 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-06T07:19:12.798Z
-  generator: 1.6.2
+  generatedAt: 2026-12-08T03:06:00.673Z
+  generator: 1.6.5
   namespaces:
     cli:
       description: Skills for designing command-line interfaces that behave predictably, name things consistently and tell their users plainly what happened.
@@ -2306,6 +2306,107 @@ published:
           releasedAt: 2026-12-05T09:01:24.447Z
           subscribes: []
           tag: workflow/task-files@1.3.0
+          variables:
+            - default: .sous/tasks
+              description: This recipe mandates the creation of task files that are stored locally and, in general, should not be committed. This setting dictates the path in which agents will store and search for your task files. The default value stores task files in the project's .sous directory, but you can specify any local path, either relative to the project root or absolute.
+              env: TASK_FILE_ROOT
+              example: .claude/tasks
+              name: taskFileRoot
+              prompt: Where should task files be stored?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: PROJ-1234
+              description: The skills in this recipe quote a ticket ID in their trigger phrases and in the branch and file names they show as examples, and an ID in the shape your own tracker uses is what makes those examples recognisable. The default is a generic Jira-style placeholder that belongs to no real tracker, so replace it with whatever your team actually types, whether that is a Jira key, a GitHub issue reference, or something else entirely.
+              env: TICKET_ID_EXAMPLE
+              example: gh-47
+              name: ticketIdExample
+              priority: high
+              prompt: What does one of your ticket IDs look like?
+              required: true
+              scope: shared
+              secret: false
+              type: string
+              validate:
+                minLength: 1
+            - allowEmpty: true
+              default: PROJ-
+              description: Agents join this prefix to a bare ticket number to build a full ticket ID, so ticket 1234 becomes PROJ-1234 when the prefix is 'PROJ-'. Include any trailing separator, because nothing is inserted between the prefix and the number. The default suits a Jira-style tracker; any prefix is acceptable, and an empty answer means the bare number is used on its own. The github-projects recipe asks the same question, so a single answer serves both.
+              env: SOUS_VAR_TICKET_PREFIX
+              example: gh-
+              name: ticketPrefix
+              priority: high
+              prompt: What prefix goes in front of a ticket number when you compose a branch name?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - allowEmpty: true
+              default: ""
+              description: Agents prepend this to every branch name they create, which is how your branches stay grouped under your initials or your username. The default is empty, so a branch name begins with the ticket ID and nothing else. Any prefix is acceptable; include the trailing separator you want to see in the finished branch name.
+              env: FEATURE_BRANCH_PREFIX
+              example: luke/
+              name: featureBranchPrefix
+              prompt: What prefix should new feature branches start with?
+              required: false
+              scope: local
+              secret: false
+              type: string
+        1.3.1:
+          contents:
+            - hash: sha256-b2774b5aa619e8619ff078368b2881532f1358affce2112454e9936dd20c3f11
+              kind: skills
+              name: about-task-files
+            - hash: sha256-36fa9ad504372c7aaebe9116b31ffb9915d45fd556b28d23773c7843184c3914
+              kind: skills
+              name: continue-task-in-new-branch
+            - hash: sha256-122ccc1ba311f8195c66fd127e5af82600659a5bc8ad9c0d2891b04760e0d522
+              kind: skills
+              name: go
+            - hash: sha256-f3884080ca5535b62d888eff4976832b306b8992196cfefe8cd94c7e7f63fa01
+              kind: skills
+              name: resume-task
+            - hash: sha256-638bafb3dda1fd2107a8baa495986e387ecf9cea86a9da78cadb81607b9e6222
+              kind: skills
+              name: sitrep
+            - hash: sha256-3d4827dde50ea10957a5d00915e4e8d1071b591a078b5479e8145925bdb1463b
+              kind: skills
+              name: start-task
+            - hash: sha256-5c212b4a9774b3043077ad45fd6c433bcf32d65eff69f712ccdc045d7d8a5ef9
+              kind: skills
+              name: update
+            - hash: sha256-1566756358a4ac98f39fdcd9f5444b12f85a88dfae36da804e4d07aa1bd17403
+              kind: skills
+              name: update-task-file
+            - hash: sha256-53c16ecc3df786a005b0979fe17e8d7097adb02ad051a9e988f4b14852701f88
+              kind: skills
+              name: wrapup
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/autonomous-work:
+              declared: workflow/autonomous-work@^1.3.0
+              kind: depends
+              range: ^1.3.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - workflow/sub-agent-delegation@^1.0.0
+            - communication/agent-conduct@^1.0.0
+            - workflow/autonomous-work@^1.3.0
+          hash: sha256-dfb7dd9754c2e5e8eb619b6ed96962e7c63b75a2205b63ba14046429276b3f9e
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-08T03:06:00.673Z
+          subscribes: []
+          tag: workflow/task-files@1.3.1
           variables:
             - default: .sous/tasks
               description: This recipe mandates the creation of task files that are stored locally and, in general, should not be committed. This setting dictates the path in which agents will store and search for your task files. The default value stores task files in the project's .sous directory, but you can specify any local path, either relative to the project root or absolute.
