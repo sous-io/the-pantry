@@ -46,8 +46,8 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-08T03:07:01.423Z
-  generator: 1.6.5
+  generatedAt: 2026-12-11T08:07:40.438Z
+  generator: 1.7.0
   namespaces:
     cli:
       description: Skills for designing command-line interfaces that behave predictably, name things consistently and tell their users plainly what happened.
@@ -2072,6 +2072,572 @@ published:
               example: PROJ-
               name: ticketPrefix
               prompt: What prefix goes in front of a ticket number when you compose a branch name?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+    workflow/knowledge-storage:
+      description: "Tells agents where to keep a piece of information and where to look for one: a data set of every kind of place information is kept, a script that matches labels against it, a skill that explains both, and the-librarian, a Claude Code agent that other agents ask."
+      path: recipes/workflow/knowledge-storage
+      versions:
+        1.0.0:
+          contents:
+            - hash: sha256-528787e6be9d1c321e945a6740249f795193ec705da8ecf02e3418aa3193661a
+              kind: claude-code-agent
+              name: the-librarian.md
+            - hash: sha256-2aa671ba49838ad350255845206c0fa24767851da62e03d7be50f15ac5f5c0ec
+              kind: skills
+              name: about-knowledge-storage
+          dependencies:
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - workflow/sub-agent-delegation@^1.2.0
+          hash: sha256-f74541ea62bedffe69f3499dd7e9a7eb294c78660d3076add01f00c3a7ffe310
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-11T08:07:40.438Z
+          subscribes: []
+          tag: workflow/knowledge-storage@1.0.0
+          variables:
+            - description: The keys of the store types this project does not use, separated by commas. The knowledge-stores.mjs script of the about-knowledge-storage skill never returns an excluded store type from a search, and says so when one would have matched. Another name of a store type works in place of its key. A word that names no store type makes every answer start with a warning. Left unset, every store type is switched on.
+              env: EXCLUDED_STORAGE_TYPES
+              example: wiki, document-drive
+              name: excludedStorageTypes
+              prompt: Which store types does this project not use?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Local Memories\" (key: local-memories) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_LOCAL_MEMORIES
+              example: In this project, it is CLAUDE.md.
+              name: storageTypeLocalMemories
+              prompt: What does the store "Local Memories" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Local Skills\" (key: local-skills) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_LOCAL_SKILLS
+              example: In this project, it is a .claude/skills folder.
+              name: storageTypeLocalSkills
+              prompt: What does the store "Local Skills" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Local Recipes\" (key: local-recipes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_LOCAL_RECIPES
+              example: In this project, it is a .sous/recipes folder.
+              name: storageTypeLocalRecipes
+              prompt: What does the store "Local Recipes" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Published Project Recipes\" (key: published-recipes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of recipes inside the project that the project's release process publishes."
+              env: STORAGE_TYPE_PUBLISHED_RECIPES
+              example: In this project, it is a recipe that tells other projects what this project is and when to ask it.
+              name: storageTypePublishedRecipes
+              prompt: What does the store "Published Project Recipes" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Personal Recipe Store\" (key: personal-recipe-store) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a private repository of recipes that only its owner's projects receive."
+              env: STORAGE_TYPE_PERSONAL_RECIPE_STORE
+              example: In this project, it is a private Git repository of one person's Sous recipes.
+              name: storageTypePersonalRecipeStore
+              prompt: What does the store "Personal Recipe Store" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Company Recipe Store\" (key: company-recipe-store) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a private repository of recipes, and each project receives the instructions the next time that project is built."
+              env: STORAGE_TYPE_COMPANY_RECIPE_STORE
+              example: In this project, it is a private Git repository of Sous recipes that every project of one company subscribes to.
+              name: storageTypeCompanyRecipeStore
+              prompt: What does the store "Company Recipe Store" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Public Recipe Repository\" (key: public-recipe-repository) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a public repository of recipes, and a project subscribes to the recipes it wants."
+              env: STORAGE_TYPE_PUBLIC_RECIPE_REPOSITORY
+              example: In this project, it is the-pantry, the public recipe repository of Sous.
+              name: storageTypePublicRecipeRepository
+              prompt: What does the store "Public Recipe Repository" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Sous Core\" (key: sous-core) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the core recipes inside the Sous repository, which every project receives without subscribing."
+              env: STORAGE_TYPE_SOUS_CORE
+              example: In this project, it is the about-sous skill.
+              name: storageTypeSousCore
+              prompt: What does the store "Sous Core" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Skill Metadata\" (key: skill-metadata) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_SKILL_METADATA
+              example: In this project, it is the name and description lines at the top of a SKILL.md file.
+              name: storageTypeSkillMetadata
+              prompt: What does the store "Skill Metadata" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Sous Partials\" (key: sous-partials) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_SOUS_PARTIALS
+              example: In this project, it is a paragraph on how to report back, included by three commands.
+              name: storageTypeSousPartials
+              prompt: What does the store "Sous Partials" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Docs\" (key: docs) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder named `docs` of Markdown files, stored within the version control system."
+              env: STORAGE_TYPE_DOCS
+              example: In this project, it is a docs folder of Markdown files.
+              name: storageTypeDocs
+              prompt: What does the store "Docs" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"README Files\" (key: readmes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a file named `README.md` at the top of the folder that the file introduces."
+              env: STORAGE_TYPE_READMES
+              example: In this project, it is README.md.
+              name: storageTypeReadmes
+              prompt: What does the store "README Files" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Decision Records\" (key: decision-records) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of numbered Markdown files, stored within the version control system, near other Markdown documents."
+              env: STORAGE_TYPE_DECISION_RECORDS
+              example: In this project, it is architecture decision records (ADRs).
+              name: storageTypeDecisionRecords
+              prompt: What does the store "Decision Records" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Laws\" (key: laws) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a markdown file named `laws.md` and is usually stored within the version control system, near other Markdown documents."
+              env: STORAGE_TYPE_LAWS
+              example: In this project, it is laws.md.
+              name: storageTypeLaws
+              prompt: What does the store "Laws" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Principles\" (key: principles) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a markdown file named `principles.md`, stored within the version control system, near other Markdown documents."
+              env: STORAGE_TYPE_PRINCIPLES
+              example: In this project, it is principles.md.
+              name: storageTypePrinciples
+              prompt: What does the store "Principles" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Goals\" (key: goals) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a markdown file named `goals.md`, stored within the version control system, near other Markdown documents."
+              env: STORAGE_TYPE_GOALS
+              example: In this project, it is goals.md.
+              name: storageTypeGoals
+              prompt: What does the store "Goals" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Plans\" (key: plans) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of Markdown files that are deleted or archived once the plan is settled."
+              env: STORAGE_TYPE_PLANS
+              example: In this project, it is a design draft.
+              name: storageTypePlans
+              prompt: What does the store "Plans" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Project Notes\" (key: project-notes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of Markdown files with a date in each file's name, stored within the version control system."
+              env: STORAGE_TYPE_PROJECT_NOTES
+              example: In this project, it is docs/notes/2026-11-02-queue-benchmark.md.
+              name: storageTypeProjectNotes
+              prompt: What does the store "Project Notes" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Inventories\" (key: inventories) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a table, or a data file from which a table is generated, inside a larger document."
+              env: STORAGE_TYPE_INVENTORIES
+              example: In this project, it is a table of domains with their expiry dates.
+              name: storageTypeInventories
+              prompt: What does the store "Inventories" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Diagrams\" (key: diagrams) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a block of diagram text, such as Mermaid, inside a Markdown document, or a drawing file beside it."
+              env: STORAGE_TYPE_DIAGRAMS
+              example: In this project, it is Mermaid.
+              name: storageTypeDiagrams
+              prompt: What does the store "Diagrams" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Repository Assets\" (key: repo-assets) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder named `assets` or `fixtures` inside the repository."
+              env: STORAGE_TYPE_REPO_ASSETS
+              example: In this project, it is assets/logo.svg.
+              name: storageTypeRepoAssets
+              prompt: What does the store "Repository Assets" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Code and Infrastructure as Code\" (key: code) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a repository of source files in the version control system."
+              env: STORAGE_TYPE_CODE
+              example: In this project, it is a Git repository.
+              name: storageTypeCode
+              prompt: What does the store "Code and Infrastructure as Code" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Doc Blocks\" (key: doc-blocks) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a structured comment that documentation tools and editors read."
+              env: STORAGE_TYPE_DOC_BLOCKS
+              example: In this project, it is JSDoc.
+              name: storageTypeDocBlocks
+              prompt: What does the store "Doc Blocks" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"File Headers\" (key: file-headers) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the first comment block in a source file."
+              env: STORAGE_TYPE_FILE_HEADERS
+              example: In this project, it is a comment block at the top of a module.
+              name: storageTypeFileHeaders
+              prompt: What does the store "File Headers" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Inline Comments\" (key: inline-comments) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a single-line comment directly above the lines that the comment explains."
+              env: STORAGE_TYPE_INLINE_COMMENTS
+              example: In this project, it is a comment that says why a loop starts at 1.
+              name: storageTypeInlineComments
+              prompt: What does the store "Inline Comments" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Types and Schemas\" (key: schemas) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a set of type definitions, a schema file or a database migration."
+              env: STORAGE_TYPE_SCHEMAS
+              example: In this project, it is TypeScript types.
+              name: storageTypeSchemas
+              prompt: What does the store "Types and Schemas" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Tests\" (key: tests) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a set of test files beside the code they check, run by a test runner."
+              env: STORAGE_TYPE_TESTS
+              example: In this project, it is Jest.
+              name: storageTypeTests
+              prompt: What does the store "Tests" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Help Text\" (key: help-text) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the output of the command when it is run with `--help`."
+              env: STORAGE_TYPE_HELP_TEXT
+              example: In this project, it is the output of mytool --help.
+              name: storageTypeHelpText
+              prompt: What does the store "Help Text" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Error Messages\" (key: error-messages) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a string in the code, shown on the screen or written to a log when the failure happens."
+              env: STORAGE_TYPE_ERROR_MESSAGES
+              example: In this project, it is a message that says which file is missing and how to create it.
+              name: storageTypeErrorMessages
+              prompt: What does the store "Error Messages" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Package Manifests\" (key: package-manifests) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a file with a fixed name at the top of the package's folder."
+              env: STORAGE_TYPE_PACKAGE_MANIFESTS
+              example: In this project, it is package.json.
+              name: storageTypePackageManifests
+              prompt: What does the store "Package Manifests" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Commit Messages\" (key: commit-messages) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a short summary line followed by a longer body, written at the moment the commit is made in the version control system."
+              env: STORAGE_TYPE_COMMIT_MESSAGES
+              example: In this project, it is Git commit messages.
+              name: storageTypeCommitMessages
+              prompt: What does the store "Commit Messages" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Version History\" (key: version-history) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a Git history, kept in the project's repository and in every copy of that repository."
+              env: STORAGE_TYPE_VERSION_HISTORY
+              example: In this project, it is Git history (git log, git blame).
+              name: storageTypeVersionHistory
+              prompt: What does the store "Version History" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Pull Requests\" (key: pull-requests) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a page in the service that hosts the project's repository, with a title and a Markdown description."
+              env: STORAGE_TYPE_PULL_REQUESTS
+              example: In this project, it is GitHub pull requests.
+              name: storageTypePullRequests
+              prompt: What does the store "Pull Requests" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Pull Request Review Comments\" (key: pr-review-comments) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a thread of comments attached to lines of the proposed change."
+              env: STORAGE_TYPE_PR_REVIEW_COMMENTS
+              example: In this project, it is GitHub review comments.
+              name: storageTypePrReviewComments
+              prompt: What does the store "Pull Request Review Comments" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Release Notes and Changelogs\" (key: release-notes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a markdown file named `CHANGELOG.md` in the project's root folder, and is usually stored within the version control system."
+              env: STORAGE_TYPE_RELEASE_NOTES
+              example: In this project, it is a CHANGELOG.md file.
+              name: storageTypeReleaseNotes
+              prompt: What does the store "Release Notes and Changelogs" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Branch and Tag Names\" (key: branch-and-tag-names) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a short name that carries a ticket number or a version number."
+              env: STORAGE_TYPE_BRANCH_AND_TAG_NAMES
+              example: In this project, it is feature/PROJ-412-csv-export.
+              name: storageTypeBranchAndTagNames
+              prompt: What does the store "Branch and Tag Names" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Issue Tracker\" (key: issue-tracker) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a set of issues in the service that hosts the project's repository, or in a separate tracking service."
+              env: STORAGE_TYPE_ISSUE_TRACKER
+              example: In this project, it is GitHub Issues.
+              name: storageTypeIssueTracker
+              prompt: What does the store "Issue Tracker" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Issue Comments\" (key: issue-comments) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a thread of comments below the description of the issue."
+              env: STORAGE_TYPE_ISSUE_COMMENTS
+              example: In this project, it is a comment on a GitHub issue.
+              name: storageTypeIssueComments
+              prompt: What does the store "Issue Comments" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Issue Tracker History\" (key: issue-history) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the activity log shown on the page of the issue."
+              env: STORAGE_TYPE_ISSUE_HISTORY
+              example: In this project, it is the timeline of a GitHub issue.
+              name: storageTypeIssueHistory
+              prompt: What does the store "Issue Tracker History" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Issue and Pull Request Labels\" (key: tracker-labels) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a row of labels and drop-down fields beside the description."
+              env: STORAGE_TYPE_TRACKER_LABELS
+              example: "In this project, it is priority: high."
+              name: storageTypeTrackerLabels
+              prompt: What does the store "Issue and Pull Request Labels" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Task Files\" (key: task-files) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses a sentence that explains how Sous keeps this store in this project, with this project's paths where Sous provides them."
+              env: STORAGE_TYPE_TASK_FILES
+              example: In this project, it is a Markdown file named after the branch of the work.
+              name: storageTypeTaskFiles
+              prompt: What does the store "Task Files" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Task Research\" (key: task-research) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder beside the task file of the work."
+              env: STORAGE_TYPE_TASK_RESEARCH
+              example: In this project, it is a folder of notes and downloaded pages beside a task file.
+              name: storageTypeTaskResearch
+              prompt: What does the store "Task Research" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Agent Session Transcripts\" (key: agent-transcripts) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a set of files that the agent's tool writes on the machine where the session ran."
+              env: STORAGE_TYPE_AGENT_TRANSCRIPTS
+              example: In this project, it is the saved conversations of an agent tool.
+              name: storageTypeAgentTranscripts
+              prompt: What does the store "Agent Session Transcripts" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Chat and Email\" (key: chat-email) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a chat service with channels and direct messages, and an email account."
+              env: STORAGE_TYPE_CHAT_EMAIL
+              example: In this project, it is Slack.
+              name: storageTypeChatEmail
+              prompt: What does the store "Chat and Email" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Meeting Recordings and Transcripts\" (key: meeting-recordings) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of video files and generated transcripts in a shared drive or in the meeting service."
+              env: STORAGE_TYPE_MEETING_RECORDINGS
+              example: In this project, it is Zoom recordings.
+              name: storageTypeMeetingRecordings
+              prompt: What does the store "Meeting Recordings and Transcripts" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Calendar Events\" (key: calendar) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a shared calendar in which each event has a time, a list of people and a description."
+              env: STORAGE_TYPE_CALENDAR
+              example: In this project, it is Google Calendar.
+              name: storageTypeCalendar
+              prompt: What does the store "Calendar Events" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Wiki\" (key: wiki) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a hosted wiki or a vault of notes, with pages that link to each other."
+              env: STORAGE_TYPE_WIKI
+              example: In this project, it is Confluence.
+              name: storageTypeWiki
+              prompt: What does the store "Wiki" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Document Drive\" (key: document-drive) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a tree of folders in a hosted drive service."
+              env: STORAGE_TYPE_DOCUMENT_DRIVE
+              example: In this project, it is Google Drive.
+              name: storageTypeDocumentDrive
+              prompt: What does the store "Document Drive" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Archive and Object Storage\" (key: archive) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a bucket in a cloud storage service."
+              env: STORAGE_TYPE_ARCHIVE
+              example: In this project, it is Amazon S3.
+              name: storageTypeArchive
+              prompt: What does the store "Archive and Object Storage" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Secrets Manager\" (key: secrets-manager) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a hosted vault in which each secret is one named item."
+              env: STORAGE_TYPE_SECRETS_MANAGER
+              example: In this project, it is 1Password.
+              name: storageTypeSecretsManager
+              prompt: What does the store "Secrets Manager" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Secret Item Notes\" (key: secret-item-notes) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a free-text field shown beside the secret value of the item."
+              env: STORAGE_TYPE_SECRET_ITEM_NOTES
+              example: In this project, it is the notes field of a 1Password item.
+              name: storageTypeSecretItemNotes
+              prompt: What does the store "Secret Item Notes" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Local Secret Files\" (key: local-secret-files) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a file named `.env.local` in the project's root folder, and the file is never stored within the version control system."
+              env: STORAGE_TYPE_LOCAL_SECRET_FILES
+              example: In this project, it is a .env.local file.
+              name: storageTypeLocalSecretFiles
+              prompt: What does the store "Local Secret Files" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Local Settings Files\" (key: local-settings-files) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a file in the project's folder that is kept out of the version control system, such as a `.local` copy of a settings file."
+              env: STORAGE_TYPE_LOCAL_SETTINGS_FILES
+              example: In this project, it is settings.local.json.
+              name: storageTypeLocalSettingsFiles
+              prompt: What does the store "Local Settings Files" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"CI Secret Variables\" (key: ci-secret-variables) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a list of secrets in the settings of the project's repository, on the service that hosts the repository."
+              env: STORAGE_TYPE_CI_SECRET_VARIABLES
+              example: In this project, it is GitHub Actions secrets.
+              name: storageTypeCiSecretVariables
+              prompt: What does the store "CI Secret Variables" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Live System State\" (key: live-system-state) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the answer of a cloud provider's console or command-line tool, or the settings page of a hosted service."
+              env: STORAGE_TYPE_LIVE_SYSTEM_STATE
+              example: In this project, it is the AWS console.
+              name: storageTypeLiveSystemState
+              prompt: What does the store "Live System State" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Cloud Resource Metadata\" (key: cloud-metadata) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a list of name and value pairs on the resource."
+              env: STORAGE_TYPE_CLOUD_METADATA
+              example: In this project, it is AWS resource tags.
+              name: storageTypeCloudMetadata
+              prompt: What does the store "Cloud Resource Metadata" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Shared Parameter Store\" (key: shared-parameters) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a store of named parameters in a cloud account."
+              env: STORAGE_TYPE_SHARED_PARAMETERS
+              example: In this project, it is AWS Systems Manager Parameter Store.
+              name: storageTypeSharedParameters
+              prompt: What does the store "Shared Parameter Store" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Logs\" (key: logs) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often the output of a build or a deploy, or a stream of lines in a logging service."
+              env: STORAGE_TYPE_LOGS
+              example: In this project, it is the output of a CI run.
+              name: storageTypeLogs
+              prompt: What does the store "Logs" look like in this project, and where is it?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: "One sentence that says what this project's own \"Machine-Local Agent Memory\" (key: machine-local-memory) looks like and where it is. The knowledge-stores.mjs script of the about-knowledge-storage skill prints it as the second sentence of the store's description, and stops listing the store's general examples. The sentence describes the store; it never gives an instruction. Left unset, the script uses the general sentence: It is often a folder of files in the user's home folder, which no other machine and no other person sees."
+              env: STORAGE_TYPE_MACHINE_LOCAL_MEMORY
+              example: In this project, it is the automatic memory folder of Claude Code.
+              name: storageTypeMachineLocalMemory
+              prompt: What does the store "Machine-Local Agent Memory" look like in this project, and where is it?
               required: false
               scope: shared
               secret: false
