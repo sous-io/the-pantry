@@ -1,0 +1,36 @@
+// Realistic searches against the real data, each with the stores that must be among the matches.
+// `expect` holds store keys; a part of a place is written "part>place".
+// Run by scenarios.test.mjs.
+
+export const scenarios = [
+  { what: "A rule for this project that every agent session needs", search: "rule this-project every-session", expect: ["local-memories", "laws"] },
+  { what: "A rule for this project, with nothing else known", search: "rule this-project", expect: ["local-memories", "local-skills", "laws"] },
+  { what: "One person's preference, for all of that person's projects", search: "rule personal several-projects", expect: ["personal-recipe-store"], absent: ["company-recipe-store", "public-recipe-repository"] },
+  { what: "A convention for every project of a company", search: "rule several-projects --exclude personal public", expect: ["company-recipe-store"], absent: ["personal-recipe-store", "public-recipe-repository", "sous-core"] },
+  { what: "A how-to that any user of the tool could follow", search: "how-to public", expect: ["public-recipe-repository"], absent: ["company-recipe-store", "docs"] },
+  { what: "Steps for a task in this project, needed only for that task", search: "how-to this-project some-tasks", expect: ["local-skills"] },
+  { what: "How something in this project works, for people to read", search: "how-it-works this-project for-people", expect: ["docs", "code"] },
+  { what: "Why something was decided", search: "decision this-project", expect: ["decision-records"] },
+  { what: "A decision that must last", search: "decision this-project lasting", expect: ["decision-records"] },
+  { what: "Work to be done and what it must satisfy", search: "work this-project", expect: ["issue-tracker"] },
+  { what: "An idea that is not settled", search: "plan this-project", expect: ["plans"] },
+  { what: "Where a piece of work stands, for the next session", search: "progress this-project temporary", expect: ["task-files"] },
+  { what: "Something found while debugging", search: "finding this-project", expect: ["project-notes"] },
+  { what: "What changed in this project", search: "change this-project", expect: ["commit-messages", "pull-requests", "release-notes", "version-history"] },
+  { what: "What changed, for the people who use the product", search: "change this-project for-users", expect: ["release-notes"], absent: ["commit-messages"] },
+  { what: "A secret that belongs to this project", search: "secret this-project", expect: ["secrets-manager", "ci-secret-variables", "local-secret-files"] },
+  { what: "A secret that several projects share", search: "secret several-projects", expect: ["secrets-manager"], absent: ["local-secret-files", "ci-secret-variables"] },
+  { what: "A secret that only this machine needs", search: "secret this-machine", expect: ["local-secret-files"], absent: ["secrets-manager"] },
+  { what: "A value that several projects read while they run", search: "setting several-projects", expect: ["shared-parameters"] },
+  { what: "What a setting is right now", search: "setting changes-often", expect: ["live-system-state"] },
+  { what: "What exists right now", search: "what-exists changes-often", expect: ["live-system-state"] },
+  { what: "A list of what exists, for several projects", search: "what-exists several-projects", expect: ["inventories>company-recipe-store", "inventories>wiki", "live-system-state"] },
+  { what: "A finished file that must be kept", search: "file finished", expect: ["archive"], absent: ["document-drive"] },
+  { what: "A file that people still edit", search: "file still-edited", expect: ["document-drive"], absent: ["archive"] },
+  { what: "A diagram of how this project's parts fit together", search: "diagram this-project", expect: ["diagrams>docs"] },
+  { what: "Why one line of code is the way it is", search: "about-a-line this-project", expect: ["inline-comments>code"] },
+  { what: "What a reviewer asked for", search: "review this-project", expect: ["pr-review-comments>pull-requests"] },
+  { what: "When an agent must load a skill", search: "load-trigger this-project", expect: ["skill-metadata>local-skills"] },
+  { what: "When something happens and who takes part", search: "event", expect: ["calendar"] },
+  { what: "What people said to each other", search: "conversation this-project", expect: ["chat-email"] },
+];
