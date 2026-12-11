@@ -402,11 +402,11 @@ export const stores = [
   }),
   store("issue-tracker", "Issue Tracker", "PLACE", {
     description: "This is the list of a project's pieces of work, to do and done, each with what its result must satisfy.",
-    usualForm: "It is often a set of issues in the service that hosts the project's repository, or in a separate tracking service.",
+    usualForm: "It is often a set of issues in the service that hosts the project's repository, or in a separate tracking service. A project that has neither often keeps the list in a file in its repository.",
     include: ["work", "this-project", "lasting", "still-edited", "for-people", "for-agents", "others-must-see", "seen-by-others"],
     exclude: ["secret"],
     aliases: ["issues", "tickets", "backlog"],
-    examples: [["github-issues", "GitHub Issues"], "Jira", "Linear", ["gitlab-issues", "GitLab Issues"]],
+    examples: [["github-issues", "GitHub Issues"], "Jira", "a TODO.md file in the repository", "Linear", ["gitlab-issues", "GitLab Issues"]],
     notes: [[RULE, "Keep what the work must satisfy in the description of the issue, not only in the comments under it."]],
   }),
   store("issue-comments", "Issue Comments", "PART_OF_PLACE", {
@@ -478,7 +478,7 @@ export const stores = [
   store("calendar", "Calendar Events", "PLACE", {
     description: "This is the set of entries that say when something happens and who takes part.",
     usualForm: "It is often a shared calendar in which each event has a time, a list of people and a description.",
-    include: ["event", "this-project", "several-projects", "personal", "others-must-see", "seen-by-others"],
+    include: ["event", "this-project", "several-projects", "others-must-see", "seen-by-others"],
     exclude: ["secret"],
     aliases: ["calendar", "meetings"],
     examples: ["Google Calendar", "Outlook Calendar"],
@@ -490,7 +490,7 @@ export const stores = [
   store("wiki", "Wiki", "PLACE", {
     description: "This is a set of pages that a company, a team or a person keeps outside any repository, for people to read.",
     usualForm: "It is often a hosted wiki or a vault of notes, with pages that link to each other.",
-    include: ["how-it-works", "how-to", "decision", "about-a-secret", "this-project", "several-projects", "personal", "for-people", "lasting", "still-edited"],
+    include: ["how-it-works", "how-to", "decision", "about-a-secret", "this-project", "several-projects", "for-people", "lasting", "still-edited"],
     exclude: ["secret"],
     aliases: ["team wiki", "notes vault", "knowledge base"],
     examples: ["Confluence", "Notion", "Obsidian", ["github-wiki", "a GitHub wiki"]],
@@ -521,7 +521,7 @@ export const stores = [
   store("secrets-manager", "Secrets Manager", "PLACE", {
     description: "This is a service that keeps secret values and gives them only to the people and programs that are allowed to have them.",
     usualForm: "It is often a hosted vault in which each secret is one named item.",
-    include: ["secret", "this-project", "several-projects", "personal", "lasting"],
+    include: ["secret", "this-project", "several-projects", "lasting"],
     exclude: ["temporary"],
     aliases: ["password manager", "vault"],
     examples: ["1Password", "Bitwarden", "AWS Secrets Manager", "HashiCorp Vault", "Azure Key Vault"],

@@ -1,7 +1,7 @@
 formatVersion: 1
 namespace: workflow
 name: knowledge-storage
-version: 1.0.0
+version: 1.0.1
 description: >-
   Tells agents where to keep a piece of information and where to look for one: a data set of every
   kind of place information is kept, a script that matches labels against it, a skill that

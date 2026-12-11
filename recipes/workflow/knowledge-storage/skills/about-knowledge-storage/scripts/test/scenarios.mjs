@@ -6,6 +6,8 @@ export const scenarios = [
   { what: "A rule for this project that every agent session needs", search: "rule this-project every-session", expect: ["local-memories", "laws"] },
   { what: "A rule for this project, with nothing else known", search: "rule this-project", expect: ["local-memories", "local-skills", "laws"] },
   { what: "One person's preference, for all of that person's projects", search: "rule personal several-projects", expect: ["personal-recipe-store"], absent: ["company-recipe-store", "public-recipe-repository"] },
+  { what: "A problem found and not yet fixed", search: "bug this-project", expect: ["issue-tracker"], absent: ["project-notes"] },
+  { what: "A project's secret, kept out of any one person's store", search: "secret this-project --exclude personal", expect: ["secrets-manager"], absent: [] },
   { what: "A convention for every project of a company", search: "rule several-projects --exclude personal public", expect: ["company-recipe-store"], absent: ["personal-recipe-store", "public-recipe-repository", "sous-core"] },
   { what: "A how-to that any user of the tool could follow", search: "how-to public", expect: ["public-recipe-repository"], absent: ["company-recipe-store", "docs"] },
   { what: "Steps for a task in this project, needed only for that task", search: "how-to this-project some-tasks", expect: ["local-skills"] },
