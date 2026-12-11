@@ -116,10 +116,10 @@ export const labels = [
     notes: [[RULE, "Write down who decided, the date, the reasons, and the options that were turned down."]],
   }),
   label("work", {
-    is: "The information is work: something to be done, and what the result must satisfy.",
-    isNot: "The information is NOT work: it is not something to be done, and what the result must satisfy.",
-    store: "This store holds work: things to be done, and what each result must satisfy.",
-    aliases: [["requirement", "requirement"], ["ticket", "ticket"], ["todo", "to-do"]],
+    is: "The information is work: something to be done, such as a feature to build or a problem to fix, and what the result must satisfy.",
+    isNot: "The information is NOT work: it is not something to be done, such as a feature to build or a problem to fix.",
+    store: "This store holds work: things to be done, such as features to build or problems to fix, and what each result must satisfy.",
+    aliases: [["requirement", "requirement"], ["ticket", "ticket"], ["todo", "to-do"], ["bug", "bug"], ["bug-report", "bug report"], ["defect", "defect"]],
     notes: [[RULE, "State what the result must satisfy so that someone else can check the finished work against it."]],
   }),
   label("plan", {
@@ -137,7 +137,7 @@ export const labels = [
     notes: [[RULE, "Write progress so that someone who was not there can continue the work from it."]],
   }),
   label("finding", {
-    is: "The information is a finding: something learned from research or debugging, true at the time it was found.",
+    is: "The information is a finding: something learned from research or debugging, true at the time it was found. A problem that still has to be fixed is `work`, not a finding.",
     isNot: "The information is NOT a finding: it is not something learned from research or debugging, true at the time it was found.",
     store: "This store holds findings: things learned from research or debugging, true at the time they were found.",
     aliases: [["discovery", "discovery"], ["result", "result"]],

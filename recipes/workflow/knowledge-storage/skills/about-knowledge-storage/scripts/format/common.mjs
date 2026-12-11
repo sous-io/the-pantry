@@ -144,6 +144,10 @@ export function storeWordRelation(w) {
 export function examplesLine(model, store) {
   const examples = (store.examples ?? []).slice(0, settings.EXAMPLES_SHOWN);
   if (!examples.length || !model.showsExamples(store)) return null;
+  // A part's examples name products. When the project describes every place the part lives in,
+  // those products may not be the project's own, so the examples are left out too.
+  const places = model.placesOf(store);
+  if (places.length && places.every(({ place }) => !model.showsExamples(place))) return null;
   return `Examples: ${examples.map((e) => e.name).join(", ")}.`;
 }
 

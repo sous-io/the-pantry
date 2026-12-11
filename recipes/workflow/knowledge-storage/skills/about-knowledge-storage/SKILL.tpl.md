@@ -39,10 +39,10 @@ execute:
 node "{{ script }}" where <label> [<label>...] [--exclude <label> [<label>...]]
 ```
 
-For example, for a rule that every agent session in this project needs, and that is not a secret:
+For example, for a rule that every agent session in this project needs:
 
 ```text
-node "{{ script }}" where rule this-project every-session --exclude secret
+node "{{ script }}" where rule this-project every-session
 ```
 
 How to use it:
@@ -55,7 +55,7 @@ How to use it:
   `--exclude this-project` would also rule out every store that holds both kinds, the secrets
   manager among them. The usual exclusions are `--exclude public`, for information that must not
   go anywhere the public can read, and `--exclude personal`, for information that must not go in
-  one person's own store.
+  a store that belongs to one person.
 - Leave out a label you are not sure of. A label you pass that is wrong for the information leaves
   out the stores that would have fit.
 - Run one search for each separate piece of information.
