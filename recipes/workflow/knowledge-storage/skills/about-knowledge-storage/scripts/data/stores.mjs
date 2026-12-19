@@ -170,7 +170,10 @@ export const stores = [
     exclude: ["secret", "temporary"],
     aliases: ["documentation"],
     examples: ["a docs folder of Markdown files", "a Docusaurus site", "an MkDocs site"],
-    notes: [[RULE, "Describe only how things are now. What used to be true, and why it changed, does not belong in this store."]],
+    notes: [
+      [CAN, "The information explains how this project works, and agents or people in other projects need the explanation too. That is not a reason to write the explanation anywhere else."],
+      [RULE, "Describe only how things are now. What used to be true, and why it changed, does not belong in this store."],
+    ],
   }),
   store("readmes", "README Files", "PART_OF_PLACE", {
     description: "This is the file that introduces a folder or a whole repository to someone who opens it for the first time.",
