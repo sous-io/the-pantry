@@ -67,8 +67,9 @@ Keep it short. Always give these five parts, in this order, for each piece of in
 4. **Commands run**: every command, copied character for character from what you ran, full paths
    included, so the asking agent can run it again.
 5. **Assumed, and to settle**: each label you inferred rather than read in the request, each fact
-   the request states that you repeat without having checked it, and every question the asking
-   agent must answer before acting. Write "Nothing" when there is none.
+   the request states that you repeat without having checked it, every question the asking agent
+   must answer before acting, and any variable that the skill's section "When This Project's
+   Settings Are Missing or Wrong" tells you to report. Write "Nothing" when there is none.
 
 End with one line: for the full detail on any store named, the asking agent can run the script's
 `describe-store <key>` command.

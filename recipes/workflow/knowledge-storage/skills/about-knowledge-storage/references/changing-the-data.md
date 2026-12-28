@@ -91,8 +91,37 @@ A new store needs two more lines besides its entry in `stores.mjs`, or no projec
 
 - a variable in the recipe's `sous.recipe.yaml`, named `storageType` and the key in PascalCase
   (`storageTypeSecretsManager`), with `env` set to `STORAGE_TYPE_` and the key in upper snake case,
-  declared like the others so that Sous never asks about it;
+  declared like the others so that Sous never asks about it, and worded as "The Question a Person
+  Reads" below says;
 - a line in `scripts/sous-variables.tpl.mjs` that reads that variable.
+
+## The Question a Person Reads
+
+Each store's variable is a question in `sous.recipe.yaml`, and a person answers it. That person has
+probably never heard of this recipe, does not know what a "store" is, and may see only this one
+question. Ruling by the maintainer:
+
+> "Questions should imbue an understanding of what they're describing and the questions should be
+> designed for humans, who probably have no idea what the question even is."
+>
+>   -- **Luke Chavers** in an agent session (2026-12-19)
+
+So every question is written for that one store, never from a shared sentence with the store's name
+filled in:
+
+- `prompt` asks about the person's own work, in everyday words. It does not say "store", "store
+  type" or "label".
+- `description` has three short paragraphs: what the thing is, with an example; what agents will do
+  with the answer; and what happens when the question is skipped, or who can skip it.
+- `example` is a real answer in a few words, with a place in it. It is not a full sentence: the
+  script prints it after "In this project:".
+
+For example:
+
+```yaml
+prompt: "Where do your services get shared settings that aren't secret?"
+example: "AWS Parameter Store, in the production account, under /acme/shared/"
+```
 
 ## Checking a Change
 

@@ -111,6 +111,32 @@ enough.
 When the answer leaves out the store you expected, or lists one that is plainly wrong, tell the
 user. Give the command you ran, the store you expected, and why you expected it.
 
+## When This Project's Settings Are Missing or Wrong
+
+This skill and its script come from a Sous recipe (a package of agent instructions that projects can
+install) named `workflow/knowledge-storage`. That recipe has a large number of variables, such as
+`STORAGE_TYPE_DOCS`, which let a project's users say where they keep each type of information. The
+script uses those values in its answers.
+
+Setting the variables is optional, and you should expect that most projects have overlooked them.
+We don't want every question about where to store something to become an audit of those settings,
+because that would cost a lot of tokens. But:
+
+- Keep in mind that the variables may not be set. If the script's answer is generic, or does not say
+  specifically where this project keeps a type of information, a missing setting may be the reason.
+- If you know specifically where something is kept, and you have strong reason to believe that the
+  variable for it is missing or wrong, tell the user, after you have dealt with what they asked for.
+  Offer to set the variables you know about, and offer to audit the rest, so that later answers are
+  more accurate. Make this offer at most once per session, and change no variable until the user
+  agrees.
+
+## When You Are a Subagent
+
+A subagent, such as `the-librarian`, cannot talk to the user. Where the two sections above say to
+tell the user something, it reports to the agent that called it instead. For a setting, it gives the
+variable's name, the value it suggests, and how it knows. The agent that called it then tells the
+user, and makes the offer.
+
 ## Reference Files
 
 The data is expected to be imperfect. You are invited to propose improvements: a missing label, a

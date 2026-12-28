@@ -152,6 +152,17 @@ function sousLines() {
   return lines;
 }
 
+/**
+ * A project's answer as a sentence. People answer the recipe's questions with a few words ("Notion, in the
+ * Engineering space"), so the sentence is built around them. An answer that already opens with "In this
+ * project" is a sentence of its own and is kept as it is.
+ */
+function answerLine(value) {
+  const answer = value.trim();
+  if (!answer || /^in this project\b/i.test(answer)) return answer;
+  return `In this project: ${answer}${/[.!?]$/.test(answer) ? "" : "."}`;
+}
+
 /** Store key -> the second sentence of that store's description in this project. */
 export const storeLines = {};
 
@@ -160,7 +171,7 @@ export const projectDescribes = [];
 
 const defaults = sousLines();
 for (const [key, value] of Object.entries(projectValues)) {
-  const line = value.trim() || defaults[key];
+  const line = answerLine(value) || defaults[key];
   if (!line) continue;
   storeLines[key] = line;
   projectDescribes.push(key);
