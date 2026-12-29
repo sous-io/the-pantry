@@ -116,11 +116,15 @@ export const stores = [
   store("company-recipe-store", "Company Recipe Store", "PLACE", {
     description: "This is a set of instructions that every project of one company is given.",
     usualForm: "It is often a private repository of recipes, and each project receives the instructions the next time that project is built.",
-    include: ["rule", "how-to", "several-projects", "every-session", "some-tasks", "for-agents", "lasting"],
+    include: ["rule", "how-to", "how-it-works", "several-projects", "every-session", "some-tasks", "for-agents", "lasting"],
     exclude: ["secret", "temporary", "personal", "public"],
     aliases: ["company recipes", "team recipes", "organization recipes"],
     examples: ["a private Git repository of Sous recipes that every project of one company subscribes to"],
-    notes: [[RULE, "A change to this store reaches every project that receives it. Find out which projects receive this store before you change anything in it."]],
+    notes: [
+      [CAN, "The information explains something that several of the company's projects share and that no single project owns, such as how its services fit together."],
+      [RULE, "Write an explanation as a reference file of a skill, so that an agent loads the explanation only when a task needs it."],
+      [RULE, "A change to this store reaches every project that receives it. Find out which projects receive this store before you change anything in it."],
+    ],
   }),
   store("public-recipe-repository", "Public Recipe Repository", "PLACE", {
     description: "This is a set of instructions, published for anyone, that a project chooses to receive.",
@@ -170,7 +174,10 @@ export const stores = [
     exclude: ["secret", "temporary"],
     aliases: ["documentation"],
     examples: ["a docs folder of Markdown files", "a Docusaurus site", "an MkDocs site"],
-    notes: [[RULE, "Describe only how things are now. What used to be true, and why it changed, does not belong in this store."]],
+    notes: [
+      [CAN, "The information explains how this project works, and agents or people in other projects need the explanation too. That is not a reason to write the explanation anywhere else."],
+      [RULE, "Describe only how things are now. What used to be true, and why it changed, does not belong in this store."],
+    ],
   }),
   store("readmes", "README Files", "PART_OF_PLACE", {
     description: "This is the file that introduces a folder or a whole repository to someone who opens it for the first time.",

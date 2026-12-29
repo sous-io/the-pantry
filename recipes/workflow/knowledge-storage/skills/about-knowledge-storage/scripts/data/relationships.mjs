@@ -53,6 +53,9 @@ export const relationships = [
   rel("COPY_OF", "ci-secret-variables", "secrets-manager",
     "A value in {a} is usually a copy of a secret whose home is {b}. If the secret is needed anywhere other than {a}, store the secret in {b} first, then copy the secret into {a}."),
 
+  rel("COPY_OF", "published-recipes", "docs",
+    "A recipe in {a} can carry a generated copy of the pages in {b}, so that agents in other projects have the explanations at hand. In Sous 1.8.0 and later, the `copies` list in the recipe's `sous.recipe.yaml` pulls the pages in, and nobody keeps the copy by hand. Write and change an explanation only in {b}, never in the copy."),
+
   rel("COPY_OF", "inventories", "live-system-state",
     "{a} is a readable list of what {b} holds. Wherever possible, {a} is generated from {b}, and {b} is right when the two disagree."),
 
