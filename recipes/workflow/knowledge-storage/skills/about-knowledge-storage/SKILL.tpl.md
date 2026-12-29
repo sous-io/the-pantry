@@ -58,6 +58,10 @@ How to use it:
   a store that belongs to one person.
 - Leave out a label you are not sure of. A label you pass that is wrong for the information leaves
   out the stores that would have fit.
+- Say which project the information is about, not who reads it. An explanation of how one project
+  works is `this-project`, even when agents in many other projects need it: the explanation stays
+  with the project it explains, and a recipe can carry a copy of it to the others. An explanation
+  that no single project owns is `several-projects`.
 - Run one search for each separate piece of information.
 - When you are looking for something, describe it with the labels you would use to store it. The
   stores that match are the places to look. The rules for writing to a store do not apply to you
