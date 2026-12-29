@@ -46,8 +46,8 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-28T08:12:36.479Z
-  generator: 1.7.0
+  generatedAt: 2026-12-29T18:59:03.087Z
+  generator: 1.8.0
   namespaces:
     cli:
       description: Skills for designing command-line interfaces that behave predictably, name things consistently and tell their users plainly what happened.
@@ -3225,6 +3225,748 @@ published:
           releasedAt: 2026-12-28T08:12:36.479Z
           subscribes: []
           tag: workflow/knowledge-storage@1.1.0
+          variables:
+            - description: |-
+                AI agents choose where to save information from a long list of places, such as a wiki, a calendar or an issue tracker. Most projects don't use all of them.
+                Name the ones you don't have, and agents will never suggest them. For example, a team with no wiki would answer `wiki`.
+                Use the short names, separated by commas. The `about-knowledge-storage` skill lists them all in its file `references/stores.md`. If you skip this, agents may sometimes suggest a place that you don't have.
+              env: EXCLUDED_STORAGE_TYPES
+              example: wiki, calendar, document-drive
+              name: excludedStorageTypes
+              prompt: Which of these kinds of places do you not use at all?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Most AI coding tools read a file of standing instructions each time they start, such as `CLAUDE.md` or `AGENTS.md`. It holds the rules an agent must always know, like "never push to main".
+                When you tell an agent "always do this", it will write the rule there.
+                Skip this if Sous manages those instructions for you. Agents are already told where Sous keeps them.
+              env: STORAGE_TYPE_LOCAL_MEMORIES
+              example: Markdown files in .sous/memories, which sous build combines for the agent
+              name: storageTypeLocalMemories
+              prompt: Where are the instructions that your AI agents read in every session?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A skill is a folder of instructions that an AI agent opens only when a task calls for it, such as "how we run a database migration".
+                Agents will look there for this project's skills, and put new ones there.
+                Skip this if Sous manages your skills. Agents are already told where Sous keeps them.
+              env: STORAGE_TYPE_LOCAL_SKILLS
+              example: One folder per skill in .sous/skills
+              name: storageTypeLocalSkills
+              prompt: Where are this project's own skills?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A recipe is a package of instructions, scripts and settings for AI agents, which Sous installs. Most recipes are shared between projects, but a project can also keep some for itself.
+                Agents will look there for this project's own recipes, and put new ones there.
+                Skip this if you have none, or if they are in the usual place, `.sous/recipes`. Agents already know about that folder.
+              env: STORAGE_TYPE_LOCAL_RECIPES
+              example: One folder per recipe in .sous/recipes
+              name: storageTypeLocalRecipes
+              prompt: Where are the recipes that only this project uses?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A recipe is a package of instructions for AI agents, which Sous installs. A project can publish recipes about itself, so that agents working in other projects know how to use it. For example, a payments service could publish "how to call the payments API".
+                When agents elsewhere need to know something about this project, agents here will add it to those recipes.
+                Skip this if the project publishes none.
+              env: STORAGE_TYPE_PUBLISHED_RECIPES
+              example: The recipes in .sous/recipes/public, released when a change is merged
+              name: storageTypePublishedRecipes
+              prompt: Where are the recipes that this project publishes for other projects?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some people keep their own working preferences, such as "keep answers short", in a private repository of Sous recipes (packages of agent instructions), and use it in all of their projects.
+                When you tell an agent something about how you like to work, it will suggest saving it there, so that it applies everywhere.
+                Skip this if you have no such place.
+              env: STORAGE_TYPE_PERSONAL_RECIPE_STORE
+              example: My private repository, github.com/ada-example/my-recipes
+              name: storageTypePersonalRecipeStore
+              prompt: Where do you keep the AI agent instructions that follow you from project to project?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some companies keep shared instructions, such as how services are named or how code is reviewed, in one private repository of Sous recipes (packages of agent instructions). Each project then installs what it needs.
+                When a rule applies to every project in the company, agents will suggest adding it there instead of repeating it in each project.
+                Skip this if your company has no such place.
+              env: STORAGE_TYPE_COMPANY_RECIPE_STORE
+              example: The private repository github.com/acme-example/agent-recipes
+              name: storageTypeCompanyRecipeStore
+              prompt: Where does your company keep the AI agent instructions that all of its projects share?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some Sous recipes (packages of agent instructions) are published for anyone in the world to use. The best known collection is the-pantry, at github.com/sous-io/the-pantry. You may contribute to it, or run a public collection of your own.
+                When an instruction would help people outside your company, and holds nothing private, agents may suggest publishing it there.
+                Skip this if you only use public recipes and never add to them.
+              env: STORAGE_TYPE_PUBLIC_RECIPE_REPOSITORY
+              example: the-pantry, at github.com/sous-io/the-pantry
+              name: storageTypePublicRecipeRepository
+              prompt: Which public collection of AI agent instructions do you add to?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Sous gives every project a few built-in skills that explain how Sous works, such as `about-sous`. Their source is in the Sous repository, github.com/sous-io/sous.
+                Agents will look there when one of those built-in skills needs a correction. Only people who work on Sous itself are likely to need this.
+                Skip this unless you work on Sous.
+              env: STORAGE_TYPE_SOUS_CORE
+              example: My copy of the Sous repository, in ~/Projects/sous
+              name: storageTypeSousCore
+              prompt: Where do you work on the instructions that come with Sous itself?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A skill is a folder of instructions that an AI agent opens only when a task calls for it. A few lines at the top of its main file give its name, and say when an agent must open it.
+                Agents will follow your way of writing those lines when they add or change a skill.
+                Nearly everyone can skip this. Agents already know the standard way.
+              env: STORAGE_TYPE_SKILL_METADATA
+              example: The lines between the two --- marks at the top of each SKILL.tpl.md file
+              name: storageTypeSkillMetadata
+              prompt: Do your skills say when to use them in an unusual way?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                When several instructions need the same paragraph, Sous lets you write it once, in a small file called a partial, and include it wherever it is needed.
+                Agents will reuse the wording they find there instead of copying it.
+                Skip this if you use the usual place, a `_partials` folder in each recipe. Agents already know about it.
+              env: STORAGE_TYPE_SOUS_PARTIALS
+              example: The _partials folder in each recipe, beside its skills folder
+              name: storageTypeSousPartials
+              prompt: Where do you keep wording that several AI agent instructions repeat?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means the pages that explain how the project works today: how to set it up, how its parts fit together, how to run it. It may be a folder of Markdown files or a documentation website.
+                Agents will look there for explanations, and update those pages when they change how something works.
+                If you skip this, agents will expect a folder named `docs`.
+              env: STORAGE_TYPE_DOCS
+              example: The docs folder, published at docs.acme.example
+              name: storageTypeDocs
+              prompt: Where is this project's documentation?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A README is the first file that people open in a project or a folder. It says what is there and how to get started.
+                Agents will know which README files to keep up to date, and whether a new folder should get one.
+                If you skip this, agents will expect a file named `README.md` at the top of a folder.
+              env: STORAGE_TYPE_READMES
+              example: One README.md at the top of the repository, and one in each folder under packages
+              name: storageTypeReadmes
+              prompt: Which README files does this project keep?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some teams write a short page for each big choice, such as "we chose Postgres over MySQL because...", so that nobody has to guess the reasons later. These are often called decision records, or ADRs.
+                Agents will check there before they question an old choice, and record new decisions there.
+                Skip this if you don't write decisions down.
+              env: STORAGE_TYPE_DECISION_RECORDS
+              example: Numbered Markdown files in docs/adrs
+              name: storageTypeDecisionRecords
+              prompt: Where do you write down the decisions you make, and why you made them?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some projects keep a very short list of absolute rules, such as "never delete customer data", apart from their ordinary guidelines.
+                Agents will look there for those rules, and add to them only when you say that a rule has no exceptions.
+                Skip this if you have no such list.
+              env: STORAGE_TYPE_LAWS
+              example: docs/laws.md
+              name: storageTypeLaws
+              prompt: Where is the list of rules that nobody may ever break?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some projects keep a short list of values, such as "simple beats fast" or "privacy before convenience". It helps when no rule gives the answer.
+                Agents will use those values to make choices that you would agree with.
+                Skip this if you have never written them down.
+              env: STORAGE_TYPE_PRINCIPLES
+              example: The Design Principles section of CONTRIBUTING.md
+              name: storageTypePrinciples
+              prompt: Where do you write down what matters most when you have to choose between two good options?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This is the short list of outcomes that you are working toward, such as "new customers can sign up without talking to us". It may be a page, a file or a list of quarterly objectives.
+                Agents will use it to judge which work matters, and what is out of scope.
+                Skip this if your goals aren't written down.
+              env: STORAGE_TYPE_GOALS
+              example: The page "2027 Goals" in our Notion
+              name: storageTypeGoals
+              prompt: Where do you write down what this project is trying to achieve?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means unfinished thinking: a rough design, a proposal you want opinions on, or a page of options.
+                Agents will put drafts there, and will not mistake what they find there for something you have agreed to.
+                Skip this if you have no set place.
+              env: STORAGE_TYPE_PLANS
+              example: Markdown files in docs/plans, deleted once the work is decided
+              name: storageTypePlans
+              prompt: Where do ideas and designs go before you have decided to build them?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means findings that are worth keeping, such as the results of a speed test, or what caused last month's outage. They are true on the day they are written, so they usually carry a date.
+                Agents will check there before they investigate the same thing again, and save what they find.
+                Skip this if you have no set place.
+              env: STORAGE_TYPE_PROJECT_NOTES
+              example: Files with the date in their name, in docs/notes
+              name: storageTypeProjectNotes
+              prompt: Where do you keep what you learn while investigating something?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means lists such as your domain names and when they expire, your servers, or your paid accounts.
+                Agents will look things up in those lists, and update them when something is added or removed.
+                Skip this if you keep no such lists.
+              env: STORAGE_TYPE_INVENTORIES
+              example: The "Domains and Accounts" spreadsheet in our Google Drive
+              name: storageTypeInventories
+              prompt: Where do you list the things you own or run?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means pictures of how things fit together, such as a map of your services. Some teams draw them in a tool like Excalidraw or draw.io. Others write them as text inside a document, with Mermaid.
+                Agents will make new diagrams the same way, so that you can open and edit them.
+                Skip this if you don't use diagrams.
+              env: STORAGE_TYPE_DIAGRAMS
+              example: Mermaid diagrams, written inside the pages of the docs folder
+              name: storageTypeDiagrams
+              prompt: How do you make diagrams, and where do you keep them?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means files stored with the project that nobody programs, such as logos, fonts, PDFs, and example files used by tests.
+                Agents will put new files of that kind there, instead of scattering them.
+                If you skip this, agents will look for a folder with a name like `assets`.
+              env: STORAGE_TYPE_REPO_ASSETS
+              example: Images in public/images, and sample files for tests in test/fixtures
+              name: storageTypeRepoAssets
+              prompt: Where does this project keep files that aren't code, such as images and sample data?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Usually the code is simply this repository. Answer this if some of it is elsewhere, such as a second repository that sets up your servers.
+                Agents will know where to look when the thing they need to read or change isn't in this repository.
+                Skip this if everything is in this repository.
+              env: STORAGE_TYPE_CODE
+              example: This repository, with the server setup in github.com/acme-example/infrastructure
+              name: storageTypeCode
+              prompt: Where is the code for this project, and for the systems it runs on?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Many projects put a comment right above each function that says what it does, what it needs and what it gives back. Most languages have a standard style for this, such as JSDoc for JavaScript, or docstrings for Python.
+                Agents will write those comments in your style.
+                If you skip this, agents will follow the code that is already there.
+              env: STORAGE_TYPE_DOC_BLOCKS
+              example: JSDoc, on every exported function
+              name: storageTypeDocBlocks
+              prompt: How do you document functions in your code?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some projects begin each file with a few lines that introduce it. Others leave it out.
+                Agents will write that comment the way you do.
+                If you skip this, agents will follow the files that are already there.
+              env: STORAGE_TYPE_FILE_HEADERS
+              example: A short comment at the top of every file in src, with no author or date
+              name: storageTypeFileHeaders
+              prompt: Do your code files start with a comment that says what the file is for?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means short notes beside a line of code that explain why it is the way it is, such as "wait 2 seconds, because the printer rejects faster requests".
+                Agents will write comments the way you do, and leave out the ones you don't want.
+                If you skip this, agents will follow the code that is already there.
+              env: STORAGE_TYPE_INLINE_COMMENTS
+              example: Only where the reason isn't obvious, on the line above the code
+              name: storageTypeInlineComments
+              prompt: When do you want comments inside the code?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means the files that say which fields a piece of data has, such as "a customer has a name and an email address". They may be database migrations, type definitions, or a description of your API.
+                Agents will check there before they use a field, and change it there first.
+                If you skip this, agents will search the code for them.
+              env: STORAGE_TYPE_SCHEMAS
+              example: Database migrations in db/migrations, and the API in openapi.yaml
+              name: storageTypeSchemas
+              prompt: Where is the shape of your data defined?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Tests are small programs that check that the project still works after a change.
+                Agents will put new tests in the right place, and use the same tool you do.
+                If you skip this, agents will search the code for them.
+              env: STORAGE_TYPE_TESTS
+              example: Vitest files beside the code they test, and browser tests in e2e
+              name: storageTypeTests
+              prompt: Where are this project's automated tests?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                If the project gives people commands to type, this is what they see when they ask for help, such as after typing `mytool --help`.
+                Agents will update that text when they change what a command does.
+                Skip this if the project has no commands.
+              env: STORAGE_TYPE_HELP_TEXT
+              example: The description at the top of each file in src/commands
+              name: storageTypeHelpText
+              prompt: Where is the help text for the commands this project provides?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means what people see when something goes wrong, such as "We couldn't save your file". Some projects keep all of that wording in one file, often so that it can be translated. Others write it wherever the error happens.
+                Agents will add and change error messages in the right place.
+                If you skip this, agents will write each message where the error happens.
+              env: STORAGE_TYPE_ERROR_MESSAGES
+              example: All in src/messages/errors.json
+              name: storageTypeErrorMessages
+              prompt: Where is the wording of your error messages kept?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Most projects have one, such as `package.json` for JavaScript or `pyproject.toml` for Python. A project made of several smaller packages has more than one.
+                Agents will know which file to change when they add or update a package.
+                If you skip this, agents will look for the usual file for your language.
+              env: STORAGE_TYPE_PACKAGE_MANIFESTS
+              example: The package.json at the top, and one in each folder under packages
+              name: storageTypePackageManifests
+              prompt: Which files list the packages this project depends on?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A commit message is the note saved with each change to the code. Some teams follow a set style, such as starting each one with "fix:" or a ticket number.
+                Agents will write their commit messages the same way.
+                If you skip this, agents will write a short summary line, and more detail below it.
+              env: STORAGE_TYPE_COMMIT_MESSAGES
+              example: One short line that starts with the ticket number, then a paragraph on why
+              name: storageTypeCommitMessages
+              prompt: How do you write commit messages?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                For most projects this is the Git history, which comes with the code. Answer this if part of the history is somewhere else, for example because the project moved from another system.
+                Agents will know where to look when they need to find out who changed something, when, or why.
+                Skip this if it is all in this repository.
+              env: STORAGE_TYPE_VERSION_HISTORY
+              example: Git, with everything before 2021 in the old repository at github.com/acme-example/widget-legacy
+              name: storageTypeVersionHistory
+              prompt: Where is the full history of this project's changes?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                On GitHub this is called a pull request, and on GitLab a merge request: a page that shows a proposed change, where people can comment on it and approve it.
+                Agents will propose their changes there, and look there for the reasons behind past ones.
+                Skip this if you don't review changes this way. Otherwise, agents will expect them on the site that hosts the code.
+              env: STORAGE_TYPE_PULL_REQUESTS
+              example: Merge requests at gitlab.com/acme-example/widget-api
+              name: storageTypePullRequests
+              prompt: Where do you review changes before they become part of the project?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Usually this is the comments on the change's own page, such as a GitHub pull request. Answer this if your team gives that feedback somewhere else, such as in a separate review tool.
+                Agents will read the feedback there, and reply there.
+                Skip this if it happens on the page of the change itself.
+              env: STORAGE_TYPE_PR_REVIEW_COMMENTS
+              example: In Gerrit, at review.acme.example
+              name: storageTypePrReviewComments
+              prompt: Where do people leave feedback on a proposed change?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This may be a file named `CHANGELOG.md`, a releases page on GitHub, or a page on your website.
+                Agents will add their changes there, and look there to find out when something changed.
+                Skip this if you don't announce versions.
+              env: STORAGE_TYPE_RELEASE_NOTES
+              example: CHANGELOG.md, copied to GitHub Releases with each version
+              name: storageTypeReleaseNotes
+              prompt: Where do you tell people what changed in each new version?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                A branch is a separate line of work in Git, and a tag usually marks a released version. Many teams have a pattern, such as putting the ticket number in the branch's name.
+                Agents will name new branches and versions the same way.
+                If you skip this, agents will pick a short name that describes the work.
+              env: STORAGE_TYPE_BRANCH_AND_TAG_NAMES
+              example: Branches like feature/ACME-412-csv-export, and versions like v2.3.0
+              name: storageTypeBranchAndTagNames
+              prompt: How do you name branches and versions?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means your list of bugs to fix and things to build, in a tool such as GitHub Issues, Jira or Linear. It may also be a simple to-do file.
+                Agents will look there to see what is planned and why, and suggest adding new work there.
+                If you skip this, agents may have to guess, and will probably look at the site that hosts the code.
+              env: STORAGE_TYPE_ISSUE_TRACKER
+              example: Jira, in the project ACME, at acme.atlassian.example
+              name: storageTypeIssueTracker
+              prompt: Where do you keep track of work that needs to be done?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Usually this is the comments under the task itself, in a tool such as GitHub Issues or Jira. Answer this if those conversations happen somewhere else.
+                Agents will look there for answers and decisions about a task.
+                Skip this if it happens under the task itself.
+              env: STORAGE_TYPE_ISSUE_COMMENTS
+              example: Under the Jira ticket, or in a Slack thread linked from it
+              name: storageTypeIssueComments
+              prompt: Where do people discuss a task while it is being worked on?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Most tools for tracking work record every edit to a task: who changed it, when, and what it said before. In Jira, for example, this is the "History" tab.
+                Agents will look there when they need to know what a task used to say.
+                Nearly everyone can skip this. Agents will look on the page of the task.
+              env: STORAGE_TYPE_ISSUE_HISTORY
+              example: The History tab of each Jira ticket
+              name: storageTypeIssueHistory
+              prompt: Where can you see how a task changed over time?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Labels are the small tags you add to sort work, such as "bug", "urgent" or "blocked". This also covers fields such as a milestone or a status.
+                Agents will use your labels, and will not make up new ones.
+                If you skip this, agents will look at the labels that are already in use.
+              env: STORAGE_TYPE_TRACKER_LABELS
+              example: One of bug, feature or chore on every ticket, plus urgent when a customer is affected
+              name: storageTypeTrackerLabels
+              prompt: Which labels do you put on tasks and proposed changes?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                An agent forgets everything when a session ends. Many projects have agents keep a file for each piece of work, with what is done, what is left and what is still undecided, so that the next session can pick it up.
+                Agents will read that file when they start, and update it as they work.
+                Skip this if you use the `workflow/task-files` recipe, which already tells agents where the files are.
+              env: STORAGE_TYPE_TASK_FILES
+              example: One Markdown file per branch, in ~/task-files/widget-api
+              name: storageTypeTaskFiles
+              prompt: Where do AI agents keep their notes on work in progress?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means material gathered along the way that is only useful until the work is finished, such as downloaded pages, rough notes and drafts.
+                Agents will keep it there, and out of the project's own files.
+                If you skip this, agents will keep it beside their notes on the work.
+              env: STORAGE_TYPE_TASK_RESEARCH
+              example: A folder named after the branch, beside its task file
+              name: storageTypeTaskResearch
+              prompt: Where should raw research for a piece of work go?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Most AI coding tools save a copy of every session on your computer. Some teams also collect them in a shared place.
+                Agents will look there when you ask "what did we decide last week?" and it isn't written down anywhere else.
+                If you skip this, agents will look where their own tool usually saves sessions.
+              env: STORAGE_TYPE_AGENT_TRANSCRIPTS
+              example: On each person's computer, in ~/.claude/projects
+              name: storageTypeAgentTranscripts
+              prompt: Where are your past conversations with AI agents saved?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means chat tools such as Slack, Teams or Discord, and email. If you use several, say what each one is for.
+                Agents will know where a past conversation might be found, and where a message to the team should go.
+                Skip this if you work alone, or if agents should leave your conversations out of it.
+              env: STORAGE_TYPE_CHAT_EMAIL
+              example: "Slack, mostly in the channel #widget-api, and email for customers"
+              name: storageTypeChatEmail
+              prompt: Where does your team talk day to day?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Meeting tools such as Zoom and Google Meet can save a video of a meeting, and a written copy of what was said.
+                Agents will know where to look for something that was only ever said out loud.
+                Skip this if you don't record meetings.
+              env: STORAGE_TYPE_MEETING_RECORDINGS
+              example: The "Meeting Recordings" folder in our Google Drive
+              name: storageTypeMeetingRecordings
+              prompt: Where do recordings and transcripts of your meetings go?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means the place where meetings, deadlines and release dates are kept.
+                Agents will know where to look when they need a date, and where a new one belongs.
+                Skip this if you don't keep one.
+              env: STORAGE_TYPE_CALENDAR
+              example: The shared "Widget Team" calendar in Google Calendar
+              name: storageTypeCalendar
+              prompt: Which calendar do you use for this project?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means pages that people write outside the code, in a tool such as Confluence, Notion or Obsidian. They are often about things that concern more than one project, such as how to request time off or who looks after what.
+                Agents will look there for company knowledge that isn't in this project's own documentation.
+                Skip this if you don't have one.
+              env: STORAGE_TYPE_WIKI
+              example: Notion, in the "Engineering" space
+              name: storageTypeWiki
+              prompt: Does your team have a wiki or a shared notebook?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means the files that people open and edit together, in a service such as Google Drive, OneDrive or Dropbox.
+                Agents will know where to look when you mention a document or a spreadsheet, and where a new one belongs.
+                Skip this if you don't use one.
+              env: STORAGE_TYPE_DOCUMENT_DRIVE
+              example: Google Drive, in the shared drive "Widget Team"
+              name: storageTypeDocumentDrive
+              prompt: Where do you keep shared documents and spreadsheets?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means long-term storage, such as an Amazon S3 bucket or an old hard drive. It often holds finished contracts, old reports or backups.
+                Agents will suggest moving files there instead of deleting them, and will look there for old material.
+                Skip this if you have no such place.
+              env: STORAGE_TYPE_ARCHIVE
+              example: The Amazon S3 bucket acme-archive, with one folder per year
+              name: storageTypeArchive
+              prompt: Where do you put files that you must keep, but nobody uses any more?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means a tool that stores secrets safely, such as 1Password, Bitwarden or AWS Secrets Manager. Give the name of the tool and of the vault. Never put a password in this answer.
+                Agents will tell you to save new secrets there, and will never write them into a file that others can see.
+                If you skip this, agents will know that secrets need a safe place, but not which one you use.
+              env: STORAGE_TYPE_SECRETS_MANAGER
+              example: 1Password, in the vault "Widget Team"
+              name: storageTypeSecretsManager
+              prompt: Where do you keep passwords and keys?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Most password managers have a notes field beside each secret. Some teams use it to say what the secret is for, who looks after it and when it must be replaced.
+                Agents will look there for those details, and suggest filling them in when a new secret is saved.
+                Skip this if you don't use the notes field.
+              env: STORAGE_TYPE_SECRET_ITEM_NOTES
+              example: What it is for, who looks after it, and the date it runs out
+              name: storageTypeSecretItemNotes
+              prompt: What do you write in the notes of a saved password or key?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                To run a project on your own computer, you often need a private file with keys in it, such as `.env.local`. It must never be shared or uploaded. Give only the name of the file, never what is in it.
+                Agents will know which file a program reads its keys from, and will take care never to upload it.
+                If you skip this, agents will expect a file named `.env.local`.
+              env: STORAGE_TYPE_LOCAL_SECRET_FILES
+              example: .env.local, at the top of the project, filled in from 1Password
+              name: storageTypeLocalSecretFiles
+              prompt: Which files on your computer hold passwords and keys for this project?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                This means personal settings that nobody else on the team gets, such as the port you like to use. They hold no passwords. Many tools use a file with "local" in its name.
+                When you ask for something that only suits you, agents will put it there, and not in a file that the whole team shares.
+                If you skip this, agents will look for files with "local" in their names.
+              env: STORAGE_TYPE_LOCAL_SETTINGS_FILES
+              example: settings.local.json for the AI agent, and .sous/.env.local for Sous
+              name: storageTypeLocalSettingsFiles
+              prompt: Which files hold settings that apply only to your own computer?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Many projects are tested and released by a service such as GitHub Actions or GitLab CI. That service needs its own copy of some keys, usually entered on a settings page. Give only the place, never a key.
+                Agents will know where a key is missing when a build fails, and can tell you exactly where to add it.
+                Skip this if you have no automated builds.
+              env: STORAGE_TYPE_CI_SECRET_VARIABLES
+              example: GitHub Actions secrets, set for the whole acme-example organization
+              name: storageTypeCiSecretVariables
+              prompt: Where are the passwords and keys that your automated builds use?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Documents go out of date. To be certain which servers or services exist, people look at the real thing, such as the AWS website, or the answer to a command.
+                Agents will check there before they tell you what is running.
+                Skip this if nothing is running online.
+              env: STORAGE_TYPE_LIVE_SYSTEM_STATE
+              example: The AWS console for the account acme-prod, and kubectl for the cluster widget-prod
+              name: storageTypeLiveSystemState
+              prompt: How can someone check what is really running right now?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Cloud services such as AWS let you attach small notes to a server or a database, such as "owner: payments team". Many companies use them to see who owns what, and what it costs.
+                Agents will read those tags to find out what something is for, and add your usual ones to anything new.
+                Skip this if you don't use the cloud, or don't use tags.
+              env: STORAGE_TYPE_CLOUD_METADATA
+              example: AWS tags named owner, service and environment on everything
+              name: storageTypeCloudMetadata
+              prompt: Do you put tags on the things you run in the cloud?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some teams keep settings that several services need, such as a service's web address or an account ID, in one central place, so that nobody copies them from project to project. AWS Systems Manager Parameter Store is one example.
+                Agents will look settings up there instead of guessing or copying them.
+                Skip this if you don't have one, or aren't sure.
+              env: STORAGE_TYPE_SHARED_PARAMETERS
+              example: AWS Parameter Store, in the production account, under /acme/shared/
+              name: storageTypeSharedParameters
+              prompt: Where do your services get shared settings that aren't secret?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Programs write down what they do as they run, and those records are called logs. You may read them in a tool such as Datadog or CloudWatch, in the output of a build, or in a file on a server.
+                Agents will look there for clues when you ask them why something failed.
+                If you skip this, agents may ask you where to look.
+              env: STORAGE_TYPE_LOGS
+              example: Datadog for the live service, and the GitHub Actions output for failed builds
+              name: storageTypeLogs
+              prompt: Where do you look when something goes wrong in a running program?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+            - description: |-
+                Some AI coding tools keep notes of their own on your computer, such as "prefers short answers". Nobody else on your team sees them, and they don't follow you to another computer.
+                Agents will know that anything written there stays on this one computer, so they will put what the team needs somewhere else.
+                Nearly everyone can skip this. Agents will know that it is usually a folder in your home folder.
+              env: STORAGE_TYPE_MACHINE_LOCAL_MEMORY
+              example: The memory folder of Claude Code, under ~/.claude/projects
+              name: storageTypeMachineLocalMemory
+              prompt: Where does your AI tool save the things it remembers about you?
+              required: false
+              scope: shared
+              secret: false
+              type: string
+        1.2.0:
+          contents:
+            - hash: sha256-9d779f2ee298623bc9c4f4977476c4e1f76d040033cf51d79ce146d9a8e41778
+              kind: claude-code-agent
+              name: the-librarian.md
+            - hash: sha256-39f1f971e90acc85a612a6ac0f2d873d4dd1aa90aec1abf1a1ee0e348a4bd29e
+              kind: skills
+              name: about-knowledge-storage
+          dependencies:
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - workflow/sub-agent-delegation@^1.2.0
+          hash: sha256-2070756faebe421ecca8660f44fb3a477a4c01768ab3154eef8d94ba13f8c1e9
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-29T18:59:03.087Z
+          subscribes: []
+          tag: workflow/knowledge-storage@1.2.0
           variables:
             - description: |-
                 AI agents choose where to save information from a long list of places, such as a wiki, a calendar or an issue tracker. Most projects don't use all of them.
