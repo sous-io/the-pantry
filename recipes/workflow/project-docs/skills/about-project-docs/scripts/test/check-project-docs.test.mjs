@@ -199,9 +199,9 @@ test("a setup script may run sous build and turn on the hooks, and the check rea
   assert.equal(setup("./setup.sh", { "setup.sh": "#!/bin/sh\n# sous build, core.hooksPath\nnpm install\n" }).length, 2);
   assert.equal(setup("./setup.sh", {}).length, 2);
   assert.equal(setup("make test", { Makefile: "test:\n\tnpm test\n\nsetup:\n\tsous build\n" }).length, 2);
-  // One that builds and leaves the hooks out, and a command after the script.
+  // One that builds and leaves the hooks out. Commands may follow a script, but not a bare "sous build".
   assert.match(setup("./setup.sh", { "setup.sh": "sous build\n" }).join(), /^The repo tracks a \.githooks folder/);
-  assert.match(setup("./setup.sh\n   npm test", chain).join(), /"npm test" comes after it/);
+  assert.deepEqual(setup("./setup.sh\n   npm test", chain), []);
 });
 
 test("the root README.md may label its link to the table of contents only Project Documentation", (t) => {

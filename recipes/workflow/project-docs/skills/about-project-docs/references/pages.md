@@ -17,10 +17,10 @@ template in `templates/`, beside this file.
   `.githooks/` folder that no other tool manages, one more command follows, and is the last:
   `git config core.hooksPath .githooks`. Another tool manages the folder when, for example, a script
   that `npm install` runs already sets `core.hooksPath`.
-- When the repo has a setup script that does these things (for example `./setup.sh`), "Setup" ends with
-  that script instead, and does not repeat what it does. The script runs `sous build`, and sets
-  `core.hooksPath` when the repo needs it; the check reads the script, and the scripts it starts, to see
-  that.
+- When the repo has a setup script that does these things (for example `./setup.sh`), "Setup" runs that
+  script instead, and does not repeat what it does. Steps the script cannot do, such as filling in an env
+  file, MAY follow it. The script runs `sous build`, and sets `core.hooksPath` when the repo needs it; the
+  check reads the script, and the scripts it starts, to see that.
 - Running and testing the project locally belong in development.md.
 
 ## architecture.md
