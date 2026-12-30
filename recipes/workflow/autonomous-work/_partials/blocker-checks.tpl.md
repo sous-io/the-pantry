@@ -32,6 +32,9 @@ says.
    `.claude/settings.json` lists `AskUserQuestion` and `EnterPlanMode` (the
    `workflow/autonomous-work` recipe adds both on `sous build`), and no `permissions.ask` rule
    matches a command the work runs (for example `jq '.permissions' .claude/settings.json`).
+9. **Nothing private goes to a public repository.** For each repository the work will push to, the visibility is
+   known before the first push (for example `gh api repos/<owner>/<repo> --jq .visibility`). When one is public, the
+   plan has a fresh agent check every file, commit and message for private content before the push.
 
 This list grows. When autonomous work hits a blocker that no check here caught, add one check that
 would have caught it: one numbered line, phrased for any project, naming the command that tests it.

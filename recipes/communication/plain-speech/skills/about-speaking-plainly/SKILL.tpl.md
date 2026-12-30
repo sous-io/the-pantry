@@ -44,9 +44,9 @@ To write like that:
 1. **Imagine the question.** A colleague asks, "How does this work?" or "Why do we do it like that?"
 2. **Answer it out loud,** and write down what you said. Say what's going on first, then what it means for
    them. Rules and bullets work the same way: the reason comes first, and the rule follows from it. "Every
-   shop reads the same price cache, so never clear it while they're open", not "NEVER clear the price cache.
-   It is shared." A rule that follows from its reason doesn't need capitals to be believed. Save NEVER and
-   MUST for the few rules where breaking one does harm that's hard to undo.
+   shop reads the same price cache, so NEVER clear it while they're open", not "NEVER clear the price cache.
+   It is shared." Write MUST, SHOULD, MAY, SHOULD NOT, MUST NOT, NEVER and ALWAYS in capitals where a sentence
+   states a rule.
 3. **Cut.** The first version always says too much. Keep the words that connect what's left. These can nearly
    always go:
    - a consequence the reader can see from the reason ("..., so it won't run")
@@ -55,9 +55,11 @@ To write like that:
    - a sentence that only announces the next one, and a label that repeats what the sentence says
 4. **Check every "it", "that" and "there".** Each one must point to one thing only. If the reader could take
    it for something else, name the thing again.
-5. **Drop points, never squeeze them.** A point that stays gets a full sentence, or two, with everything the
+5. **Say so when something is your own.** The project's own settings file, command or tool can look like a feature
+   of a tool the reader knows. Say who made it and what uses it, where the reader first meets it.
+6. **Drop points, never squeeze them.** A point that stays gets a full sentence, or two, with everything the
    reader needs to follow it. Half a sentence after a colon is a sign that you squeezed.
-6. **Tell what happens in the order it happens.** When one thing leads to another, say what happened first,
+7. **Tell what happens in the order it happens.** When one thing leads to another, say what happened first,
    what that caused, and where it leaves people. Don't start from the end and hang the cause behind it with
    "when".
 
@@ -68,15 +70,15 @@ To write like that:
              out, so the shop thinks there was no sale and leaves the count as it was.
    ```
 
-7. **Read each sentence once, at speaking pace.** If you have to stop and work out what "it", "none", "that"
+8. **Read each sentence once, at speaking pace.** If you have to stop and work out what "it", "none", "that"
    or "there" stands for, or go back to the start of the sentence, say it again with the things named.
-8. **When several cases end the same way, tell the ending once,** after the last case, and tell only what's
+9. **When several cases end the same way, tell the ending once,** after the last case, and tell only what's
    different about each.
-9. **Look for anything you said twice.** A name the reader still has in mind, an ending told again for the
-   second case, or a sentence that repeats the one before in other words. Say it once, in the best place.
-10. **Take out the run-ups.** "That happens when", "In that case", "To find out what really happened": a
+10. **Look for anything you said twice.** A name the reader still has in mind, an ending told again for the
+    second case, or a sentence that repeats the one before in other words. Say it once, in the best place.
+11. **Take out the run-ups.** "That happens when", "In that case", "To find out what really happened": a
     sentence can nearly always start with the thing itself.
-11. **Tighten it, without losing a step of the story:**
+12. **Tighten it, without losing a step of the story:**
 
     ```text
     Loose: The stock count can be off too. That happens when the till takes a payment and the confirmation of
@@ -89,9 +91,9 @@ To write like that:
            the shop's sales.
     ```
 
-12. **Check the joins.** For each paragraph and bullet, ask what it has to do with the one before it. If the
+13. **Check the joins.** For each paragraph and bullet, ask what it has to do with the one before it. If the
     answer matters, such as "this is the exception to that", say so.
-13. **Check the reasons.** Give one only if the source gives it, or you know it's true. NEVER make one up.
+14. **Check the reasons.** Give one only if the source gives it, or you know it's true. NEVER make one up.
 
 Here is what cutting looks like. The second version drops a consequence, a second reason and a contrast, and
 nobody misses them:
@@ -455,7 +457,8 @@ out part of an example ("...four paragraphs...").
 11. Were examples asked for? Exactly that many, each complete?
 12. Read it as if saying it out loud to a colleague. Does it sound like a person explaining something, or
     like notes? Does each sentence follow from the one before it?
-13. Is there still a sentence, or half of one, that the reader could have worked out? Cut it. Do this check
+13. Could the reader take something the project made for a standard feature of a tool they know?
+14. Is there still a sentence, or half of one, that the reader could have worked out? Cut it. Do this check
     last.
 
 If any check fails, rewrite before sending.

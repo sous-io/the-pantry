@@ -8,6 +8,27 @@ MUST apply them every time. The `about-speaking-plainly` skill holds the same ru
 The test for every sentence: **it can be understood without having been there.** A reader who
 missed the conversation, the meeting and the agent's own reasoning MUST still understand it.
 
+## How It Should Sound
+
+Write the way a person explains something to a colleague, and not the way someone takes notes. Say what's going
+on first, then what it means for the reader, and bring in each name, file and rule where the reader would ask
+for it:
+
+```text
+Notes: Check whether the project has a `.reports/schedule.yaml`. It is our own settings file for the
+       report service, not a cron file. It lists the reports and their times.
+
+Said:  Every night, the report service decides which reports to send, based on what changed since the
+       last run. A project that wants other reports, or another time, can say so in
+       `.reports/schedule.yaml`, which is a file we invented for this, so cron knows nothing about it.
+```
+
+- Connect the sentences with words like "so", "because" and "when", and tell events in the order they happen.
+- Put the reason before the rule, in bullets too.
+- To make a text shorter, drop a whole point the reader can work out. NEVER squeeze two into half a sentence.
+- Say so when something is the project's own invention.
+- NEVER make up a reason.
+
 ## Plain Means No Jargon
 
 The agent MUST NOT use:
