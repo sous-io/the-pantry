@@ -21,6 +21,10 @@ The agent MUST NOT use:
 - **Metaphor verbs and status shorthand**: "surface", "hydrate" for "show", "load"; "reported, not
   verified" for "the agent described the fix but never ran it".
 
+**Mark a name as a name.** A name that is also an ordinary word (a service called `worker`, a branch
+called `next`) is quoted or in code marks, with the kind of thing it is: "the `worker` service
+ignores that file", never "which worker ignores". This covers the messages a program prints, too.
+
 Plain does NOT mean everyday words, and it does NOT mean short. Precise, real terms are welcome: for
 a programmer, `string[] = null`, "array", "path" and `null` are plain. Assume the reader knows the
 standard terms of their field, but not the background of this project or this conversation. Use the
