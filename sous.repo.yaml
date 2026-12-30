@@ -47,7 +47,7 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-30T02:31:08.433Z
+  generatedAt: 2026-12-30T05:49:06.136Z
   generator: 1.8.0
   namespaces:
     cli:
@@ -692,6 +692,178 @@ published:
                   - on-request
                   - autonomous-modes-only
                   - always
+        1.4.3:
+          contents:
+            - hash: sha256-b55dfc227119beebc555a1186dc7947f7338fc60f5d6873741117217eb79f0cb
+              kind: memories
+              name: agent-conduct
+            - hash: sha256-b2a9859f051022ab14e35161221d7a71f6e684f7cea8bf0a146f3afd3d01ae48
+              kind: memories
+              name: drafting-and-outward-actions
+            - hash: sha256-f52f80e524cc88ba892fb8b6555073763a37061aed6d554e5956a88bb4627568
+              kind: memories
+              name: interaction-style
+            - hash: sha256-d4f99354741a43a6c33290419dc831d55dc3b35469e00fdbc83c9572b8cf3288
+              kind: memories
+              name: outward-actions
+            - hash: sha256-3acbb467f578a0aa92291e62413057ed85b222ed2b526a9f65a642dfb8dc2dbb
+              kind: memories
+              name: quote-sources
+            - hash: sha256-9073fc66296ea81da0fafd0d606685877560907a34ab0af138ac19db185fbb37
+              kind: memories
+              name: respect-the-users-time
+            - hash: sha256-bb1d024ed9a90bf3445973383a517306c7a6b665da1a747ef22f97dbc1014f91
+              kind: memories
+              name: rulings-and-provenance
+            - hash: sha256-e58b3dc12515c035bd01226bf537caef3b6ccaea71347e948b3e5a0c46b4267a
+              kind: skills
+              name: create-reply
+          dependencies:
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+          depends:
+            - communication/plain-speech@^1.0.0
+          hash: sha256-9e1a5c855a645d4a8211027934356a2bb6f8e2bbabfa9d5a0c307e11645f97cc
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T05:49:06.136Z
+          subscribes: []
+          tag: communication/agent-conduct@1.4.3
+          variables:
+            - default: .sous/memories
+              description: Durable rules, preferences and project knowledge belong in a directory that is committed with the project, so they travel to every machine and every colleague instead of living in one machine's private memory store. This setting names that directory, and the conduct rules point agents at it. The default is the directory sous init creates for the fragments a build composes into the agent's instruction file. Any path works, either relative to the project root or absolute.
+              env: MEMORY_ROOT
+              example: .sous/prompts/memories
+              name: memoryRoot
+              prompt: Where are this project's tracked memory fragments kept?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+            - default: on-request
+              description: This setting governs pushing a branch that only the agent's own work uses to a shared remote, such as a feature branch created for the task. With the default, on-request, the agent commits locally and leaves the push for the user to approve, or pushes when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: pushOwnBranches
+              priority: high
+              prompt: When may the agent push a branch that nobody else works on?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs opening a draft pull request or merge request, which marks the change as not ready for review. With the default, on-request, the agent writes the title and description, shows them to the user and opens the draft only after the user approves, or opens it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: openDraftPullRequests
+              priority: high
+              prompt: When may the agent open a draft pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs opening a pull request or merge request that is ready for review, or marking a draft as ready, which usually notifies reviewers. With the default, on-request, the agent writes the title and description, shows them to the user and opens the pull request only after the user approves, or opens it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: openPullRequests
+              priority: high
+              prompt: When may the agent open a pull request that is ready for review?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs merging a pull request or merge request into its target branch. With the default, on-request, the agent never merges without the user's approval for that pull request, or merges when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: mergePullRequests
+              priority: high
+              prompt: When may the agent merge a pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: "This setting governs anything that releases or publishes the project: cutting a release, pushing a release tag, publishing a package or deploying. With the default, on-request, the agent prepares the release and waits for the user's approval, or releases when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says."
+              example: autonomous-modes-only
+              name: releaseOrPublish
+              priority: high
+              prompt: When may the agent release or publish?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs creating an issue, ticket or card in the project's tracker. With the default, on-request, the agent drafts the issue in chat and files it only after the user approves that draft, or files it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: createIssues
+              priority: high
+              prompt: When may the agent create an issue?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs posting or editing a comment on an issue, a ticket, a pull request or a code review. With the default, on-request, the agent drafts the comment in chat and posts it only after the user approves that draft, or posts it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: commentOnIssuesAndPullRequests
+              priority: high
+              prompt: When may the agent comment on an issue or pull request?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
+            - default: on-request
+              description: This setting governs sending a chat message or an email, or posting in a chat channel, to anyone. With the default, on-request, the agent drafts the message in chat and sends it only after the user approves that draft, or sends it when the user asks for it in the moment. With autonomous-modes-only, the agent also does it on its own, but only while the user is away and has started autonomous work with /afk or /brb. With always, the agent does it on its own whenever the work calls for it. Anything the user approves up front, in /plan-auto or in the quick check that /afk and /brb run before the user leaves, is allowed whatever this setting says.
+              example: autonomous-modes-only
+              name: sendMessages
+              priority: high
+              prompt: When may the agent send a chat or email message?
+              required: true
+              scope: shared
+              secret: false
+              type: enum
+              validate:
+                enum:
+                  - on-request
+                  - autonomous-modes-only
+                  - always
     communication/control-flow:
       description: "Generic interaction skills for steering a session: approve a plan and proceed, ask for an opinion without acting, repeat the last instruction, hand any work to background agents while the conversation carries on, run a research task across background sub-agents, and walk through what needs the user's input one item at a time."
       path: recipes/communication/control-flow
@@ -792,6 +964,53 @@ published:
           releasedAt: 2026-12-06T04:39:59.501Z
           subscribes: []
           tag: communication/control-flow@1.4.0
+          variables: []
+        1.4.1:
+          contents:
+            - hash: sha256-4bbf30a1089c40af031f7cfdea384fe84389ada3ee3d40b8b065dd9812452dd0
+              kind: skills
+              name: approve
+            - hash: sha256-2894beb6974d035e26ae72b153ca2ab78967705880b81305e7e2444f2c91d9dc
+              kind: skills
+              name: delegate
+            - hash: sha256-c948f3dd3ee3e2fecba2cf1eadb4ac6fb883fd41293290758877fde217c13233
+              kind: skills
+              name: opine
+            - hash: sha256-1c0e3d94c63b7ffa1e279b81c7864bcfecba4a35eb6ea4efe1c4959cd1ae359d
+              kind: skills
+              name: repeat
+            - hash: sha256-7c8922d8ee73301c685e61370804780a17c422cfcb728a1314b88b71348ce9d2
+              kind: skills
+              name: research
+            - hash: sha256-53013e21edc974ee81da9afefbc06ffeddc3e4bdf2bfc1f352190097ee6caae8
+              kind: skills
+              name: walk
+            - hash: sha256-3528278fcd15c6b4301910cf7ad00472db0451d4ab21adfe06fbc7173a5c93e0
+              kind: skills
+              name: walk-deeper
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - workflow/sub-agent-delegation@^1.2.0
+            - communication/plain-speech@^1.0.0
+            - communication/agent-conduct@^1.0.0
+          hash: sha256-3994bf765f51b26ea67b79da6ca4a0a07ecd4705831d2dac41e570fb5ce7c3dc
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T05:49:06.136Z
+          subscribes: []
+          tag: communication/control-flow@1.4.1
           variables: []
     communication/plain-speech:
       description: "Speaking plainly: the rules for writing a reader who was not there can understand, as a memory, a topic skill and a short partial other commands include, plus the commands /q (answer a question plainly) and /speak-plainly and /wtf (say the last message again, plainly)."
@@ -4715,6 +4934,54 @@ published:
               scope: shared
               secret: false
               type: string
+    workflow/project-docs:
+      description: "One layout for every project's docs: which pages a project has, what each one holds and how they link, with a template for every page, a script that checks a repo against the layout, and the /audit-project-docs command, which reviews a project's docs and fixes what the user approves."
+      path: recipes/workflow/project-docs
+      versions:
+        1.0.0:
+          contents:
+            - hash: sha256-15d002d32d448a425ef93bcf2bc7576fc6f07f39569ae788bd13cdc304d5421b
+              kind: skills
+              name: about-project-docs
+            - hash: sha256-11d9a6f9c1ba69458e0df29a8b2c561264ee04f55d42d9607c5a05c8228e04d5
+              kind: skills
+              name: audit-project-docs
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - communication/agent-conduct@^1.0.0
+            - communication/plain-speech@^1.0.0
+            - workflow/sub-agent-delegation@^1.2.0
+          hash: sha256-face4e628fb93cd2a4df970ec4e3c446ee7fb6ff32adfa39c74c2750d6d4857a
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T05:49:06.136Z
+          subscribes: []
+          tag: workflow/project-docs@1.0.0
+          variables:
+            - default: docs/markdown
+              description: "Every docs page except the README.md at the root of the repo lives in this folder, and its README.md is the table of contents. The default, docs/markdown, leaves room in the docs folder for other types of docs, such as generated API docs. Any folder inside the repo works, relative to the root of the repo. The docsDir setting of the workflow/sources-of-truth recipe is separate: it names the folder that holds all of the project's living docs, of every type."
+              env: PROJECT_DOCS_DIR
+              example: docs/pages
+              name: projectDocsDir
+              prompt: Which folder holds this project's markdown docs pages?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
     workflow/sources-of-truth:
       description: Which artifact answers which question (docs for now, decision records for decisions, the tracker for process), how authority passes between them, and fixing a stale doc line on sight; plus the /decide command, which records a ruling the user has made in every issue, doc, agent instruction and decision record it affects, once the user approves the list of exact changes.
       path: recipes/workflow/sources-of-truth
