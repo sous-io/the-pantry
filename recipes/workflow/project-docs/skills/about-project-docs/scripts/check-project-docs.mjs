@@ -408,7 +408,8 @@ export function checkProjectDocs(rootFolder, { docs = "docs/markdown", ignore = 
     const rest = commands.filter((c) => c !== HOOKS_COMMAND);
     if (!commands.some(builds)) {
       error("installation", file, setup.line, '"Setup" has no "sous build" command in a code block, and no script of the repo that runs it.');
-    } else if (!rest.length || !builds(rest.at(-1))) {
+    } else if (!builds(rest.at(-1)) && !commands.some((c) => does.get(c) !== c && builds(c))) {
+      // Steps may follow a setup script, because it needs a fresh clone and nothing else.
       error("installation", file, setup.line, `"Setup" must end with "sous build", or with the script that runs it, and "${rest.at(-1)}" comes after it.`);
     } else if (commands.includes(HOOKS_COMMAND) && commands.at(-1) !== HOOKS_COMMAND) {
       error("installation", file, setup.line, `"${HOOKS_COMMAND}" must be the last command of "Setup".`);
