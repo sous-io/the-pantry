@@ -182,6 +182,34 @@ test("a tracked .githooks folder needs the hooks command, unless another tool ma
   assert.deepEqual(check(t, { ...hook, ...managed }, git).short, []);
 });
 
+test("a setup script may run sous build and turn on the hooks, and the check reads it", (t) => {
+  const setup = (command, files) => {
+    const page = good()["docs/markdown/installation.md"].replace("npm install\n   sous build", command);
+    return check(t, { ".githooks/pre-commit": "#!/bin/sh\n", "docs/markdown/installation.md": page, ...files }, { git: true }).findings.map((f) => f.message);
+  };
+  const works = 'run(["sous", "build"]);\nrun(["git", "config", "core.hooksPath", ".githooks"]);\n';
+  // Through a file, and a file that one starts.
+  const chain = { "setup.sh": '#!/bin/sh\nexec node setup.mjs "$@"\n', "setup.mjs": 'import "./scripts/clone.mjs";\n', "scripts/clone.mjs": works };
+  assert.deepEqual(setup("./setup.sh", chain), []);
+  assert.deepEqual(setup("node setup.mjs", chain), []);
+  // Through a package.json script and a make target.
+  assert.deepEqual(setup("npm run setup", { "package.json": '{"scripts":{"setup":"node tools/up.mjs"}}', "tools/up.mjs": works }), []);
+  assert.deepEqual(setup("make setup", { Makefile: "test:\n\tnpm test\n\nsetup: deps\n\tsous build\n\tgit config core.hooksPath .githooks\n" }), []);
+  // A script that does neither, says so only in a comment, or does not exist.
+  assert.equal(setup("./setup.sh", { "setup.sh": "#!/bin/sh\n# sous build, core.hooksPath\nnpm install\n" }).length, 2);
+  assert.equal(setup("./setup.sh", {}).length, 2);
+  assert.equal(setup("make test", { Makefile: "test:\n\tnpm test\n\nsetup:\n\tsous build\n" }).length, 2);
+  // One that builds and leaves the hooks out, and a command after the script.
+  assert.match(setup("./setup.sh", { "setup.sh": "sous build\n" }).join(), /^The repo tracks a \.githooks folder/);
+  assert.match(setup("./setup.sh\n   npm test", chain).join(), /"npm test" comes after it/);
+});
+
+test("the root README.md may label its link to the table of contents only Project Documentation", (t) => {
+  const readme = good()["README.md"].replace("Project Documentation (docs/markdown/README.md)", "Project Documentation");
+  assert.deepEqual(check(t, { "README.md": readme }).short, []);
+  assert.deepEqual(check(t, add("usage.md", "\nSee [Project Documentation](README.md).\n")).short, ["link-text docs/markdown/usage.md:7"]);
+});
+
 test("a part of a template that was never filled in is reported", (t) => {
   assert.deepEqual(check(t, add("usage.md", "\n<<What the reader\nshould see.>>\n")).short, ["unfilled-template docs/markdown/usage.md:7"]);
 });

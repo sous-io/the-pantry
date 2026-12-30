@@ -23,6 +23,9 @@ Table of contents: [README.md](README.md)
    <<command>>
    ```
 
+<<When the repo has a setup script that installs, runs `sous build` and turns on the git hooks, give its
+command as step 2 and delete step 3.>>
+
 3. Build the agent instructions, and turn on the repo's git hooks <<delete the second command, and these
    words, when the repo tracks no `.githooks/` folder or another tool manages it>>:
 

@@ -14,7 +14,7 @@ formatVersion: 1
 
 namespace: workflow
 name: project-docs
-version: 1.0.0
+version: 1.1.0
 
 description: >-
   One layout for every project's docs: which pages a project has, what each one

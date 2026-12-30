@@ -31,7 +31,8 @@ It holds these, in this order, and nothing else that a docs page already says:
    people who call its API, then people who change its code). A Quickstart MAY link to a docs page it
    needs.
 3. A very short note that the project uses Sous, with a link.
-4. ONE link to the table of contents, labelled "Project Documentation". Outside the Quickstart, the
+4. ONE link to the table of contents, labelled "Project Documentation". The label MAY be the link's
+   whole text: this is the one link whose text need not show the file it goes to. Outside the Quickstart, the
    root README.md MUST NOT link to any other docs page.
 
 ## The Pages
@@ -68,7 +69,8 @@ what each page holds and what it leaves to another page.
   a table of contents, a folder's own `README.md` included.
 - `installation.md` and `development.md` link to each other. So do `usage.md` and `api.md`.
 - The text of a link to a file shows the file's path or name, because links can break when docs are
-  copied somewhere else, and the text then still says where to look.
+  copied somewhere else, and the text then still says where to look. The one exception is the
+  "Project Documentation" link in the root README.md.
 - A link to a file in the same repo is relative. A link to anything outside the repo is an external
   link, and goes in `external-resources.md`; a page that needs one links there.
 
