@@ -182,6 +182,50 @@ const hooksHaveManager = (root) => HOOK_MANAGER_FILES.some((name) => {
   return existsSync(file) && /core\.hooksPath|\.githooks/.test(readFileSync(file, "utf8"));
 });
 
+// What a command of "Setup" does, read from the repo itself: the command, then the script it starts (a file, a
+// package.json script or a make target) and every script that one names, comments left out.
+function readCommand(root, command) {
+  const seen = new Set();
+  const parts = [];
+  const read = (name) => {
+    const file = path.join(root, name);
+    return existsSync(file) && statSync(file).isFile() ? readFileSync(file, "utf8") : "";
+  };
+  let scripts = {};
+  try {
+    scripts = JSON.parse(read("package.json") || "{}").scripts ?? {};
+  } catch {
+    // A package.json that cannot be read has no scripts to follow.
+  }
+  const follow = (text, folder) => {
+    const code = text.split("\n").filter((line) => !/^\s*(?:#|\/\/|\/?\*)/.test(line)).join("\n");
+    parts.push(code);
+    for (const [, name] of code.matchAll(/\b(?:npm|pnpm|yarn|bun)\s+(?:run\s+)?([\w:.-]+)/g)) {
+      if (typeof scripts[name] === "string" && !seen.has(`script ${name}`)) {
+        seen.add(`script ${name}`);
+        follow(scripts[name], ".");
+      }
+    }
+    for (const [, name] of code.matchAll(/\bmake\s+([\w.-]+)/g)) {
+      const target = read("Makefile").split(/^(?=[^\s#][^\n=]*:)/m).find((rule) => rule.startsWith(`${name}:`));
+      if (target && !seen.has(`make ${name}`)) {
+        seen.add(`make ${name}`);
+        follow(target, ".");
+      }
+    }
+    for (const [name] of code.matchAll(/[\w.@/-]+\.(?:sh|bash|[cm]?[jt]s|py|rb|ps1)\b/g)) {
+      for (const rel of [path.posix.normalize(name), path.posix.join(folder, name)]) {
+        if (!isInside(rel) || seen.has(rel)) continue;
+        seen.add(rel);
+        const content = read(rel);
+        if (content) follow(content, path.posix.dirname(rel));
+      }
+    }
+  };
+  follow(command, ".");
+  return parts.join("\n");
+}
+
 export function checkProjectDocs(rootFolder, { docs = "docs/markdown", ignore = [] } = {}) {
   const root = path.resolve(rootFolder);
   const relative = (value) => {
@@ -276,6 +320,8 @@ export function checkProjectDocs(rootFolder, { docs = "docs/markdown", ignore = 
         }
       }
       if (link.image || link.samePage) continue;
+      // The root README.md labels its one link to the table of contents "Project Documentation".
+      if (file === "README.md" && link.rel === tocPath && /^project documentation$/i.test(link.text)) continue;
       const name = path.posix.basename(link.rel === "." ? root : link.rel);
       if (!link.text.toLowerCase().includes(name.toLowerCase())) {
         error("link-text", file, link.line, `The text of the link "${link.text}" does not show the file it goes to, "${name}".`);
@@ -352,15 +398,18 @@ export function checkProjectDocs(rootFolder, { docs = "docs/markdown", ignore = 
       return;
     }
     const commands = page.codeLines.filter((l) => setup.holds(l.line)).map((l) => l.text.replace(/^\$\s+/, "").replace(/\s+#.*$/, "")).filter((l) => l && !l.startsWith("#"));
+    // A setup script of the repo may build the agent instructions and turn on the hooks.
+    const does = new Map(commands.map((c) => [c, readCommand(root, c)]));
+    const builds = (c) => /^sous build\b/.test(c) || (does.get(c) !== c && /\bsous\b["',\s[]+build\b/.test(does.get(c)));
     const needsHooks = hasTrackedHooks(root) && !hooksHaveManager(root);
-    if (needsHooks && !commands.includes(HOOKS_COMMAND)) {
-      error("installation", file, setup.line, `The repo tracks a .githooks folder, so "Setup" must end with "${HOOKS_COMMAND}".`);
+    if (needsHooks && !commands.some((c) => c === HOOKS_COMMAND || (does.get(c) !== c && does.get(c).includes("core.hooksPath")))) {
+      error("installation", file, setup.line, `The repo tracks a .githooks folder, so "Setup" must end with "${HOOKS_COMMAND}", or run a script of the repo that sets core.hooksPath.`);
     }
     const rest = commands.filter((c) => c !== HOOKS_COMMAND);
-    if (!commands.some((c) => /^sous build\b/.test(c))) {
-      error("installation", file, setup.line, '"Setup" has no "sous build" command in a code block.');
-    } else if (!/^sous build\b/.test(rest.at(-1))) {
-      error("installation", file, setup.line, `"Setup" must end with "sous build", and "${rest.at(-1)}" comes after it.`);
+    if (!commands.some(builds)) {
+      error("installation", file, setup.line, '"Setup" has no "sous build" command in a code block, and no script of the repo that runs it.');
+    } else if (!rest.length || !builds(rest.at(-1))) {
+      error("installation", file, setup.line, `"Setup" must end with "sous build", or with the script that runs it, and "${rest.at(-1)}" comes after it.`);
     } else if (commands.includes(HOOKS_COMMAND) && commands.at(-1) !== HOOKS_COMMAND) {
       error("installation", file, setup.line, `"${HOOKS_COMMAND}" must be the last command of "Setup".`);
     }
