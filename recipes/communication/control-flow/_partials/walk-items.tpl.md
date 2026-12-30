@@ -40,7 +40,8 @@ Every question costs the user attention. Before an item is shown, sort it:
 
 Tags (`[I-3]`, `[O-2]`) are for the user, to save typing; they are not a tool for the agent.
 
-- Any list the user may answer point by point is lettered a, b, c, with sublists i, ii, iii.
+- Any list the user may answer point by point is numbered, never bulleted. Inside an item, where the
+  numbers belong to the options, it is lettered a, b, c instead, with sublists i, ii, iii.
 - A tag that refers back to one already shown is written in backticks: `[O-2]`.
 - Rely on a tag only within its own message and the next one. After that, assume the user has
   forgotten it (or never read it) and restate the thing in words.
@@ -146,7 +147,8 @@ answer in one line above the next item's divider.
 
 ### When the List Changes
 
-- A new item comes up: say so, add it, and give the new total.
+- A new item comes up: say so, add it at the end of the list, and give the new total. NEVER mix it into
+  the question that is open. (Sub-items split from an item are not new; they follow that item.)
 - An answer changes a later item: say so, and keep going.
 - An item is no longer needed: say so once, skip it, and never mention it again.
 

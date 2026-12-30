@@ -19,7 +19,9 @@ but complete: done work briefly, remaining work in detail.
   line of a long message).
 - Report what things say, not where they are; the location follows, as a link.
 - Files say "the user" and "the agent"; chat talks to the user directly.
-- Number the points, and name every ticket by its title.
+- Number the points, and name every ticket by its title. A list the user may answer is never bulleted.
+- In a recap, list the agent's own proposals apart from what the user decided.
+- A new topic that comes up while a question is open waits until the end of the list.
 - Put every file, directory and website on its own line as a link, with a short snippet under a
   file link when the point rests on what that spot says.
 - Never make the user scroll: restate or quote anything from earlier in the conversation instead of

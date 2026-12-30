@@ -1,0 +1,58 @@
+# workflow/project-docs
+#
+# One layout for every project's docs: which pages a project has, what each one
+# holds, and how they link. A quiet topic skill holds the layout, with what each
+# page holds and a template per page as reference files, and the check script,
+# which reads a repo and reports every rule a program can check. The
+# /audit-project-docs command runs the script, reviews what the script cannot
+# judge, and fixes what the user approves. It ships no memory: the topic skill
+# loads when docs are written or moved. The script's tests are not published;
+# run them with: node --test check-project-docs.test.mjs (in scripts/test/).
+# The recipes under 'depends' supply the partials and the model names the
+# command uses; they are build dependencies only.
+formatVersion: 1
+
+namespace: workflow
+name: project-docs
+version: 1.0.0
+
+description: >-
+  One layout for every project's docs: which pages a project has, what each one
+  holds and how they link, with a template for every page, a script that checks
+  a repo against the layout, and the /audit-project-docs command, which reviews
+  a project's docs and fixes what the user approves.
+
+# The check script's runtime.
+x-requires-node: ">=18"
+
+depends:
+  - communication/agent-conduct@^1.0.0
+  - communication/plain-speech@^1.0.0
+  - workflow/sub-agent-delegation@^1.2.0
+
+contents:
+  - kind: skills
+    include:
+      - skills/**/*
+    exclude:
+      - skills/about-project-docs/scripts/test/**
+
+variables:
+  - name: projectDocsDir
+    env: PROJECT_DOCS_DIR
+    type: path
+    prompt: Which folder holds this project's markdown docs pages?
+    description: >-
+      Every docs page except the README.md at the root of the repo lives in this
+      folder, and its README.md is the table of contents. The default,
+      docs/markdown, leaves room in the docs folder for other types of docs,
+      such as generated API docs. Any folder inside the repo works, relative to
+      the root of the repo. The docsDir setting of the workflow/sources-of-truth
+      recipe is separate: it names the folder that holds all of the project's
+      living docs, of every type.
+    example: docs/pages
+    default: docs/markdown
+    required: true
+    scope: shared
+    validate:
+      minLength: 1

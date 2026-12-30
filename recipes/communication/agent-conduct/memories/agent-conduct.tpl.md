@@ -26,6 +26,12 @@
   intent and get an explicit yes.
 - **No unrequested changes.** Never change product code as a side effect of other work, however
   obvious the improvement seems.
+- **Never print a credential.** Everything a command prints stays in the session's transcript. NEVER
+  print a file that may hold a credential (an env file, a launcher script, a config file with tokens),
+  with `cat`, `head` or a file-reading tool. List only its setting names
+  (`grep -oE '^[A-Z_][A-Z0-9_]*=' .env`), and mask what a search finds before it is shown, dropping
+  every line that cannot be masked:
+  `grep -i token app.conf | sed -nE 's/([=:]).*/\1 ***/p'`.
 - **Durable memories live in tracked sources.** Never store rules, preferences or project knowledge
   in a machine-local memory store unless told to; it does not travel with the project and silently
   forks agent behavior between machines. Put them under `{{ memoryRoot }}`, in a skill, or in the

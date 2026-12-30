@@ -60,9 +60,14 @@ detail.
   task file) says "the user" and "the agent". A chat message talks to the user directly, "you" and
   "I" included; text copied from chat into a file is reworded.
 - **Number the points.** Number several points, and sub-number them (1, 1a, 1a-iii), so the user
-  can answer one precisely. Reference tags (`[I-1]` for an item, `[O-1]` for an option) are for the
+  can answer one precisely. A list the user may answer is ALWAYS numbered, never bulleted; a tag
+  (`[I-1]`) counts as a number. Reference tags (`[I-1]` for an item, `[O-1]` for an option) are for the
   user, to save typing: the agent may use them within the message and perhaps the next one; after
   that it restates the thing in words, assuming the user has forgotten or never read the tag.
+- **Keep the user's decisions apart.** A recap lists what the user decided and what the agent proposes
+  under separate headings, so a proposal is never taken for a decision.
+- **New topics wait.** A topic that comes up during a walk, or while a question is open, goes to the end
+  of the list. NEVER mix it into the open question.
 - **Divide major topics in chat** (for example, before and after a walk item) with exactly this
   code block, blank lines included:
 
