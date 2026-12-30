@@ -6,18 +6,24 @@
 # commands apply the rules on demand: /q answers a question plainly, and
 # /speak-plainly and /wtf say the agent's last message again, plainly. The two
 # share one body (_partials/say-it-plainly.tpl.md) and differ only in their
-# description. No variables.
+# description. The-editor is a Claude Code agent that reviews the writing of one
+# file without knowing the project. It loads two skills of other recipes
+# (about-agent-skills, about-agent-memory) when the project has them; this recipe
+# does not depend on theirs, because workflow/agent-memory depends on this one.
+# No variables.
 formatVersion: 1
 
 namespace: communication
 name: plain-speech
-version: 1.1.0
+version: 1.2.0
 
 description: >-
   Speaking plainly: the rules for writing a reader who was not there can
   understand, as a memory, a topic skill and a short partial other commands
   include, plus the commands /q (answer a question plainly) and
-  /speak-plainly and /wtf (say the last message again, plainly).
+  /speak-plainly and /wtf (say the last message again, plainly), and
+  the-editor, a Claude Code agent that reviews and redrafts one file as a reader
+  who knows nothing about the project.
 
 contents:
   - kind: skills
@@ -26,3 +32,6 @@ contents:
   - kind: memories
     include:
       - memories/*.md
+  - kind: claude-code-agent
+    include:
+      - agents/*.md
