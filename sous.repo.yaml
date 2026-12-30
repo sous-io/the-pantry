@@ -47,7 +47,7 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-30T06:21:07.730Z
+  generatedAt: 2026-12-30T13:01:05.965Z
   generator: 1.8.0
   namespaces:
     cli:
@@ -1051,6 +1051,32 @@ published:
           releasedAt: 2026-12-30T02:31:08.433Z
           subscribes: []
           tag: communication/plain-speech@1.0.5
+          variables: []
+        1.1.0:
+          contents:
+            - hash: sha256-820c159a47629078253c0ee9a6fe7c35908570f633813a6ed3e5f9dbfee454e8
+              kind: memories
+              name: speak-plainly
+            - hash: sha256-56c2d24a17881004740230e79fe6effa6c592746dd7a3b1698e010cdad9f36d7
+              kind: skills
+              name: about-speaking-plainly
+            - hash: sha256-ecd1cc094d9d36ea094b6fe6f474c903c08fc30a80a1241ff38261c81487e814
+              kind: skills
+              name: q
+            - hash: sha256-b6064b85a0e6e364d5c183df65a79b0ed1ec5da6c0b7db67a449dcb7b7dc90bd
+              kind: skills
+              name: speak-plainly
+            - hash: sha256-589e57397ed35420f016c0a4fbe2603dd9c42a43b8721f192547dcd2c33b3151
+              kind: skills
+              name: wtf
+          dependencies: {}
+          depends: []
+          hash: sha256-68a884bb1684b837d9238ded73a48a9c7feaedd6d71208c8aa24d5f17e194e13
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T13:01:05.965Z
+          subscribes: []
+          tag: communication/plain-speech@1.1.0
           variables: []
     engineering/design-tenets:
       description: "Design tenets for software people enjoy using: start from the ideal experience and compromise only at named walls, keep one implementation per concern, make the same input mean the same thing everywhere, and accept every reasonable form of an intent while storing only the canonical one."
