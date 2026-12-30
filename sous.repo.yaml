@@ -47,7 +47,7 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-30T13:33:56.113Z
+  generatedAt: 2026-12-30T14:13:42.759Z
   generator: 1.8.0
   namespaces:
     cli:
@@ -5103,6 +5103,50 @@ published:
           releasedAt: 2026-12-30T06:21:07.730Z
           subscribes: []
           tag: workflow/project-docs@1.1.0
+          variables:
+            - default: docs/markdown
+              description: "Every docs page except the README.md at the root of the repo lives in this folder, and its README.md is the table of contents. The default, docs/markdown, leaves room in the docs folder for other types of docs, such as generated API docs. Any folder inside the repo works, relative to the root of the repo. The docsDir setting of the workflow/sources-of-truth recipe is separate: it names the folder that holds all of the project's living docs, of every type."
+              env: PROJECT_DOCS_DIR
+              example: docs/pages
+              name: projectDocsDir
+              prompt: Which folder holds this project's markdown docs pages?
+              required: true
+              scope: shared
+              secret: false
+              type: path
+              validate:
+                minLength: 1
+        1.1.1:
+          contents:
+            - hash: sha256-339bcf0204da2db42449a06c049bcf200e87ee7bcc70fbb596a4f862b79e16f8
+              kind: skills
+              name: about-project-docs
+            - hash: sha256-11d9a6f9c1ba69458e0df29a8b2c561264ee04f55d42d9607c5a05c8228e04d5
+              kind: skills
+              name: audit-project-docs
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            communication/plain-speech:
+              declared: communication/plain-speech@^1.0.0
+              kind: depends
+              range: ^1.0.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - communication/agent-conduct@^1.0.0
+            - communication/plain-speech@^1.0.0
+            - workflow/sub-agent-delegation@^1.2.0
+          hash: sha256-f76092afb5e28cb97624ee904e2cdf22e8f27e7fd8e30df7b1d9c26bf93ebcc8
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T14:13:42.759Z
+          subscribes: []
+          tag: workflow/project-docs@1.1.1
           variables:
             - default: docs/markdown
               description: "Every docs page except the README.md at the root of the repo lives in this folder, and its README.md is the table of contents. The default, docs/markdown, leaves room in the docs folder for other types of docs, such as generated API docs. Any folder inside the repo works, relative to the root of the repo. The docsDir setting of the workflow/sources-of-truth recipe is separate: it names the folder that holds all of the project's living docs, of every type."
