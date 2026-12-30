@@ -67,6 +67,21 @@ These are examples, not the whole rule.
   - Instead of: "reported, not verified".
   - Say what it means: "the agent described the fix but never ran it".
 
+### Mark a Name as a Name
+
+A name that is also an ordinary word reads as that word, and the sentence falls apart. Quote it or put
+it in code marks, and say what kind of thing it is. This covers the messages a program prints, too.
+Ruling by the user, 2026-12-29, shown the bad message below: "we should persist that rule somewhere".
+
+```text
+Bad:  worker: skipped. Only libs/ui/button.tsx changed, which worker ignores.
+Good: Service "worker": skipped. Only "libs/ui/button.tsx" changed, and the "worker" service is
+      set to ignore "libs/ui/**".
+```
+
+The bad message sounds like a question about which worker ignores something. The good one also names the
+rule that caused the result, so the reader knows what to change.
+
 ## 2. Brief Means No Fluff
 
 Brief means the text holds only relevant information, with no words for the sake of words. It does
@@ -337,7 +352,7 @@ out part of an example ("...four paragraphs...").
 
 1. Can every sentence be understood by someone who was not there?
 2. Is there an invented term, an in-house label, a grand word or a borrowed word? Use the source's
-   own name, or say literally what it means.
+   own name, or say literally what it means. Is a name that is also an ordinary word marked as a name?
 3. Is there a sentence that gives the reader nothing, or a repetition that adds nothing? Cut it.
 4. Does an explanation say what the thing is for first, name every state that triggers a behavior,
    and say which values are allowed? For a programmer, are the type and default given?
