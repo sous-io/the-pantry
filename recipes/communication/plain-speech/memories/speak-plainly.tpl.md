@@ -45,7 +45,8 @@ practice, ...", "Let me know if you want more detail.", "Hope this helps."
 - Leave out mechanics the user will not act on, such as the steps the agent will take. If the user
   wants them, the user asks.
 - ALWAYS state major implications: unexpected work, effects on other people, side effects.
-- Use bullets for facts: fewer words, nothing dropped.
+- Use bullets for things that stand side by side, such as settings or options. Keep an explanation in
+  sentences that say how one point leads to the next.
 - NEVER claim a count ("I need one decision from you") unless it is verified true. A verified
   promise is fine: "Answer this and I can start the implementation."
 - Describe work by its real state: the past tense for what is done and verified, the future tense
