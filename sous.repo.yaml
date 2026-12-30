@@ -47,7 +47,7 @@ recipes:
   - recipes/experimental/batch-inference
 # Everything below is written by Sous when it publishes recipes. Do not edit it by hand.
 published:
-  generatedAt: 2026-12-30T13:01:05.965Z
+  generatedAt: 2026-12-30T13:33:56.113Z
   generator: 1.8.0
   namespaces:
     cli:
@@ -1013,7 +1013,7 @@ published:
           tag: communication/control-flow@1.4.1
           variables: []
     communication/plain-speech:
-      description: "Speaking plainly: the rules for writing a reader who was not there can understand, as a memory, a topic skill and a short partial other commands include, plus the commands /q (answer a question plainly) and /speak-plainly and /wtf (say the last message again, plainly)."
+      description: "Speaking plainly: the rules for writing a reader who was not there can understand, as a memory, a topic skill and a short partial other commands include, plus the commands /q (answer a question plainly) and /speak-plainly and /wtf (say the last message again, plainly), and the-editor, a Claude Code agent that reviews and redrafts one file as a reader who knows nothing about the project."
       path: recipes/communication/plain-speech
       versions:
         1.0.4:
@@ -1077,6 +1077,35 @@ published:
           releasedAt: 2026-12-30T13:01:05.965Z
           subscribes: []
           tag: communication/plain-speech@1.1.0
+          variables: []
+        1.2.0:
+          contents:
+            - hash: sha256-99457af580cd93be99980b1d711630786764a9174034b97c31d662e934253054
+              kind: claude-code-agent
+              name: the-editor.md
+            - hash: sha256-3574f8a4466d9d797fa4120f90327fb57aa16b8725f2a2abbf56f3c2cf62f563
+              kind: memories
+              name: speak-plainly
+            - hash: sha256-41b0729a8eaeaa1b64253fe392d82704a58461df3ee013649029587829ac3ebd
+              kind: skills
+              name: about-speaking-plainly
+            - hash: sha256-ecd1cc094d9d36ea094b6fe6f474c903c08fc30a80a1241ff38261c81487e814
+              kind: skills
+              name: q
+            - hash: sha256-b6064b85a0e6e364d5c183df65a79b0ed1ec5da6c0b7db67a449dcb7b7dc90bd
+              kind: skills
+              name: speak-plainly
+            - hash: sha256-589e57397ed35420f016c0a4fbe2603dd9c42a43b8721f192547dcd2c33b3151
+              kind: skills
+              name: wtf
+          dependencies: {}
+          depends: []
+          hash: sha256-c988177a8ec58fb9545ff0324639efc2e8245a4c3cd061d573ebe5f365efb15a
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T13:33:56.113Z
+          subscribes: []
+          tag: communication/plain-speech@1.2.0
           variables: []
     engineering/design-tenets:
       description: "Design tenets for software people enjoy using: start from the ideal experience and compromise only at named walls, keep one implementation per concern, make the same input mean the same thing everywhere, and accept every reasonable form of an intent while storing only the canonical one."
@@ -1831,6 +1860,41 @@ published:
           releasedAt: 2026-12-08T03:07:01.423Z
           subscribes: []
           tag: workflow/autonomous-work@1.5.1
+          variables: []
+        1.5.2:
+          contents:
+            - hash: sha256-6535e8c14baa1aef818982ed158725845fab82c080201aa011d8f0879aa33eeb
+              kind: skills
+              name: afk
+            - hash: sha256-8c4ebc1676302e7530f45eb8a57c480aee695d7893ea5a54e42cb834716c5fab
+              kind: skills
+              name: brb
+            - hash: sha256-1f2050f6a34267b75795ec3ad8643444a290d65f9474de7455eaf48ddc00b727
+              kind: skills
+              name: plan-auto
+          dependencies:
+            communication/agent-conduct:
+              declared: communication/agent-conduct@^1.1.0
+              kind: depends
+              range: ^1.1.0
+            communication/control-flow:
+              declared: communication/control-flow@^1.3.0
+              kind: depends
+              range: ^1.3.0
+            workflow/sub-agent-delegation:
+              declared: workflow/sub-agent-delegation@^1.2.0
+              kind: depends
+              range: ^1.2.0
+          depends:
+            - communication/control-flow@^1.3.0
+            - communication/agent-conduct@^1.1.0
+            - workflow/sub-agent-delegation@^1.2.0
+          hash: sha256-0303acf20091fa7f0de36011af8465f47a2cd61156ff0fe79b5ef8f3349da213
+          prerelease: false
+          recommends: []
+          releasedAt: 2026-12-30T13:33:56.113Z
+          subscribes: []
+          tag: workflow/autonomous-work@1.5.2
           variables: []
     workflow/github-projects:
       description: "The GitHub Issues and Projects v2 workflow: how issues are written, picked up, moved across a board's Status column, and closed, with action skills for creating an issue, picking one to work on, and filing tech debt, and for creating, amending and reviewing goals that several issues work toward."
