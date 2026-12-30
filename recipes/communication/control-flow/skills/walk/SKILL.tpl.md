@@ -43,7 +43,8 @@ been through every item.
 - [I-5] Which regions do we deploy to?
 
 Decided without asking:
-- Log timestamps move to UTC. The servers disagree on time zones, which garbles every
+
+- [D-1] Log timestamps move to UTC. The servers disagree on time zones, which garbles every
   incident timeline, and nothing reads local time.
 ```
 
@@ -174,8 +175,10 @@ Which option? 1, 2, a mix (for example `1 with 2b`), or something else?
 ## Finish
 
 After the last item, give a numbered recap: each item's title and what the user decided, one line
-each, with a split item's sub-items listed under it. In a discussion-only walk, then ask whether to
-act on the decisions, and take no action until the user says so.
+each, with a split item's sub-items listed under it. Anything the agent decided or proposes itself
+goes under a heading of its own, with the numbers carrying on, and never among the user's decisions.
+In a discussion-only walk, then ask whether to act on the decisions, and take no action until the
+user says so.
 
 ```text
 That was the last item. What you decided:
@@ -188,6 +191,10 @@ That was the last item. What you decided:
    - 3-c. Tell the on-call engineer when one fails.
 4. Inactive accounts: lock them after a year, delete them after two.
 5. Regions: us-east and eu-west.
+
+What I propose, which you have not decided:
+
+6. Log timestamps: move them to UTC.
 
 Say "go" and I'll carry these out.
 ```
